@@ -21,6 +21,7 @@ import re
 import shutil
 import subprocess
 import time
+import urllib.request
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -49,6 +50,105 @@ OFFSITE_ENV = (
 
 def _env(name, default=''):
     return os.getenv(name, default).strip()
+
+
+
+def backup_alert_config():
+    """Read the same webhook contract used by the Django alerting module.
+
+    Empty means off. A misconfigured non-empty URL must fail before the sidecar
+    runs, rather than after a backup succeeds and the failure notice cannot be
+    delivered.
+    """
+    url = _env('DJANGO_ALERT_WEBHOOK_URL')
+    if not url:
+        return None
+    parsed = urlparse(url)
+    if parsed.scheme.lower() not in {'http', 'https'} or not parsed.netloc:
+        raise ValueError('DJANGO_ALERT_WEBHOOK_URL 必须是完整的 http:// 或 https:// 地址。')
+    try:
+        timeout = float(_env('DJANGO_ALERT_WEBHOOK_TIMEOUT', '2.0') or '2.0')
+    except ValueError as exc:
+        raise ValueError('DJANGO_ALERT_WEBHOOK_TIMEOUT 必须是正数秒。') from exc
+    if timeout <= 0:
+        raise ValueError('DJANGO_ALERT_WEBHOOK_TIMEOUT 必须是正数秒。')
+    return {
+        'url': url,
+        'token': _env('DJANGO_ALERT_WEBHOOK_BEARER_TOKEN'),
+        'timeout': timeout,
+        'service': _env('DJANGO_METRICS_SERVICE_NAME') or 'campus-glimmer',
+    }
+
+
+def send_backup_alert(event, *, severity='info', details=None, config=None):
+    """Best-effort POST for one backup lifecycle result.
+
+    The backup is the important action; a broken alert channel must not turn a
+    completed backup into a failed command. No URL, token, connection string or
+    subprocess output is placed in the payload.
+    """
+    config = config or backup_alert_config()
+    if config is None:
+        return 'skipped'
+    body = json.dumps(
+        {
+            'service': config['service'],
+            'source': 'backup-sidecar',
+            'generated_at': datetime.now(timezone.utc).isoformat(),
+            'events': [{
+                'event': event,
+                'severity': severity,
+                'details': details or {},
+            }],
+        },
+        ensure_ascii=False,
+        separators=(',', ':'),
+    ).encode('utf-8')
+    headers = {
+        'Content-Type': 'application/json; charset=utf-8',
+        'User-Agent': 'campus-glimmer-backup-alerts/1',
+    }
+    if config['token']:
+        headers['Authorization'] = 'Bearer ' + config['token']
+    request = urllib.request.Request(
+        config['url'], data=body, headers=headers, method='POST')
+    try:
+        with urllib.request.urlopen(request, timeout=config['timeout']) as response:
+            status = getattr(response, 'status', 200)
+            if not 200 <= int(status) < 300:
+                raise RuntimeError('webhook returned HTTP %s' % status)
+    except Exception as error:
+        # The URL may contain credentials and the body may name local paths,
+        # so only the exception class is safe to expose here.
+        print(f'backup alert delivery failed: {type(error).__name__}', flush=True)
+        return 'failed'
+    return 'delivered'
+
+
+def run_alerted(action, operation, *, details=None, alert_config=None):
+    """Run one backup CLI action and post its terminal result.
+
+    Details factories receive the operation result only on success. A webhook
+    failure never replaces the real exit status, because operators must first
+    know whether the backup or restore itself succeeded.
+    """
+    # Validate the alert channel before running the operation. A non-empty but
+    # broken URL must not turn a completed backup into a command failure, and
+    # it must not mask the original backup exception on the failure path.
+    config = alert_config if alert_config is not None else backup_alert_config()
+    try:
+        result = operation()
+    except Exception as error:
+        send_backup_alert(
+            f'{action}.failed',
+            severity='critical',
+            details={'error': type(error).__name__},
+            config=config,
+        )
+        raise
+    payload = details(result) if callable(details) else details
+    send_backup_alert(f'{action}.completed', details=payload, config=config)
+    return result
 
 
 def database_parts(database_url):
@@ -586,6 +686,24 @@ def prune_backups(root, retention_days, *, now=None):
     return removed
 
 
+def run_once_with_alert():
+    """Run the scheduled backup and report completion or failure.
+
+    Offsite configuration is validated by ``run_once`` inside the alerted
+    operation, so a half-configured mirror also reaches the failure alert.
+    On success, the endpoint's presence is enough to report whether the
+    completed archive was mirrored.
+    """
+    return run_alerted(
+        'backup.create',
+        run_once,
+        details=lambda final: {
+            'archive': final.name,
+            'offsite_mirrored': bool(_env('BACKUP_OFFSITE_ENDPOINT_URL')),
+        },
+    )
+
+
 def run_once():
     output_dir = _env('BACKUP_DIR', '/backups')
     retention_days = int(_env('BACKUP_RETENTION_DAYS', '14'))
@@ -629,21 +747,49 @@ def main():
         help='Seconds between backups in daemon mode.',
     )
     args = parser.parse_args()
+    try:
+        alert_config = backup_alert_config()
+    except ValueError as exc:
+        raise SystemExit(str(exc))
     if args.verify:
-        verify_backup(args.verify)
+        archive = Path(args.verify).resolve().name
+        run_alerted(
+            'backup.verify',
+            lambda: verify_backup(args.verify),
+            alert_config=alert_config,
+            details=lambda manifest: {'archive': archive, 'objects': manifest['object_storage']['count']},
+        )
         print(f'backup verified: {Path(args.verify).resolve()}')
         return
     if args.restore_objects:
-        manifest = verify_backup(args.restore_objects)
-        bucket = args.restore_bucket or _env('DJANGO_S3_BUCKET') or manifest['object_storage']['bucket']
-        count = restore_objects(args.restore_objects, bucket=bucket)
+        def restore():
+            manifest = verify_backup(args.restore_objects)
+            bucket = args.restore_bucket or _env('DJANGO_S3_BUCKET') or manifest['object_storage']['bucket']
+            count = restore_objects(args.restore_objects, bucket=bucket)
+            return manifest, bucket, count
+
+        _, bucket, count = run_alerted(
+            'backup.restore',
+            restore,
+            alert_config=alert_config,
+            details=lambda result: {
+                'archive': Path(args.restore_objects).resolve().name,
+                'bucket': result[1],
+                'objects': result[2],
+            },
+        )
         print(f'objects restored: {count} -> {bucket}')
         return
     if args.mirror:
         config = offsite_config()
         if config is None:
             raise SystemExit('未配置 BACKUP_OFFSITE_ENDPOINT_URL，无法执行异地镜像。')
-        mirrored = mirror_backup(args.mirror, config=config)
+        mirrored = run_alerted(
+            'backup.mirror',
+            lambda: mirror_backup(args.mirror, config=config),
+            alert_config=alert_config,
+            details=lambda result: {'archive': result['name'], 'keys': result['keys']},
+        )
         print(
             f"backup mirrored: {mirrored['keys']} objects -> "
             f"s3://{mirrored['bucket']}/{mirrored['prefix']}"
@@ -653,23 +799,33 @@ def main():
         config = offsite_config()
         if config is None:
             raise SystemExit('未配置 BACKUP_OFFSITE_ENDPOINT_URL，无法清理异地备份。')
-        stale = prune_offsite(config, config['retention_days'])
+        stale = run_alerted(
+            'backup.prune_offsite',
+            lambda: prune_offsite(config, config['retention_days']),
+            alert_config=alert_config,
+            details=lambda removed: {'archives': len(removed)},
+        )
         print(f'expired offsite backups removed: {len(stale)}')
         return
     if args.pull_offsite:
         config = offsite_config()
         if config is None:
             raise SystemExit('未配置 BACKUP_OFFSITE_ENDPOINT_URL，无法拉取异地备份。')
-        final = pull_offsite(args.pull_offsite, _env('BACKUP_DIR', '/backups'), config=config)
+        final = run_alerted(
+            'backup.pull_offsite',
+            lambda: pull_offsite(args.pull_offsite, _env('BACKUP_DIR', '/backups'), config=config),
+            alert_config=alert_config,
+            details=lambda result: {'archive': result.name},
+        )
         print(f'backup pulled: {final}')
         return
     if args.once:
-        run_once()
+        run_once_with_alert()
         return
     interval = max(args.interval_seconds, 60)
     while True:
         try:
-            run_once()
+            run_once_with_alert()
         except Exception as exc:  # keep the sidecar alive and visible in logs
             print(f'backup failed: {type(exc).__name__}: {exc}', flush=True)
         time.sleep(interval)

@@ -15,7 +15,7 @@ import re
 import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from unittest.mock import Mock, patch
+from unittest.mock import MagicMock, Mock, patch
 
 from botocore.exceptions import ClientError
 
@@ -880,6 +880,123 @@ class PruneOffsiteTests(BackupScriptTests):
         self.assertEqual(sorted(client.objects), [
             'dr/backup-old/database.dump', 'dr/backup-old/manifest.json',
         ])
+
+
+
+class BackupAlertTests(BackupScriptTests):
+    """Backup sidecar results must leave logs and reach an operator's channel."""
+
+    CONFIG = {
+        'url': 'https://alerts.example.com/hook',
+        'token': 'secret-token',
+        'timeout': 2.5,
+        'service': 'campus-glimmer',
+    }
+
+    def _response(self):
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.status = 200
+        return response
+
+    def test_alerts_are_off_without_a_webhook_url(self):
+        with patch.dict(os.environ, {}, clear=True), \
+                patch('urllib.request.urlopen') as post:
+            self.assertIsNone(self.backup.backup_alert_config())
+            self.assertEqual(
+                self.backup.send_backup_alert('backup.completed'),
+                'skipped',
+            )
+        post.assert_not_called()
+
+    def test_rejects_an_incomplete_webhook_configuration(self):
+        with patch.dict(os.environ, {'DJANGO_ALERT_WEBHOOK_URL': 'not-a-url'}, clear=True):
+            with self.assertRaisesRegex(ValueError, '完整的 http'):
+                self.backup.backup_alert_config()
+        with patch.dict(os.environ, {
+            'DJANGO_ALERT_WEBHOOK_URL': 'https://alerts.example.com/hook',
+            'DJANGO_ALERT_WEBHOOK_TIMEOUT': '0',
+        }, clear=True):
+            with self.assertRaisesRegex(ValueError, '正数秒'):
+                self.backup.backup_alert_config()
+
+    def test_a_completed_backup_posts_an_heartbeat_with_the_bearer_token(self):
+        with patch.dict(os.environ, {}, clear=True), \
+                patch('urllib.request.urlopen', return_value=self._response()) as post:
+            result = self.backup.send_backup_alert(
+                'backup.completed',
+                details={'archive': 'backup-x'},
+                config=self.CONFIG,
+            )
+        self.assertEqual(result, 'delivered')
+        request = post.call_args.args[0]
+        self.assertEqual(request.full_url, 'https://alerts.example.com/hook')
+        self.assertEqual(request.headers.get('Authorization'), 'Bearer secret-token')
+        body = json.loads(request.data.decode('utf-8'))
+        self.assertEqual(body['service'], 'campus-glimmer')
+        self.assertEqual(body['source'], 'backup-sidecar')
+        self.assertEqual(body['events'], [{
+            'event': 'backup.completed',
+            'severity': 'info',
+            'details': {'archive': 'backup-x'},
+        }])
+
+    def test_a_failed_scheduled_backup_propagates_and_posts_critical(self):
+        with patch.dict(os.environ, {'DJANGO_ALERT_WEBHOOK_URL': 'https://alerts.example.com/hook'}, clear=True), \
+                patch.object(self.backup, 'offsite_config', return_value=None), \
+                patch.object(self.backup, 'run_once', side_effect=RuntimeError('dump failed')), \
+                patch('urllib.request.urlopen', return_value=self._response()) as post:
+            with self.assertRaisesRegex(RuntimeError, 'dump failed'):
+                self.backup.run_once_with_alert()
+        body = json.loads(post.call_args.args[0].data.decode('utf-8'))
+        self.assertEqual(body['events'][0]['event'], 'backup.create.failed')
+        self.assertEqual(body['events'][0]['severity'], 'critical')
+        self.assertEqual(body['events'][0]['details'], {'error': 'RuntimeError'})
+
+    def test_a_completed_scheduled_backup_reports_whether_it_was_mirrored(self):
+        with patch.dict(os.environ, {'DJANGO_ALERT_WEBHOOK_URL': 'https://alerts.example.com/hook'}, clear=True), \
+                patch.object(self.backup, 'offsite_config', return_value=None), \
+                patch.object(self.backup, 'run_once', return_value=Path('/backups/backup-x')), \
+                patch('urllib.request.urlopen', return_value=self._response()) as post:
+            self.backup.run_once_with_alert()
+        body = json.loads(post.call_args.args[0].data.decode('utf-8'))
+        self.assertEqual(body['events'][0]['event'], 'backup.create.completed')
+        self.assertEqual(body['events'][0]['details'], {
+            'archive': 'backup-x',
+            'offsite_mirrored': False,
+        })
+
+    def test_an_incomplete_offsite_configuration_posts_a_failure_alert(self):
+        with patch.dict(os.environ, {
+            'DJANGO_ALERT_WEBHOOK_URL': 'https://alerts.example.com/hook',
+            'BACKUP_OFFSITE_BUCKET': 'glimmer-offsite',
+        }, clear=True), \
+                patch.object(self.backup, 'run_once', side_effect=self.backup.offsite_config), \
+                patch('urllib.request.urlopen', return_value=self._response()) as post:
+            with self.assertRaisesRegex(ValueError, '没有 BACKUP_OFFSITE_ENDPOINT_URL'):
+                self.backup.run_once_with_alert()
+        body = json.loads(post.call_args.args[0].data.decode('utf-8'))
+        self.assertEqual(body['events'][0]['event'], 'backup.create.failed')
+        self.assertEqual(body['events'][0]['severity'], 'critical')
+
+    def test_an_invalid_alert_channel_is_rejected_before_the_backup_runs(self):
+        with patch.dict(os.environ, {
+            'DJANGO_ALERT_WEBHOOK_URL': 'https://alerts.example.com/hook',
+            'DJANGO_ALERT_WEBHOOK_TIMEOUT': '0',
+        }, clear=True), \
+                patch.object(self.backup, 'run_once') as backup, \
+                patch('urllib.request.urlopen') as post:
+            with self.assertRaisesRegex(ValueError, '正数秒'):
+                self.backup.run_once_with_alert()
+        backup.assert_not_called()
+        post.assert_not_called()
+
+    def test_a_broken_alert_channel_does_not_hide_a_successful_backup(self):
+        with patch.dict(os.environ, {'DJANGO_ALERT_WEBHOOK_URL': 'https://alerts.example.com/hook'}, clear=True), \
+                patch.object(self.backup, 'offsite_config', return_value=None), \
+                patch.object(self.backup, 'run_once', return_value=Path('/backups/backup-x')), \
+                patch('urllib.request.urlopen', side_effect=OSError('network down')):
+            self.assertEqual(self.backup.run_once_with_alert(), Path('/backups/backup-x'))
 
 
 class RunOnceOffsiteTests(BackupScriptTests):

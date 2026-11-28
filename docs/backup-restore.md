@@ -56,7 +56,8 @@ sequenceDiagram
 - 异地保留期只删每个归档自己的 `manifest.json` 里读到的创建时间已过期的目录；读不到或不可解析就跳过——宁可多留一天，也不凭 key 名猜时间去删别人的数据；
 - `--pull-offsite` 只接受 `backup-*` 归档目录名，不接受任意 key 或路径；远端 key 集合必须与 manifest 一致，文件下载后还要通过 `--verify` 相同的校验，最后才原子改名为目标目录；
 - 异地镜像失败会向上抛，`run_once` 不会因为本地备份成功就假装这次任务成功；
-- 守护进程模式下这一次失败只记进日志并让 sidecar 继续存活，下一个周期才重试；这期间本地归档是完整的、异地副本是缺的，必须靠日志或告警发现，不能指望容器退出；
+- 备份 sidecar 的定时备份、校验、恢复、镜像、清理和异地取回结果会尽力 POST 到 `DJANGO_ALERT_WEBHOOK_URL`：成功是 info 心跳，失败是 critical 事件；通知失败不会把成功命令改成失败退出。URL 留空时这一层关闭，仍要靠日志和调度健康检查发现备份没跑；
+- 守护进程模式下这一次失败会继续存活并在下一个周期重试，同时发出 critical 事件；本地归档是完整的、异地副本是缺的，仍不能指望容器退出；
 - 对象恢复是增量上传，不删除备份外的新对象，避免旧备份覆盖更新内容；
 - 数据库与对象不是同一事务快照，极端情况下可能出现引用存在但对象缺失，或对象存在但数据库引用已删除；
 - PostgreSQL 客户端主版本必须与服务端一致，升级 PostgreSQL 主版本时要同步更新镜像的 `POSTGRES_MAJOR` 并重新做恢复演练。
@@ -71,6 +72,7 @@ sequenceDiagram
 - 清理：只删除过期的 `backup-` 目录；manifest 不可解析的目录跳过，不会中断其余清理；
 - 异地镜像：未配置返回 `None`；配了一半（有其它变量却没有端点、缺 bucket、缺任一凭证、保留期不是整数）报错；上传后读回逐字节比对；远端 key 集合缺项或多项都失败；镜像前先跑本地 `verify_backup`；保留期小于 1 天不删；坏 manifest 跳过不删；`run_once` 在镜像失败时向上抛；
 - 异地取回：只接受 `backup-*` 目录名；拒绝覆盖本地同名归档；远端 key 集合与 manifest 不一致失败；下载后的文件仍过完整 SHA-256 校验；失败时清空 staging，不留半成品；
+- 结果告警：默认关闭；配置 `DJANGO_ALERT_WEBHOOK_URL` 后每次 sidecar 动作终态发出一条 JSON 事件，失败不包含异常文本或凭据，只包含异常类型与安全摘要；
 - 失败路径：dump 或对象下载失败时 staging 目录必须被清空，不留下"看起来可用"的半成品。
 
 这些用例是纯本地的：_dump_database、_download_objects 和 S3 客户端都被替换，因此不引入对数据库或对象存储的依赖。把 dump 灌回 PostgreSQL 的那一段由下面的 CI 恢复演练覆盖，正式环境的恢复演练仍要按「恢复步骤」人工执行。
@@ -153,6 +155,14 @@ Compose 示例默认 `BACKUP_RETENTION_DAYS=14`、`BACKUP_INTERVAL_SECONDS=86400
 | `BACKUP_OFFSITE_PREFIX` | 异地 key 前缀，缺省 `campus-glimmer-backups` |
 | `BACKUP_OFFSITE_RETENTION_DAYS` | 异地保留天数，留空沿用 `BACKUP_RETENTION_DAYS` |
 
+备份结果复用应用侧告警的三个变量：
+
+| 变量 | 作用 |
+| --- | --- |
+| `DJANGO_ALERT_WEBHOOK_URL` | sidecar 结果 Webhook；留空即关闭备份结果告警 |
+| `DJANGO_ALERT_WEBHOOK_BEARER_TOKEN` | 可选 Bearer 令牌 |
+| `DJANGO_ALERT_WEBHOOK_TIMEOUT` | 单次 POST 超时秒数，默认 2 |
+
 生产至少应确认：
 
 - 每日备份是否完整通过 `--verify`；
@@ -161,7 +171,7 @@ Compose 示例默认 `BACKUP_RETENTION_DAYS=14`、`BACKUP_INTERVAL_SECONDS=86400
 - 数据库和对象备份是否覆盖同一发布版本；
 - 是否有从异地副本出发的恢复演练，而不只是从本机目录恢复；
 - 备份目录权限是否限制到运维账号；
-- 备份、校验和恢复结果是否进入告警。
+- 备份、校验和恢复结果是否进入告警；`DJANGO_ALERT_WEBHOOK_URL` 留空时只有日志，不算已闭环。
 
 ## 当前边界
 
