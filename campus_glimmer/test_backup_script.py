@@ -133,7 +133,7 @@ class VerifyBackupTests(BackupScriptTests):
             root = Path(temporary)
             self._write_backup(root)
             (root / 'database.dump').write_bytes(b'truncated')
-            with self.assertRaisesRegex(ValueError, 'database.dump 大小不匹配'):
+            with self.assertRaisesRegex(ValueError, 'database.dump SHA-256 不匹配'):
                 self.backup.verify_backup(root)
 
     def test_reports_an_unsupported_manifest_version(self):
@@ -504,12 +504,22 @@ class FakeOffsiteClient:
         self.uploads = []
         self.deleted = []
         self.reads = []
+        self.downloads = []
         self.corrupt = set(corrupt)
         self.drop = set(drop)
 
     def upload_file(self, path, bucket, key):
         self.uploads.append(key)
         self.objects[key] = Path(path).read_bytes()
+
+    def download_file(self, Bucket, Key, Filename):
+        self.downloads.append(Key)
+        if Key not in self.objects:
+            raise ClientError(
+                {'Error': {'Code': 'NoSuchKey', 'Message': 'missing'}}, 'GetObject')
+        target = Path(Filename)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(self.objects[Key])
 
     def get_object(self, Bucket, Key):
         self.reads.append(Key)
@@ -665,6 +675,111 @@ class MirrorBackupTests(BackupScriptTests):
         with self.assertRaises(ValueError):
             self.backup.mirror_backup(self.backup_dir, config=self.config, client=client)
         self.assertEqual(client.uploads, [])
+
+
+
+class PullOffsiteTests(BackupScriptTests):
+    """Pulling is the missing first half of an offsite recovery drill."""
+
+    CONFIG = {
+        'endpoint_url': 'https://offsite.example.com',
+        'bucket': 'glimmer-offsite',
+        'prefix': 'dr/',
+    }
+
+    def _offsite_objects(self, root, archive_name, *, database=b'pg custom dump', object_bytes=b'photo', extra=()):
+        source = Path(root) / 'source' / archive_name
+        manifest = self._write_backup(source)
+        scope = f"dr/{archive_name}/"
+        objects = {
+            f'{scope}database.dump': database,
+            f'{scope}manifest.json': json.dumps(manifest, separators=(',', ':')).encode('utf-8'),
+            f'{scope}objects/00000000-photo.jpg': object_bytes,
+        }
+        objects.update(extra)
+        return source, objects
+
+    def test_pulls_and_verifies_an_archive_without_overwriting(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            source, objects = self._offsite_objects(temporary, 'backup-offsite')
+            output = Path(temporary) / 'backups'
+            client = FakeOffsiteClient(objects)
+            final = self.backup.pull_offsite(
+                'backup-offsite', output, config=self.CONFIG, client=client)
+            self.assertEqual(final, output / 'backup-offsite')
+            self.assertEqual((final / 'database.dump').read_bytes(), b'pg custom dump')
+            self.assertEqual(
+                (final / 'objects' / '00000000-photo.jpg').read_bytes(), b'photo')
+            self.assertEqual(client.downloads, [
+                'dr/backup-offsite/database.dump',
+                'dr/backup-offsite/objects/00000000-photo.jpg',
+            ])
+            self.assertEqual(list(output.glob('.pull-*')), [])
+
+    def test_accepts_only_an_archive_directory_name(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            for name in ('', 'backup-', '../backup-x', 'backup-x/database.dump',
+                         'dr/backup-x', 'C:\\backup-x'):
+                with self.assertRaisesRegex(ValueError, '归档名'):
+                    self.backup.pull_offsite(
+                        name, temporary, config=self.CONFIG,
+                        client=FakeOffsiteClient())
+
+    def test_refuses_to_overwrite_a_local_archive_and_cleans_staging(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / 'backups'
+            existing = output / 'backup-offsite'
+            existing.mkdir(parents=True)
+            marker = existing / 'keep-me'
+            marker.write_text('existing', encoding='utf-8')
+            _, objects = self._offsite_objects(temporary, 'backup-offsite')
+            with self.assertRaisesRegex(ValueError, '拒绝覆盖'):
+                self.backup.pull_offsite(
+                    'backup-offsite', output, config=self.CONFIG,
+                    client=FakeOffsiteClient(objects))
+            self.assertEqual(marker.read_text(encoding='utf-8'), 'existing')
+            self.assertEqual(list(output.glob('.pull-*')), [])
+
+    def test_a_key_missing_from_the_remote_archive_is_an_error(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            _, objects = self._offsite_objects(temporary, 'backup-offsite')
+            del objects['dr/backup-offsite/objects/00000000-photo.jpg']
+            with self.assertRaisesRegex(ValueError, '缺少'):
+                self.backup.pull_offsite(
+                    'backup-offsite', temporary, config=self.CONFIG,
+                    client=FakeOffsiteClient(objects))
+            self.assertEqual(list(Path(temporary).glob('.pull-*')), [])
+
+    def test_an_extra_remote_key_is_an_error(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            _, objects = self._offsite_objects(
+                temporary, 'backup-offsite',
+                extra={'dr/backup-offsite/injected.dump': b'injected'})
+            with self.assertRaisesRegex(ValueError, '多出'):
+                self.backup.pull_offsite(
+                    'backup-offsite', temporary, config=self.CONFIG,
+                    client=FakeOffsiteClient(objects))
+            self.assertEqual(list(Path(temporary).glob('.pull-*')), [])
+
+    def test_a_corrupted_downloaded_file_fails_verification(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            _, objects = self._offsite_objects(
+                temporary, 'backup-offsite', database=b'corrupted dump')
+            with self.assertRaisesRegex(ValueError, 'database.dump SHA-256 不匹配'):
+                self.backup.pull_offsite(
+                    'backup-offsite', temporary, config=self.CONFIG,
+                    client=FakeOffsiteClient(objects))
+            self.assertEqual(list(Path(temporary).glob('.pull-*')), [])
+
+    def test_an_archive_without_a_manifest_is_refused(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            client = FakeOffsiteClient({
+                'dr/backup-offsite/database.dump': b'dump',
+            })
+            with self.assertRaisesRegex(ValueError, '缺少清单'):
+                self.backup.pull_offsite(
+                    'backup-offsite', temporary, config=self.CONFIG, client=client)
+            self.assertEqual(list(Path(temporary).glob('.pull-*')), [])
 
 
 class PruneOffsiteTests(BackupScriptTests):

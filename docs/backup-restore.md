@@ -54,6 +54,7 @@ sequenceDiagram
 - 异地镜像只在 `BACKUP_OFFSITE_ENDPOINT_URL` 配置后执行；只填其中几项会直接报错，不会静默跳过；
 - 异地副本必须"读回比对过"：上传后重新下载、按 manifest 的 SHA-256 逐字节比对，再比对远端 key 集合，缺一个都算这次备份失败；
 - 异地保留期只删每个归档自己的 `manifest.json` 里读到的创建时间已过期的目录；读不到或不可解析就跳过——宁可多留一天，也不凭 key 名猜时间去删别人的数据；
+- `--pull-offsite` 只接受 `backup-*` 归档目录名，不接受任意 key 或路径；远端 key 集合必须与 manifest 一致，文件下载后还要通过 `--verify` 相同的校验，最后才原子改名为目标目录；
 - 异地镜像失败会向上抛，`run_once` 不会因为本地备份成功就假装这次任务成功；
 - 守护进程模式下这一次失败只记进日志并让 sidecar 继续存活，下一个周期才重试；这期间本地归档是完整的、异地副本是缺的，必须靠日志或告警发现，不能指望容器退出；
 - 对象恢复是增量上传，不删除备份外的新对象，避免旧备份覆盖更新内容；
@@ -69,6 +70,7 @@ sequenceDiagram
 - 校验：大小不符、SHA-256 不符、清单版本不受支持、清单不可读、清单路径越权都要报错，并一次汇总所有问题；
 - 清理：只删除过期的 `backup-` 目录；manifest 不可解析的目录跳过，不会中断其余清理；
 - 异地镜像：未配置返回 `None`；配了一半（有其它变量却没有端点、缺 bucket、缺任一凭证、保留期不是整数）报错；上传后读回逐字节比对；远端 key 集合缺项或多项都失败；镜像前先跑本地 `verify_backup`；保留期小于 1 天不删；坏 manifest 跳过不删；`run_once` 在镜像失败时向上抛；
+- 异地取回：只接受 `backup-*` 目录名；拒绝覆盖本地同名归档；远端 key 集合与 manifest 不一致失败；下载后的文件仍过完整 SHA-256 校验；失败时清空 staging，不留半成品；
 - 失败路径：dump 或对象下载失败时 staging 目录必须被清空，不留下"看起来可用"的半成品。
 
 这些用例是纯本地的：_dump_database、_download_objects 和 S3 客户端都被替换，因此不引入对数据库或对象存储的依赖。把 dump 灌回 PostgreSQL 的那一段由下面的 CI 恢复演练覆盖，正式环境的恢复演练仍要按「恢复步骤」人工执行。
@@ -103,6 +105,12 @@ docker compose --env-file .env.production -f docker-compose.prod.yml exec backup
 docker compose --env-file .env.production -f docker-compose.prod.yml exec backup python docker/backup.py --prune-offsite
 ```
 
+把一份异地副本取回 `BACKUP_DIR` 并先通过完整校验：
+
+```powershell
+docker compose --env-file .env.production -f docker-compose.prod.yml exec backup python docker/backup.py --pull-offsite backup-YYYYMMDDTHHMMSSZ
+```
+
 本地运行脚本时，需要安装 PostgreSQL 客户端并配置 `DJANGO_DATABASE_URL`、`DJANGO_S3_*` 和 `BACKUP_DIR`：
 
 ```powershell
@@ -115,8 +123,9 @@ python docker/backup.py --verify backups/backup-YYYYMMDDTHHMMSSZ
 恢复应作为一次受控发布执行，不要在 Web 容器仍然处理写入时直接覆盖数据库。
 
 1. 停止 Web 写入并记录当前版本、备份目录、数据库和 bucket；
-2. 用 `pg_restore --clean --if-exists --no-owner --no-acl` 恢复到目标 PostgreSQL；先确认目标库和备份来源一致；
-3. 执行对象增量恢复：
+2. 从异地副本恢复时，先 `--pull-offsite backup-YYYYMMDDTHHMMSSZ` 取回并校验归档；本地已校验的归档可直接进入下一步；
+3. 用 `pg_restore --clean --if-exists --no-owner --no-acl` 恢复到目标 PostgreSQL；先确认目标库和备份来源一致；
+4. 执行对象增量恢复：
 
    ```powershell
    docker compose --env-file .env.production -f docker-compose.prod.yml exec backup `
@@ -124,10 +133,10 @@ python docker/backup.py --verify backups/backup-YYYYMMDDTHHMMSSZ
      --restore-bucket campus-glimmer
    ```
 
-4. 运行 `python manage.py check` 与 `python manage.py migrate --check`；
-5. 启动 Web，确认 `/healthz/` 返回 200，`/readyz/` 的 database、cache、object_storage 均为 ok；
-6. 人工验证登录、商品图、收藏、预约、订单、通知和运营看板；
-7. 记录恢复耗时、缺失对象、人工修复和后续改进。
+5. 运行 `python manage.py check` 与 `python manage.py migrate --check`；
+6. 启动 Web，确认 `/healthz/` 返回 200，`/readyz/` 的 database、cache、object_storage 均为 ok；
+7. 人工验证登录、商品图、收藏、预约、订单、通知和运营看板；
+8. 记录恢复耗时、缺失对象、人工修复和后续改进。
 
 对象恢复不会删除目标 bucket 中不属于备份的文件。若目标环境有残留对象，应先明确清理范围，不要用“恢复”命令顺便做删除。
 
@@ -160,5 +169,5 @@ Compose 示例默认 `BACKUP_RETENTION_DAYS=14`、`BACKUP_INTERVAL_SECONDS=86400
 - 不自动执行 `pg_restore`，恢复必须人工确认目标库；CI 里的隔离恢复只针对一次性数据库，不碰任何真实环境；
 - 不提供跨区域复制、加密托管或密钥轮换；
 - 异地镜像默认未启用；启用后副本与业务卷仍在同一个运维账号的控制范围内，主机损坏不再同时丢掉两边，但独立主机、加密托管与密钥轮换仍未覆盖；
-- 异地副本只能先整体拉回宿主机再按本地路径恢复，脚本没有"直接从异地 bucket 恢复"的入口；真要从异地恢复，第一步仍然是人工把归档取回 `BACKUP_DIR`；
+- `--pull-offsite` 会把异地副本取回并完整校验，但仍不自动执行 `pg_restore` 或覆盖生产数据库；从异地恢复的写入动作仍必须人工确认目标库后按恢复步骤执行；
 - Redis 不备份，因为业务事实应能从 PostgreSQL 和对象存储重建。

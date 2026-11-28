@@ -52,7 +52,7 @@ flowchart LR
 | [`healthcheck.py`](healthcheck.py) | `--liveness`（默认，探 `/healthz/`）与 `--readiness`（探 `/readyz/`）两种探针模式；Docker `HEALTHCHECK` 用前者 |
 | [`../campus_glimmer/middleware.py`](../campus_glimmer/middleware.py) | 请求关联 ID 中间件与日志过滤器，让多副本日志能对回同一次请求 |
 | [`../campus_glimmer/metrics.py`](../campus_glimmer/metrics.py) | 进程级 HTTP 指标与 Prometheus 文本格式的 `/metrics/` 端点，默认关闭 |
-| [`backup.py`](backup.py) | PostgreSQL dump、客户端版本核验、对象镜像、SHA-256 校验、保留期清理、对象恢复与异地镜像 |
+| [`backup.py`](backup.py) | PostgreSQL dump、客户端版本核验、对象镜像、SHA-256 校验、保留期清理、对象恢复、异地镜像与异地取回 |
 | [`../Dockerfile`](../Dockerfile) | Python 3.12 镜像、PostgreSQL 客户端、健康检查和 8000 端口 |
 | [`../docker-compose.yml`](../docker-compose.yml) | 本地 SQLite、LocMem 与媒体卷 |
 | [`../docker-compose.prod.yml`](../docker-compose.prod.yml) | PostgreSQL、Redis、MinIO、一次性迁移任务、Web、备份 sidecar 与统一的日志轮转 |
@@ -174,6 +174,7 @@ docker compose --env-file .env.production -f docker-compose.prod.yml exec backup
 ```powershell
 docker compose --env-file .env.production -f docker-compose.prod.yml exec backup python docker/backup.py --mirror /backups/backup-YYYYMMDDTHHMMSSZ
 docker compose --env-file .env.production -f docker-compose.prod.yml exec backup python docker/backup.py --prune-offsite
+docker compose --env-file .env.production -f docker-compose.prod.yml exec backup python docker/backup.py --pull-offsite backup-YYYYMMDDTHHMMSSZ
 ```
 
 异地镜像不是"上传成功"就算完成：每个对象都会读回并按 manifest 的 SHA-256 逐字节比对，远端 key 集合也要与本地归档对齐，缺一个都算这次备份失败。异地账号刻意与 `DJANGO_S3_*` 分开，否则主机一坏两边一起没，"异地"只是换个目录名。

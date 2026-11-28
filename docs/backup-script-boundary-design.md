@@ -25,7 +25,7 @@
 
 ## 覆盖范围
 
-`campus_glimmer/test_backup_script.py` 共 52 项，分十三组：
+`campus_glimmer/test_backup_script.py` 共 59 项，分十四组：
 
 - **URL 解析（2 项）**：非 PostgreSQL scheme、缺主机、缺库名显式失败；省略端口时落到 5432。
 - **校验和（1 项）**：`sha256_file` 跨 1 MiB 分块边界仍与 `hashlib` 一致。
@@ -39,11 +39,12 @@
 - **异地配置（7 项）**：未配置返回 `None`；只填其中几项（有其它变量但没有端点、缺 bucket、缺任一凭证、保留期不是整数）必须报错，不静默跳过；保留期缺省时沿用 `BACKUP_RETENTION_DAYS`。
 - **异地镜像（6 项）**：镜像前先跑本地 `verify_backup`；上传后按 manifest 的 SHA-256 读回逐字节比对，截断或篡改都会被发现；远端 key 集合缺项、多项都要失败；镜像不包含 `manifest.json` 同样失败。
 - **异地保留期（6 项）**：保留天数小于 1 不动手；只删各自 `manifest.json` 里读到的创建时间已过期的归档；缺 manifest、manifest 读不动、时间不可解析都跳过不删；未过期的归档一个不碰。
+- **异地取回（7 项）**：成功拉取后通过完整校验并原子落位；只接受 `backup-*` 目录名；拒绝覆盖本地同名归档；远端 key 集合缺项、多项都失败；损坏文件在 SHA-256 校验时失败；缺 manifest 拒绝拉取；失败时 staging 被清空。
 - **失败传播（3 项）**：镜像失败时 `run_once` 必须向上抛，不让本地备份成功伪装成整次任务成功；未配置异地时 `--mirror` / `--prune-offsite` 直接以非零码退出。
 
 ## 为什么用 mock 而不是起真服务
 
-`_dump_database`、`_download_objects` 和 S3 客户端在测试里被替换，因此这 52 项在任何机器上都是毫秒级，也不需要 Docker Hub。mock 的位置选在"脚本与外部世界的接缝"上：被替换的是子进程和客户端，被测的是脚本对它们下达的指令和对结果的处理。真正不能 mock 的是恢复语义——dump 灌回 PostgreSQL、对象按原 key 写回桶里——那部分由 `object-storage` 任务和人工演练负责。
+`_dump_database`、`_download_objects` 和 S3 客户端在测试里被替换，因此这 59 项在任何机器上都是毫秒级，也不需要 Docker Hub。mock 的位置选在"脚本与外部世界的接缝"上：被替换的是子进程和客户端，被测的是脚本对它们下达的指令和对结果的处理。真正不能 mock 的是恢复语义——dump 灌回 PostgreSQL、对象按原 key 写回桶里——那部分由 `object-storage` 任务和人工演练负责。
 
 ## 顺带修掉的问题
 
@@ -54,7 +55,7 @@
 这一轮**没有**覆盖的部分，需要如实说明：
 
 - **没有验证 dump 能被 `pg_restore` 读回。** 脚本不再生成不可恢复的归档（版本护栏）；「能读回」由 `backup-restore` CI 任务对一次性数据库验证，正式环境的恢复演练仍要按文档人工执行。
-- **没有覆盖真实 S3 的分页、截断与 multipart。** `_download_objects` 只按 paginator 返回的对象逐一下载。
+- **没有覆盖真实 S3 的分页、截断与 multipart。** `_download_objects` 与 `pull_offsite` 都按 boto3 / paginator 的契约工作，假客户端不模拟断点续传和传输错误。
 - **没有覆盖守护进程模式的循环与失败重试。** `main()` 的 while 循环不进入测试，只测它调用的 `run_once`。
 - **没有覆盖真实异地端点的网络分区、跨账号密钥轮换与加密。** 异地镜像的上传、读回比对与保留期由内存里的 `FakeOffsiteClient` 钉住，换不成对第二个真实端点、断点续传和密钥轮换的单测；备份目录权限同理属于部署方案。
 - **读回比对是按整个对象载入内存的。** `mirror_backup` 用 `get_object` 一次读完整份字节再算 SHA-256，没有做分块流式比对；对象体积涨到需要流式之前，这条边界不用改，但要知道它在哪儿。

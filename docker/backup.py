@@ -326,6 +326,73 @@ def prune_offsite(config, retention_days, *, now=None, client=None):
     return removed
 
 
+
+def pull_offsite(archive_name, output_dir, *, config, client=None):
+    """Pull one offsite archive into the local backup root and verify it.
+
+    Recovery from the offsite copy must not start by manually fishing keys out
+    of a bucket. The archive name is deliberately just the local directory name;
+    callers cannot hand this function an arbitrary prefix to download. Every
+    listed key is checked against the manifest before and after download, and
+    the archive only appears under its final name once ``verify_backup`` has
+    validated every file.
+    """
+    name = (archive_name or '').strip()
+    if (
+        not name.startswith(BACKUP_PREFIX)
+        or name == BACKUP_PREFIX
+        or name in {'.', '..'}
+        or '/' in name
+        or '\\' in name
+        or Path(name).name != name
+    ):
+        raise ValueError('异地归档名必须是 backup-* 目录名，不接受 key 或路径。')
+
+    root = Path(output_dir).resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    final = root / name
+    if final.exists():
+        raise ValueError(f'本地已存在同名归档，拒绝覆盖：{final}')
+
+    staging = root / f'.pull-{name}-{uuid.uuid4().hex[:8]}'
+    staging.mkdir()
+    try:
+        client = client or offsite_client(config)
+        scope = f"{config['prefix']}{name}/"
+        manifest_key = f'{scope}manifest.json'
+        keys = _remote_keys(client, config['bucket'], scope)
+        if manifest_key not in keys:
+            raise ValueError(f'异地归档缺少清单：s3://{config["bucket"]}/{manifest_key}')
+        manifest_bytes = client.get_object(
+            Bucket=config['bucket'], Key=manifest_key)['Body'].read()
+        manifest = json.loads(manifest_bytes.decode('utf-8'))
+        (staging / 'manifest.json').write_bytes(manifest_bytes)
+
+        expected = {
+            f'{scope}{relative}'
+            for relative, _ in _offsite_files(staging, manifest)
+        }
+        if keys != expected:
+            missing = sorted(expected - keys)
+            extra = sorted(keys - expected)
+            raise ValueError(
+                '异地归档的 key 集合与清单不一致：'
+                f'缺少 {missing or "无"}，多出 {extra or "无"}'
+            )
+
+        for relative, path in _offsite_files(staging, manifest):
+            if relative == 'manifest.json':
+                continue
+            client.download_file(
+                config['bucket'], f'{scope}{relative}', str(path))
+        verify_backup(staging)
+        staging.rename(final)
+        return final
+    except Exception:
+        shutil.rmtree(staging, ignore_errors=True)
+        raise
+
+
 def object_listing_prefix(prefix):
     """Keep a storage location from matching sibling keys with the same stem."""
     normalized = (prefix or '').strip('/')
@@ -554,6 +621,7 @@ def main():
     parser.add_argument('--restore-bucket', help='Destination bucket for --restore-objects.')
     parser.add_argument('--mirror', metavar='PATH', help='Mirror one backup directory to the offsite bucket and exit.')
     parser.add_argument('--prune-offsite', action='store_true', help='Prune expired archives in the offsite bucket and exit.')
+    parser.add_argument('--pull-offsite', metavar='ARCHIVE', help='Pull and verify one backup-* archive from the offsite bucket.')
     parser.add_argument(
         '--interval-seconds',
         type=int,
@@ -587,6 +655,13 @@ def main():
             raise SystemExit('未配置 BACKUP_OFFSITE_ENDPOINT_URL，无法清理异地备份。')
         stale = prune_offsite(config, config['retention_days'])
         print(f'expired offsite backups removed: {len(stale)}')
+        return
+    if args.pull_offsite:
+        config = offsite_config()
+        if config is None:
+            raise SystemExit('未配置 BACKUP_OFFSITE_ENDPOINT_URL，无法拉取异地备份。')
+        final = pull_offsite(args.pull_offsite, _env('BACKUP_DIR', '/backups'), config=config)
+        print(f'backup pulled: {final}')
         return
     if args.once:
         run_once()
