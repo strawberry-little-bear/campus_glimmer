@@ -31,7 +31,7 @@
     </div>
 
     <form method="get" class="notification-filter-bar activity-filter-bar">
-        <div class="notification-search"><i class="bi bi-search"></i><input name="q" type="search" value="{{ activity_search_query }}" placeholder="搜索动态标题、内容或发件人" aria-label="搜索站内动态"></div>
+        <div class="notification-search"><i class="bi bi-search"></i><input name="q" type="search" value="{{ activity_search_query }}" placeholder="搜索动态标题、内容或发件人" autocomplete="off" aria-label="搜索站内动态"></div>
         <select class="form-select form-select-sm" name="type" aria-label="动态类型">
             <option value="all" {% if activity_type_filter == 'all' %}selected{% endif %}>全部动态</option>
             <option value="notifications" {% if activity_type_filter == 'notifications' %}selected{% endif %}>仅通知</option>
