@@ -108,7 +108,7 @@
                             <span class="item-editor-upload-index">图片 {{ forloop.counter }}</span>
                         </div>
                         <div class="item-editor-upload-copy">
-                            <strong data-image-status>{% if image_form.instance.image %}已上传{% else %}等待选择图片{% endif %}</strong>
+                            <strong data-image-status role="status" aria-live="polite">{% if image_form.instance.image %}已上传{% else %}等待选择图片{% endif %}</strong>
                             <small>JPG、PNG 或 WebP</small>
                         </div>
                         <label for="{{ image_form.image.id_for_label }}" class="item-editor-upload-button">

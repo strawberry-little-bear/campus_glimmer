@@ -2,6 +2,7 @@
 """Pin down item photo normalization before it enters media storage."""
 
 from io import BytesIO
+import re
 from unittest.mock import patch
 
 from django.conf import settings
@@ -225,6 +226,22 @@ class ItemImageFormNormalizationTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, '图片过大：单张不能超过 10 MB，请压缩后再选择。')
+
+    def test_every_image_status_is_a_live_region(self):
+        self.client.force_login(self.seller)
+        response = self.client.get(reverse('new_item'))
+        html = response.content.decode('utf-8')
+
+        statuses = re.findall(r'<strong\s+data-image-status[^>]*>', html)
+        image_inputs = re.findall(r'<input[^>]+name="images-\d+-image"', html)
+        self.assertEqual(
+            len(statuses), len(image_inputs),
+            '每个商品图片槽都必须有一个上传状态节点。',
+        )
+        self.assertTrue(statuses, '发布页必须渲染商品图片槽。')
+        for status in statuses:
+            self.assertIn('role="status"', status)
+            self.assertIn('aria-live="polite"', status)
 
     def test_stylesheet_styles_the_image_status_error(self):
         css = (settings.BASE_DIR / 'static' / 'css' / 'style.css').read_text(
