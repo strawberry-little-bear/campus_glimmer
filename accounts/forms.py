@@ -1,5 +1,5 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
 
 from .models import CampusDomain, CampusVerification
@@ -24,6 +24,24 @@ class UserRegisterForm(StyledFormMixin, UserCreationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._style_fields()
+        autocomplete_map = {
+            'username': 'username',
+            'email': 'email',
+            'password1': 'new-password',
+            'password2': 'new-password',
+        }
+        for field_name, autocomplete in autocomplete_map.items():
+            self.fields[field_name].widget.attrs.setdefault('autocomplete', autocomplete)
+
+
+class StyledAuthenticationForm(StyledFormMixin, AuthenticationForm):
+    """登录表单：补齐浏览器密码管理器依赖的 autocomplete 语义。"""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._style_fields()
+        self.fields['username'].widget.attrs.setdefault('autocomplete', 'username')
+        self.fields['password'].widget.attrs.setdefault('autocomplete', 'current-password')
 
 
 class UserUpdateForm(StyledFormMixin, forms.ModelForm):
@@ -37,6 +55,12 @@ class UserUpdateForm(StyledFormMixin, forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._style_fields()
+        autocomplete_map = {
+            'username': 'username',
+            'email': 'email',
+        }
+        for field_name, autocomplete in autocomplete_map.items():
+            self.fields[field_name].widget.attrs.setdefault('autocomplete', autocomplete)
 
 
 class ProfileUpdateForm(StyledFormMixin, forms.ModelForm):
