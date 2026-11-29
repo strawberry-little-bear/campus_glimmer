@@ -523,6 +523,42 @@ class ButtonTypeTests(SimpleTestCase):
         )
 
 
+class DropdownToggleSemanticsTests(SimpleTestCase):
+    """导航里的下拉触发器必须是真实按钮。
+
+    原来“发布 / 管理 / 账户”三个下拉用 href="#" 的链接伪装按钮。它们不是
+    链接目标，读屏软件会先读出一个无意义链接，键盘激活也可能把焦点带到
+    页面顶部。改成 type="button" 后，行为语义和视觉样式保持一致，也让
+    浏览器默认的下拉交互不再依赖空锚点。
+    """
+
+    def test_dropdown_toggles_are_real_buttons(self):
+        offenders = []
+        for template in sorted(TEMPLATES_DIR.rglob('*.html')):
+            relative = template.relative_to(TEMPLATES_DIR).as_posix()
+            builder = _parse(template.read_text(encoding='utf-8'))
+            for node in _iter_nodes(builder.root):
+                if node.attrs.get('data-bs-toggle') != 'dropdown':
+                    continue
+                if node.tag != 'button':
+                    reason = f'用 {node.tag} 伪装按钮'
+                elif node.attrs.get('type') != 'button':
+                    reason = '缺少 type="button"'
+                elif 'href' in node.attrs:
+                    reason = '仍保留 href'
+                elif 'role' in node.attrs:
+                    reason = '按钮不需要 role="button"'
+                else:
+                    continue
+                offenders.append(f'{relative}: {reason}')
+
+        self.assertEqual(
+            offenders, [],
+            '以下下拉触发器应改为 <button type="button" ...>：\n' +
+            '\n'.join('  ' + item for item in offenders),
+        )
+
+
 class DemoContentMixin:
     """一套够跑通主要页面的演示数据。
 

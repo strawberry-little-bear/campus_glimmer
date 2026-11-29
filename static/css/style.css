@@ -4399,7 +4399,7 @@ a { color: inherit; text-decoration: none; }
 
 /* 登录后的导航会多出发布和管理入口。把它们收进两个动作菜单，
    既保留所有目的地，也避免桌面端搜索框被挤到换行。 */
-.site-nav .navbar-nav .nav-link { min-height: 24px; min-width: 24px; padding-inline: .62rem; white-space: nowrap; }
+.site-nav .navbar-nav .nav-link { min-height: 24px; min-width: 24px; padding-inline: .62rem; white-space: nowrap; text-align: left; background: transparent; border: 0; }
 .brand-lockup, .user-menu > span { white-space: nowrap; }
 .user-menu > span { max-width: 108px; overflow: hidden; text-overflow: ellipsis; }
 .nav-action-dropdown .dropdown-toggle::after { margin-left: .35rem; opacity: .55; }
