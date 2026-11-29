@@ -9,13 +9,14 @@
     <form class="ops-inline-filter" method="get">
         <input type="hidden" name="days" value="{{ period_days }}">
         <label for="outcome-task-status">任务状态</label>
-        <select id="outcome-task-status" name="task_status" class="form-select form-select-sm" onchange="this.form.submit()">
+        <select id="outcome-task-status" name="task_status" class="form-select form-select-sm">
             <option value="all"{% if not demand_outcome_status_filter %} selected{% endif %}>全部状态</option>
             <option value="todo"{% if demand_outcome_status_filter == 'todo' %} selected{% endif %}>待跟进</option>
             <option value="in_progress"{% if demand_outcome_status_filter == 'in_progress' %} selected{% endif %}>跟进中</option>
             <option value="completed"{% if demand_outcome_status_filter == 'completed' %} selected{% endif %}>已完成</option>
             <option value="ignored"{% if demand_outcome_status_filter == 'ignored' %} selected{% endif %}>已忽略</option>
         </select>
+        <button class="btn btn-outline-primary btn-sm" type="submit">应用</button>
     </form>
     <div class="demand-radar-summary">
         <div><span>纳入统计任务</span><strong>{{ demand_radar_outcomes.summary.task_count }}</strong><small>当前周期创建</small></div>

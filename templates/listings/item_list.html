@@ -70,12 +70,13 @@
                 <input type="hidden" name="max_price" value="{{ max_price }}">
                 <input type="hidden" name="location" value="{% if location %}{{ location.id }}{% endif %}">
                 <label for="sort" class="small text-muted">排序</label>
-                <select id="sort" name="sort" class="form-select form-select-sm" onchange="this.form.submit()">
+                <select id="sort" name="sort" class="form-select form-select-sm">
                     <option value="latest" {% if sort == 'latest' %}selected{% endif %}>最新发布</option>
                     {% if query %}<option value="relevance" {% if sort == 'relevance' %}selected{% endif %}>相关度优先</option>{% endif %}
                     <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>价格从低到高</option>
                     <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>价格从高到低</option>
                 </select>
+                <button class="btn btn-outline-primary btn-sm" type="submit">应用</button>
             </form>
         </div>
 

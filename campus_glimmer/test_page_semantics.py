@@ -438,6 +438,33 @@ class TemplateHeadingOrderTests(SimpleTestCase):
 
         self.assertEqual(offenders, [], '\n'.join('  ' + item for item in offenders))
 
+class ImplicitSubmitTests(SimpleTestCase):
+    """select 控件不能把 onchange 自动提交当成唯一提交方式。
+
+    键盘用户在部分浏览器里移动 option 就会触发 change，读屏用户却很难知道表单已经
+    被提交。排序、统计周期和任务状态这类筛选都应保留显式“应用”按钮；这里从模板源
+    扫一遍，防止旧模式回潮。
+    """
+
+    IMPLICIT_SUBMIT = re.compile(
+        r"""onchange\s*=\s*["']this\.form\.submit\(\)["']""", re.I,
+    )
+
+    def test_filter_controls_have_explicit_submission(self):
+        offenders = []
+        for template in sorted(TEMPLATES_DIR.rglob('*.html')):
+            relative = template.relative_to(TEMPLATES_DIR).as_posix()
+            text = template.read_text(encoding='utf-8')
+            for match in self.IMPLICIT_SUBMIT.finditer(text):
+                line = text.count('\n', 0, match.start()) + 1
+                offenders.append('%s:%d' % (relative, line))
+
+        self.assertEqual(
+            offenders, [],
+            '以下模板仍依赖 onchange 自动提交，键盘和读屏用户缺少明确动作：\n'
+            + '\n'.join('  ' + item for item in offenders),
+        )
+
 class DemoContentMixin:
     """一套够跑通主要页面的演示数据。
 
