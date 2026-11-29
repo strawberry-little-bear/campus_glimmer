@@ -61,16 +61,16 @@ try {
                     <li class="nav-item"><a class="nav-link" href="{% url 'campaign_list' %}"{% if active_nav_section == 'campaigns' %} aria-current="page"{% endif %}><i class="bi bi-calendar-heart me-1" aria-hidden="true"></i>校园专题</a></li>
                     {% if user.is_authenticated %}
                     <li class="nav-item dropdown nav-action-dropdown">
-                        <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-plus-circle me-1" aria-hidden="true"></i>发布</button>
-                        <ul class="dropdown-menu nav-action-menu">
+                        <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="createNavMenu"><i class="bi bi-plus-circle me-1" aria-hidden="true"></i>发布</button>
+                        <ul class="dropdown-menu nav-action-menu" id="createNavMenu">
                             <li><a class="dropdown-item" href="{% url 'new_item' %}"><i class="bi bi-box-seam" aria-hidden="true"></i><span><strong>发布闲置</strong><small>出售、赠送或借用</small></span></a></li>
                             <li><a class="dropdown-item" href="{% url 'new_demand' %}"><i class="bi bi-megaphone" aria-hidden="true"></i><span><strong>发布求购</strong><small>描述你想找的东西</small></span></a></li>
                         </ul>
                     </li>
                     {% if user.is_staff %}
                     <li class="nav-item dropdown nav-action-dropdown">
-                        <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-speedometer2 me-1" aria-hidden="true"></i>管理</button>
-                        <ul class="dropdown-menu nav-action-menu">
+                        <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="adminNavMenu"><i class="bi bi-speedometer2 me-1" aria-hidden="true"></i>管理</button>
+                        <ul class="dropdown-menu nav-action-menu" id="adminNavMenu">
                             <li><a class="dropdown-item" href="{% url 'operations_dashboard' %}"><i class="bi bi-bar-chart-line" aria-hidden="true"></i><span><strong>运营看板</strong><small>指标、告警与复盘</small></span></a></li>
                             <li><a class="dropdown-item" href="{% url 'governance_workbench' %}"><i class="bi bi-shield-check" aria-hidden="true"></i><span><strong>治理工作台</strong><small>风险分级与处理队列</small></span></a></li>
                             <li><a class="dropdown-item" href="{% url 'moderation_queue' %}"><i class="bi bi-list-check" aria-hidden="true"></i><span><strong>内容审核</strong><small>待处理内容与申诉</small></span></a></li>
@@ -90,11 +90,11 @@ try {
                     <li class="nav-item"><a class="nav-link nav-icon-link nav-badge-link" href="{% url 'inbox' %}" title="消息中心" data-unread-endpoint="{% url 'unread_summary' %}" data-initial-messages="{{ unread_message_count }}" data-initial-notifications="{{ unread_notification_count }}"><i class="bi bi-chat-dots" aria-hidden="true"></i><span class="nav-unread-badge{% if not unread_message_count %} d-none{% endif %}" data-unread-badge="messages" aria-live="polite">{{ unread_message_count }}</span><span class="d-lg-none ms-2" data-unread-label="messages">消息中心{% if unread_message_count %}（{{ unread_message_count }}）{% endif %}</span></a></li>
                     <li class="nav-item"><a class="nav-link nav-icon-link nav-badge-link" href="{% url 'notification_list' %}" title="通知中心"><i class="bi bi-bell" aria-hidden="true"></i><span class="nav-unread-badge{% if not unread_notification_count %} d-none{% endif %}" data-unread-badge="notifications" aria-live="polite">{{ unread_notification_count }}</span><span class="d-lg-none ms-2" data-unread-label="notifications">通知中心{% if unread_notification_count %}（{{ unread_notification_count }}）{% endif %}</span></a></li>
                     <li class="nav-item dropdown">
-                        <button class="nav-link user-menu dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                            <img src="{{ user.profile.avatar.url }}" alt="{{ user.username }}" width="30" height="30" decoding="async">
+                        <button class="nav-link user-menu dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="userNavMenu">
+                            <img src="{{ user.profile.avatar.url }}" alt="" width="30" height="30" decoding="async">
                             <span>{{ user.username }}</span>
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" id="userNavMenu">
                             <li><a class="dropdown-item" href="{% url 'profile' %}"><i class="bi bi-person me-2" aria-hidden="true"></i>个人资料</a></li><li><a class="dropdown-item" href="{% url 'contribution_center' %}"><i class="bi bi-trophy me-2" aria-hidden="true"></i>互助贡献</a></li><li><a class="dropdown-item" href="{% url 'campus_verification' %}"><i class="bi bi-patch-check me-2" aria-hidden="true"></i>校园身份认证</a></li><li><a class="dropdown-item" href="{% url 'notification_preferences' %}"><i class="bi bi-sliders2 me-2" aria-hidden="true"></i>通知偏好</a></li>
                             <li><a class="dropdown-item" href="{% url 'my_items' %}"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>我的商品</a></li><li><a class="dropdown-item" href="{% url 'my_campaigns' %}"><i class="bi bi-stars me-2" aria-hidden="true"></i>我的专题足迹</a></li><li><a class="dropdown-item" href="{% url 'my_demands' %}"><i class="bi bi-bullseye me-2" aria-hidden="true"></i>我的求购</a></li><li><a class="dropdown-item" href="{% url 'my_orders' %}"><i class="bi bi-receipt me-2" aria-hidden="true"></i>我的交易</a></li><li><a class="dropdown-item" href="{% url 'my_gift_applications' %}"><i class="bi bi-gift me-2" aria-hidden="true"></i>我的领取申请</a></li><li><a class="dropdown-item" href="{% url 'my_reports' %}"><i class="bi bi-flag me-2" aria-hidden="true"></i>我的举报</a></li><li><a class="dropdown-item" href="{% url 'moderation_appeals' %}"><i class="bi bi-shield-exclamation me-2" aria-hidden="true"></i>我的内容申诉</a></li><li><a class="dropdown-item" href="{% url 'saved_search_list' %}"><i class="bi bi-bell me-2" aria-hidden="true"></i>关注的搜索</a></li><li><a class="dropdown-item" href="{% url 'browsing_history' %}"><i class="bi bi-clock-history me-2" aria-hidden="true"></i>最近浏览</a></li>
                             <li><a class="dropdown-item" href="{% url 'favorite_list' %}"><i class="bi bi-heart me-2" aria-hidden="true"></i>我的心愿单</a></li>

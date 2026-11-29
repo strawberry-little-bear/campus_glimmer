@@ -534,6 +534,45 @@ class DropdownToggleSemanticsTests(SimpleTestCase):
     浏览器默认的下拉交互不再依赖空锚点。
     """
 
+    def test_dropdown_toggles_expose_expandable_menu_state(self):
+        """每个触发器都要说明自己展开的是什么，而且目标必须存在。
+
+        Bootstrap 会在交互时更新 aria-expanded，但模板源本身也要有初始状态。
+        没有初始状态时，读屏软件在第一次听到控件时不知道它是展开还是折叠；
+        没有 aria-controls 时，辅助技术无法把触发器和随后的菜单关联起来。
+        """
+        offenders = []
+        total = 0
+        for template in sorted(TEMPLATES_DIR.rglob('*.html')):
+            relative = template.relative_to(TEMPLATES_DIR).as_posix()
+            builder = _parse(template.read_text(encoding='utf-8'))
+            for node in _iter_nodes(builder.root):
+                if node.attrs.get('data-bs-toggle') != 'dropdown':
+                    continue
+                total += 1
+                problems = []
+                if (node.attrs.get('aria-expanded') or '').strip() not in {'true', 'false'}:
+                    problems.append('缺少初始 aria-expanded')
+                controls = (node.attrs.get('aria-controls') or '').strip()
+                if not controls:
+                    problems.append('缺少 aria-controls')
+                else:
+                    menu = builder.by_id.get(controls)
+                    classes = (menu.attrs.get('class') or '').split() if menu else []
+                    if menu is None or 'dropdown-menu' not in classes:
+                        problems.append(f'aria-controls 目标 #{controls} 不是 dropdown-menu')
+
+                if problems:
+                    offenders.append('%s: %s' % (
+                        relative, '；'.join(problems)))
+
+        self.assertGreater(total, 0, '没有扫到下拉触发器，检查逻辑失效了')
+        self.assertEqual(
+            offenders, [],
+            '下拉触发器要能被辅助技术理解为可展开控件：\n'
+            + '\n'.join('  ' + item for item in offenders),
+        )
+
     def test_dropdown_toggles_are_real_buttons(self):
         offenders = []
         for template in sorted(TEMPLATES_DIR.rglob('*.html')):
