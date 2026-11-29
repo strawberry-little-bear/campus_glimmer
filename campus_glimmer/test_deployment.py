@@ -383,6 +383,33 @@ class VendoredStaticAssetTests(SimpleTestCase):
             self.assertIn(family, css)
 
 
+class BrandIdentityTests(SimpleTestCase):
+    """浏览器标签页也要能识别站点，并和站内品牌保持一致。
+
+    此前全站只有品牌 SVG 在 docs 里用于 README，页面本身没有 favicon。
+    浏览器会在每次请求 /favicon.ico 时拿到 404，多设备和书签里也缺少
+    一眼可辨的图标。这里复用同一套校园绿与星光符号，避免再长出第二套品牌。
+    """
+
+    def test_base_template_declares_theme_and_favicon(self):
+        base = (PROJECT_ROOT / 'templates' / 'base.html').read_text(encoding='utf-8')
+        self.assertIn('<meta name="theme-color" content="#146a50">', base)
+        self.assertIn('<link rel="icon" href=', base)
+        self.assertIn("href=\"{% static 'img/favicon.svg' %}\"", base)
+        self.assertIn('type="image/svg+xml"', base)
+
+    def test_favicon_is_checked_in_and_matches_the_brand_colors(self):
+        favicon = (PROJECT_ROOT / 'static' / 'img' / 'favicon.svg').read_text(encoding='utf-8')
+        self.assertIn('viewBox="0 0 128 128"', favicon)
+        self.assertIn('linearGradient', favicon)
+        for color in ('#65bf8c', '#1d8a68', '#146a50', '#f8c37f'):
+            self.assertIn(color, favicon)
+        # favicon 会被所有页面加载，不引入第三方资源；阴影滤镜在小尺寸下也不必要。
+        for host in ('unpkg.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'):
+            self.assertNotIn(host, favicon)
+        self.assertNotIn('filter', favicon)
+
+
 class TemplateStylesheetContractTests(SimpleTestCase):
     """模板里写上的每个自定义类名，都必须能在样式表里找到对应规则。
 
