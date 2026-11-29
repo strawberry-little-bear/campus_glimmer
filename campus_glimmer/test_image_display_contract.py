@@ -68,8 +68,9 @@ def attributes(tag):
 
 def role(tag, attrs):
     """把 <img> 分成商品图、无图占位图、与本契约无关的三类。"""
-    if 'data-image-preview' in attrs:
+    if 'data-image-preview' in tag:
         # 发布表单里的客户端预览，src 由 JS 在运行时改写，不参与服务端口径。
+        # Boolean data attribute 没有“=值”，不能靠解析后的 attrs 判断。
         return 'preview'
     src = attrs.get('src', '')
     if PLACEHOLDER_MARKER in src:
@@ -178,6 +179,21 @@ class ItemImageDisplayContractTests(SimpleTestCase):
             problems, [],
             '\u5546\u54c1\u56fe\u8981\u5e26 decoding="async"\u3002\u89e3\u7801\u653e\u5230\u4e3b\u7ebf\u7a0b\u4e4b\u5916\uff0c'
             '\u5217\u8868\u9875\u56fe\u591a\u7684\u65f6\u5019\u9996\u5c4f\u624d\u4e0d\u4f1a\u88ab\u4e00\u5c4f\u56fe\u7247\u7684\u89e3\u7801\u5361\u4f4f\u3002\n'
+            + '\n'.join(problems))
+
+    def test_item_editor_previews_decode_asynchronously(self):
+        previews = self._of('preview')
+        paths = {row[0] for row in previews}
+        self.assertEqual(paths, {'templates/listings/item_form.html'})
+        problems = [
+            '%s:%d \u7f3a decoding="async"' % (path, line)
+            for path, line, _tag, attrs, _kind in previews
+            if attrs.get('decoding') != 'async'
+        ]
+        self.assertEqual(
+            problems, [],
+            '\u53d1\u5e03\u8868\u5355\u7684\u56fe\u7247\u9884\u89c8\u4e5f\u8981\u5f02\u6b65\u89e3\u7801\uff0c'
+            '\u907f\u514d\u9009\u62e9\u5927\u56fe\u540e\u628a\u8868\u5355\u4ea4\u4e92\u5361\u4f4f\u3002\n'
             + '\n'.join(problems))
 
     def test_list_positions_lazy_load_and_heroes_stay_eager(self):

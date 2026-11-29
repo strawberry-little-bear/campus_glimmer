@@ -104,7 +104,7 @@
                     {% for hidden in image_form.hidden_fields %}{{ hidden }}{% endfor %}
                     <article class="item-editor-upload{% if image_form.instance.image %} has-image{% endif %}" data-image-card>
                         <div class="item-editor-upload-preview">
-                            <img id="preview-{{ forloop.counter }}" data-image-preview src="{% if image_form.instance.image %}{{ image_form.instance.image.url }}{% else %}{% static 'img/no-image.png' %}{% endif %}" alt="第 {{ forloop.counter }} 张商品图片预览">
+                            <img id="preview-{{ forloop.counter }}" data-image-preview src="{% if image_form.instance.image %}{{ image_form.instance.image.url }}{% else %}{% static 'img/no-image.png' %}{% endif %}" alt="第 {{ forloop.counter }} 张商品图片预览" decoding="async">
                             <span class="item-editor-upload-index">图片 {{ forloop.counter }}</span>
                         </div>
                         <div class="item-editor-upload-copy">
