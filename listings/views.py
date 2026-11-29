@@ -26,6 +26,7 @@ from django.utils.dateparse import parse_datetime
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_GET, require_POST
 
+from .activity_date_groups import build_activity_date_groups
 from .analytics import PERIOD_CHOICES, build_operations_dashboard, build_search_insights
 from .campaign_phase_review import build_campaign_phase_review
 # 专题摘要的订阅、缓冲与送达节奏。它读的是 campaign_analytics 汇总里那三个
@@ -16436,6 +16437,7 @@ def activity_center(request):
 
     return render(request, 'listings/activity_center.html', {
         'activity_rows': page_rows,
+        'activity_date_groups': build_activity_date_groups(page_rows, now=now),
         'activity_page_number': page_number,
         'activity_page_size': page_size,
         'activity_total': total_count,

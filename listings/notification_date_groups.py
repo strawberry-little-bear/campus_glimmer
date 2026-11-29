@@ -10,14 +10,14 @@ from datetime import timedelta
 from django.utils import timezone
 
 
-_WEEKDAYS = ('星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期日')
+WEEKDAYS = ('星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期日')
 
 
 def _display_time(notification):
     return notification.last_occurred_at or notification.created_at
 
 
-def _date_label(date, today):
+def format_date_label(date, today):
     if date == today:
         return '今天'
     if date == today - timedelta(days=1):
@@ -42,8 +42,8 @@ def build_notification_date_groups(notifications, *, now=None):
             groups_by_date[local_date] = {
                 'id': f'notification-date-{local_date.strftime("%Y%m%d")}',
                 'iso_date': local_date.isoformat(),
-                'label': _date_label(local_date, today),
-                'weekday': _WEEKDAYS[local_date.weekday()],
+                'label': format_date_label(local_date, today),
+                'weekday': WEEKDAYS[local_date.weekday()],
                 'notifications': [],
                 'page_unread_count': 0,
                 'page_count': 0,
