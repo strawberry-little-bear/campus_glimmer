@@ -102,9 +102,9 @@
                         <h2>{% if search_query %}“{{ search_query }}”的搜索结果{% else %}最近消息{% endif %}</h2>
                         <p>点击“查看对话”继续沟通；未读消息可以逐条或批量处理。</p>
                     </div>
-                    <ul class="nav inbox-tabs" id="messagesTabs" role="tablist">
-                        <li class="nav-item" role="presentation"><button class="nav-link active" id="received-tab" data-bs-toggle="tab" data-bs-target="#received" type="button" role="tab"><i class="bi bi-inbox me-2" aria-hidden="true"></i>收到的消息</button></li>
-                        <li class="nav-item" role="presentation"><button class="nav-link" id="sent-tab" data-bs-toggle="tab" data-bs-target="#sent" type="button" role="tab"><i class="bi bi-send me-2" aria-hidden="true"></i>发出的消息</button></li>
+                    <ul class="nav inbox-tabs" id="messagesTabs" role="tablist" aria-label="消息视图">
+                        <li class="nav-item" role="presentation"><button class="nav-link active" id="received-tab" data-bs-toggle="tab" data-bs-target="#received" type="button" role="tab" aria-controls="received" aria-selected="true" tabindex="0"><i class="bi bi-inbox me-2" aria-hidden="true"></i>收到的消息</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" id="sent-tab" data-bs-toggle="tab" data-bs-target="#sent" type="button" role="tab" aria-controls="sent" aria-selected="false" tabindex="-1"><i class="bi bi-send me-2" aria-hidden="true"></i>发出的消息</button></li>
                     </ul>
                 </div>
 

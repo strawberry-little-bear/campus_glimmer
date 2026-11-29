@@ -38,6 +38,8 @@ h1 之后直接跳了五级；卡片标题用 h3，让整个列表页从 h1 跳�
 8. SearchComboboxSemanticsTests 锁定全局搜索建议的组合框状态。输入框、
    aria-controls、aria-expanded、listbox 名称和 JS 维护的 option/active-descendant
    状态必须同时存在，否则自动补全对辅助技术就退化成一个普通输入框。
+9. MailboxTabSemanticsTests 锁定收件箱标签页的 tab/tablist/tabpanel 关系。
+   选中态、可聚焦位置和面板归属都要能在模板源里直接读到。
 
 第 2 类里的 id 引用完整性是后来补的，起因是一次真实的线上缺陷：Django 的
 BoundField.aria_describedby 会自动拼出 `id_<字段名>_helptext` /
@@ -1323,6 +1325,70 @@ class SearchComboboxSemanticsTests(SimpleTestCase):
         self.assertIn("setAttribute('role', 'option')", script)
         self.assertIn("setAttribute('aria-selected', selected ? 'true' : 'false')", script)
         self.assertIn("setAttribute('aria-activedescendant', optionNodes[index].id)", script)
+
+
+class MailboxTabSemanticsTests(SimpleTestCase):
+    """收件箱的 Bootstrap 标签页必须保持完整 ARIA tabs 语义。
+
+    标签页切换视觉上是普通导航，但对辅助技术来说是一组状态控件。只有
+    role="tab" 还不够：用户第一次听到控件时需要知道谁处于选中状态，
+    激活态也应决定键盘聚焦位置；没有 aria-controls，标签和随后的面板
+    会失去关联。
+    """
+
+    TEMPLATE = TEMPLATES_DIR / 'chat_messages' / 'inbox.html'
+
+    def _tab_parts(self):
+        builder = _parse(self.TEMPLATE.read_text(encoding='utf-8'))
+        tablists = [
+            node for node in _iter_nodes(builder.root)
+            if node.attrs.get('role') == 'tablist'
+        ]
+        tabs = [
+            node for node in _iter_nodes(builder.root)
+            if node.attrs.get('role') == 'tab'
+        ]
+        panels = [
+            node for node in _iter_nodes(builder.root)
+            if node.attrs.get('role') == 'tabpanel'
+        ]
+        self.assertEqual(len(tablists), 1, '收件箱应只有一组标签页')
+        self.assertEqual(len(tabs), 2, '收件箱应包含收件与发件两个标签')
+        self.assertEqual(len(panels), 2, '每个标签都必须有对应面板')
+        return builder, tablists[0], tabs, panels
+
+    def test_tablist_is_named_and_tabs_expose_selection_state(self):
+        builder, tablist, tabs, _ = self._tab_parts()
+        self.assertTrue(tablist.attrs.get('aria-label', '').strip())
+        for tab in tabs:
+            self.assertEqual(tab.attrs.get('type'), 'button')
+            self.assertTrue(_accessible_name(tab, builder.by_id).strip())
+            self.assertIn(tab.attrs.get('aria-selected'), {'true', 'false'})
+            self.assertIn(tab.attrs.get('tabindex'), {'0', '-1'})
+
+        selected = [
+            tab for tab in tabs if tab.attrs.get('aria-selected') == 'true'
+        ]
+        self.assertEqual(
+            len(selected), 1, '标签页必须恰好有一个初始选中态')
+        self.assertEqual(selected[0].attrs.get('tabindex'), '0')
+        self.assertIn('active', (selected[0].attrs.get('class') or '').split())
+
+    def test_tabs_and_panels_reference_each_other(self):
+        builder, _, tabs, panels = self._tab_parts()
+        for tab in tabs:
+            controls = tab.attrs.get('aria-controls')
+            panel = builder.by_id.get(controls)
+            self.assertIsNotNone(panel, f'aria-controls 目标 #{controls} 不存在')
+            self.assertEqual(panel.attrs.get('role'), 'tabpanel')
+            self.assertEqual(panel.attrs.get('aria-labelledby'), tab.attrs.get('id'))
+
+        labelled_tabs = {
+            panel.attrs.get('aria-labelledby') for panel in panels
+        }
+        self.assertEqual(
+            labelled_tabs, {tab.attrs.get('id') for tab in tabs},
+            '面板的 aria-labelledby 必须和所有标签一一对应')
 
 
 class StaffPageSemanticsTests(SemanticsChecksMixin, DemoContentMixin, TestCase):
