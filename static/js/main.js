@@ -53,19 +53,36 @@ const createSectionRevealer = function (panels, options) {
                 section.innerHTML = html;
                 section.classList.add('is-revealed');
                 section.removeAttribute(failedAttr);
+                section.removeAttribute('role');
+                section.removeAttribute('tabindex');
+                section.removeAttribute('aria-label');
                 settle();
             })
             .catch(function () {
                 // 取回失败不能留在「假装加载完」的状态：摘掉 is-revealed 让骨架
-                // 回来，点亮失败态，点一下分区重试。静默的空分区没人会深究，
-                // 用户只会以为这个看板本来就没数据。
+                // 回来，点亮失败态，让分区本身成为可键盘操作的重试控件。
+                // 只监听 click 会让键盘用户停在“点一下重试”的提示前动不了；
+                // role/tabindex/aria-label 会在内容取回成功后撤掉。
                 section.classList.remove('is-revealed');
                 section.setAttribute(failedAttr, '');
+                section.setAttribute('role', 'button');
+                section.setAttribute('tabindex', '0');
+                section.setAttribute('aria-label', '重新加载这个分区');
                 section._sectionLoad = null;
-                section.addEventListener('click', function retryOnce() {
+                const retryOnce = function (event) {
+                    const isKeyboardActivation = event.type === 'keydown'
+                        && (event.key === 'Enter' || event.key === ' ');
+                    if (event.type !== 'click' && !isKeyboardActivation) return;
+                    event.preventDefault();
                     section.removeEventListener('click', retryOnce);
+                    section.removeEventListener('keydown', retryOnce);
+                    section.removeAttribute('role');
+                    section.removeAttribute('tabindex');
+                    section.removeAttribute('aria-label');
                     loadSection(section).then(settle);
-                });
+                };
+                section.addEventListener('click', retryOnce);
+                section.addEventListener('keydown', retryOnce);
             });
         return section._sectionLoad;
     };

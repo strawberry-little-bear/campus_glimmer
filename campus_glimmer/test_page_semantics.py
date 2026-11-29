@@ -40,6 +40,8 @@ h1 之后直接跳了五级；卡片标题用 h3，让整个列表页从 h1 跳�
    状态必须同时存在，否则自动补全对辅助技术就退化成一个普通输入框。
 9. MailboxTabSemanticsTests 锁定收件箱标签页的 tab/tablist/tabpanel 关系。
    选中态、可聚焦位置和面板归属都要能在模板源里直接读到。
+10. DeferredSectionRetrySemanticsTests 锁定懒加载分区失败态的重试语义。
+    键盘用户必须能聚焦并用 Enter/Space 触发，不能只剩一个 click-only 提示。
 
 第 2 类里的 id 引用完整性是后来补的，起因是一次真实的线上缺陷：Django 的
 BoundField.aria_describedby 会自动拼出 `id_<字段名>_helptext` /
@@ -1389,6 +1391,40 @@ class MailboxTabSemanticsTests(SimpleTestCase):
         self.assertEqual(
             labelled_tabs, {tab.attrs.get('id') for tab in tabs},
             '面板的 aria-labelledby 必须和所有标签一一对应')
+
+
+class DeferredSectionRetrySemanticsTests(SimpleTestCase):
+    """懒加载分区失败后的重试入口不能只支持鼠标。"""
+
+    SCRIPT = PROJECT_ROOT / 'static' / 'js' / 'main.js'
+
+    def _script(self):
+        return self.SCRIPT.read_text(encoding='utf-8')
+
+    def test_failed_section_exposes_a_named_keyboard_control(self):
+        script = self._script()
+        for expected in (
+            "section.setAttribute('role', 'button')",
+            "section.setAttribute('tabindex', '0')",
+            "section.setAttribute('aria-label', '重新加载这个分区')",
+            "section.addEventListener('keydown', retryOnce)",
+        ):
+            self.assertIn(expected, script)
+
+    def test_retry_accepts_enter_and_space(self):
+        script = self._script()
+        self.assertIn("event.key === 'Enter'", script)
+        self.assertIn("event.key === ' '", script)
+        self.assertIn('event.preventDefault()', script)
+
+    def test_retry_semantics_are_removed_while_loading_and_on_success(self):
+        script = self._script()
+        for expected in (
+            "section.removeAttribute('role')",
+            "section.removeAttribute('tabindex')",
+            "section.removeAttribute('aria-label')",
+        ):
+            self.assertEqual(script.count(expected), 2, expected)
 
 
 class StaffPageSemanticsTests(SemanticsChecksMixin, DemoContentMixin, TestCase):

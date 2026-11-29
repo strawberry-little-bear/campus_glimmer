@@ -8894,7 +8894,7 @@ html.js .ops-section[data-ops-deferred][data-ops-failed]::before, html.js .si-se
 }
 
 html.js .ops-section[data-ops-deferred][data-ops-failed]::after, html.js .si-section[data-si-deferred][data-si-failed]::after {
-    content: "这个分区没取回来，点一下重试";
+    content: "这个分区没取回来，点一下或按 Enter 重试";
     cursor: pointer;
 }
 
