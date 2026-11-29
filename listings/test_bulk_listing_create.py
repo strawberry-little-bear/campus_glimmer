@@ -76,6 +76,18 @@ class BulkListingCreateTests(TestCase):
         self.assertEqual(len(response.context['formset'].forms), 5)
         self.assertEqual(response.context['max_bulk_rows'], 20)
 
+    def test_row_count_announces_bulk_workspace_changes(self):
+        self.client.force_login(self.seller)
+
+        response = self.client.get(self.url)
+
+        self.assertContains(response, 'data-row-count', html=False)
+        self.assertContains(
+            response,
+            'class="small text-muted" role="status" aria-live="polite"',
+            html=False,
+        )
+
     def test_creates_filled_rows_and_ignores_empty_rows(self):
         expires_at = timezone.now() + timedelta(days=10)
         expires_at_text = timezone.localtime(expires_at).strftime('%Y-%m-%dT%H:%M')
