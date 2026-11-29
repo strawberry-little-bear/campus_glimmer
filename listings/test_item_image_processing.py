@@ -150,6 +150,47 @@ class ItemImageFormNormalizationTests(TestCase):
                 self.assertEqual(image.format, 'WEBP')
                 self.assertLessEqual(max(image.size), MAX_EDGE_PIXELS)
 
+    def test_untouched_existing_row_is_not_reencoded(self):
+        upload = make_upload(width=2400, height=1300)
+        create_data = {
+            'images-TOTAL_FORMS': '1',
+            'images-INITIAL_FORMS': '0',
+            'images-MIN_NUM_FORMS': '0',
+            'images-MAX_NUM_FORMS': '5',
+        }
+        formset = ItemImageFormSet(
+            data=create_data, files={'images-0-image': upload}, instance=self.item,
+        )
+        self.assertTrue(formset.is_valid(), formset.non_form_errors())
+        formset.save()
+        stored_name = self.item.images.get().image.name
+
+        edit_data = {
+            'images-TOTAL_FORMS': '1',
+            'images-INITIAL_FORMS': '1',
+            'images-MIN_NUM_FORMS': '0',
+            'images-MAX_NUM_FORMS': '5',
+            'images-0-id': str(self.item.images.get().pk),
+        }
+        with patch(
+            'listings.forms.normalize_item_image',
+            side_effect=AssertionError('untouched row must not be re-encoded'),
+        ) as spy:
+            edit_formset = ItemImageFormSet(
+                data=edit_data, files={}, instance=self.item,
+            )
+            self.assertTrue(edit_formset.is_valid(), edit_formset.non_form_errors())
+            edit_formset.save()
+            spy.assert_not_called()
+        self.item.images.get().refresh_from_db()
+        self.assertEqual(self.item.images.get().image.name, stored_name)
+
+    def test_edit_page_does_not_render_a_widget_clear_checkbox(self):
+        self.client.force_login(self.seller)
+        response = self.client.get(reverse('new_item'))
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, 'name="images-0-image-clear"')
+
     def test_hard_limit_error_is_user_friendly(self):
         upload = make_upload(width=20, height=20)
         upload.size = MAX_UPLOAD_BYTES + 1

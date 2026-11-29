@@ -241,6 +241,25 @@ class LostFoundPhotoFormTests(TestCase):
         post.image.refresh_from_db()
         self.assertEqual(post.image.image.name, stored_name)
 
+    def test_an_untouched_edit_does_not_reencode_the_stored_photo(self):
+        self.client.post(
+            reverse('new_lost_found'), self._payload(photo=photo_upload()),
+        )
+        post = LostFoundPost.objects.get(reporter=self.owner)
+        stored_name = post.image.image.name
+
+        with patch(
+            'listings.forms.normalize_item_image',
+            side_effect=AssertionError('untouched edit must not be re-encoded'),
+        ) as spy:
+            response = self.client.post(
+                reverse('edit_lost_found', args=[post.id]), self._payload(),
+            )
+            self.assertEqual(response.status_code, 302)
+            spy.assert_not_called()
+        post.image.refresh_from_db()
+        self.assertEqual(post.image.image.name, stored_name)
+
     def test_a_new_photo_replaces_the_old_one_and_leaves_one_row(self):
         self.client.post(
             reverse('new_lost_found'), self._payload(photo=photo_upload()),
@@ -286,6 +305,14 @@ class LostFoundPhotoFormTests(TestCase):
 
         self.assertContains(edit_form, 'name="remove_photo"')
         self.assertContains(edit_form, post.image.list_image_url)
+
+    def test_the_photo_input_never_renders_a_widget_clear_checkbox(self):
+        self.client.post(
+            reverse('new_lost_found'), self._payload(photo=photo_upload()),
+        )
+        post = LostFoundPost.objects.get(reporter=self.owner)
+        edit_form = self.client.get(reverse('edit_lost_found', args=[post.id]))
+        self.assertNotContains(edit_form, 'name="photo-clear"')
 
     def test_the_list_page_renders_the_thumbnail(self):
         self.client.post(

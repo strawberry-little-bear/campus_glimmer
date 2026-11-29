@@ -2,6 +2,7 @@ from datetime import time, timedelta
 from decimal import Decimal
 
 from django import forms
+from django.core.files.uploadedfile import UploadedFile
 from django.db.models import Q
 from django.utils import timezone
 
@@ -401,7 +402,9 @@ BulkListingRowFormSet = forms.formset_factory(
 class ItemImageForm(StyledModelFormMixin, forms.ModelForm):
     image = forms.ImageField(
         label='图片', required=False,
-        widget=forms.ClearableFileInput(attrs={'accept': 'image/*'}),
+        # 删除已有图片走表单的 DELETE 控件；这里不需要 widget 自带的
+        # “Clear”复选框，避免它和产品删除入口语义冲突。
+        widget=forms.FileInput(attrs={'accept': 'image/*'}),
     )
 
     class Meta:
@@ -410,7 +413,9 @@ class ItemImageForm(StyledModelFormMixin, forms.ModelForm):
 
     def clean_image(self):
         image = self.cleaned_data.get('image')
-        if image is None:
+        # 只有新上传的文件需要规范化；未重新上传时 Field.clean 会把已存储
+        # 的 FieldFile 原样带回来，重编码只会白白损失画质。
+        if not isinstance(image, UploadedFile):
             return image
         try:
             return normalize_item_image(image)
@@ -836,7 +841,9 @@ class LostFoundPostForm(StyledModelFormMixin, forms.ModelForm):
     # LostFoundImage 里，表单这边只负责接收。取舍见 LostFoundImage 的说明。
     photo = forms.ImageField(
         label='物品照片', required=False,
-        widget=forms.ClearableFileInput(attrs={'accept': 'image/*'}),
+        # 移除已有照片走 remove_photo 复选框；widget 自带的“Clear”复选框
+        # 会和这个产品级入口打架，改用纯文件输入。
+        widget=forms.FileInput(attrs={'accept': 'image/*'}),
         help_text='可选。只拍物品本身，不要拍到校园卡、学生证、身份证、宿舍门牌或他人正脸。',
     )
     remove_photo = forms.BooleanField(
@@ -913,7 +920,9 @@ class LostFoundPostForm(StyledModelFormMixin, forms.ModelForm):
             elif expires_at > timezone.now() + timezone.timedelta(days=90):
                 self.add_error('expires_at', '截止时间不能超过 90 天。')
         photo = cleaned_data.get('photo')
-        if photo is not None:
+        # 只有新上传的文件需要规范化；未重新上传时这里拿到的是已存储的
+        # FieldFile，保持原样交给视图，避免每次编辑都重编码。
+        if isinstance(photo, UploadedFile):
             try:
                 cleaned_data['photo'] = normalize_item_image(photo)
             except ItemImageLimitError:
