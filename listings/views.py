@@ -77,6 +77,7 @@ from .notification_preference_usage import build_notification_preference_usage
 from .notification_preference_bypass_diagnosis import build_notification_preference_bypass_diagnosis
 from .notification_quiet_hours_shape import build_notification_quiet_hours_shape
 from .notification_aggregation_quality import build_notification_aggregation_quality
+from .notification_date_groups import build_notification_date_groups
 from .report_priority import (
     build_report_page, build_report_priority_for_report, build_report_queue,
 )
@@ -16246,8 +16247,12 @@ def notification_list(request):
         ).count()
     filter_params = request.GET.copy()
     filter_params.pop('page', None)
+    # Grouping is a display concern over this page only; it never changes the
+    # queryset, pagination or which rows a bulk action will touch.
+    notification_date_groups = build_notification_date_groups(page.object_list, now=now)
     return render(request, 'listings/notifications.html', {
         'notifications': page,
+        'notification_date_groups': notification_date_groups,
         'notification_page': page,
         'notification_total': paginator.count,
         'notification_total_all': notification_total_all,

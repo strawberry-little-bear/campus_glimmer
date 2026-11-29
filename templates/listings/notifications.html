@@ -111,8 +111,16 @@
     {% endif %}
 
     <div class="notification-list">
-        {% for notification in notifications %}
-        <div class="notification-entry">
+        {% for group in notification_date_groups %}
+        <section class="notification-date-group" aria-labelledby="{{ group.id }}">
+            <header class="notification-date-head">
+                <h2 id="{{ group.id }}">{{ group.label }}</h2>
+                <span class="notification-date-weekday">{{ group.weekday }}</span>
+                <span class="notification-date-counts">本页 {{ group.page_count }} 条{% if group.page_unread_count %} · 未读 {{ group.page_unread_count }} 条{% endif %}</span>
+            </header>
+            <div class="notification-date-items">
+            {% for notification in group.notifications %}
+            <div class="notification-entry">
             {% if not notification.is_read %}
             <label class="notification-select" title="选择通知">
                 <input type="checkbox" name="notification_ids" value="{{ notification.id }}" form="notification-bulk-form" class="notification-checkbox">
@@ -170,7 +178,9 @@
                 {% endfor %}
             </div>
             {% endif %}
-        </div>
+            </div>
+        </section>
+        {% endfor %}
         {% empty %}
         <div class="empty-state notification-empty">
             <i class="bi bi-bell-slash"></i>
