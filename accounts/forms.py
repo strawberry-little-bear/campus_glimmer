@@ -4,6 +4,9 @@ from django.contrib.auth.models import User
 
 from .models import CampusDomain, CampusVerification
 
+from django.core.files.uploadedfile import UploadedFile
+
+from .image_processing import AvatarImageLimitError, normalize_avatar_image
 from .models import Profile
 
 
@@ -68,11 +71,34 @@ class ProfileUpdateForm(StyledFormMixin, forms.ModelForm):
         model = Profile
         fields = ['avatar', 'bio', 'student_id', 'wechat', 'phone']
         labels = {'avatar': '头像', 'bio': '个人简介', 'student_id': '学号', 'wechat': '微信', 'phone': '电话'}
-        widgets = {'bio': forms.Textarea(attrs={'rows': 4, 'placeholder': '介绍一下自己吧～'})}
+        widgets = {
+            'avatar': forms.ClearableFileInput(attrs={'accept': 'image/*'}),
+            'bio': forms.Textarea(attrs={'rows': 4, 'placeholder': '介绍一下自己吧～'}),
+        }
+        help_texts = {
+            'avatar': '建议使用正方形图片；上传后会自动压缩为 512×512 的 WebP。',
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._style_fields()
+
+    def clean_avatar(self):
+        avatar = self.cleaned_data.get('avatar')
+        # False means “clear”, and ModelForm passes the stored path back when
+        # no new file was chosen. Only fresh uploads should be normalized.
+        if not isinstance(avatar, UploadedFile):
+            return avatar
+        try:
+            return normalize_avatar_image(avatar)
+        except AvatarImageLimitError:
+            raise forms.ValidationError(
+                '头像过大：不能超过 5 MB 或 2000 万像素。'
+            )
+        except Exception:
+            # Pillow 可能会携带本地路径或解码器细节；提示只指向下一步。
+            raise forms.ValidationError('头像处理失败，请换一张清晰的图片再试。')
+
 
 class CampusVerificationForm(StyledFormMixin, forms.ModelForm):
     class Meta:
