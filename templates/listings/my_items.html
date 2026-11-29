@@ -76,7 +76,7 @@
             <h2 id="seller-bulk-title">批量管理勾选商品</h2>
             <p>在“全部”页签勾选商品，再统一整理专题，或为即将到期的一批商品续期。</p>
         </div>
-        <span class="seller-selection-badge"><i class="bi bi-check2-square"></i>已选 <strong data-selected-count>0</strong> 件</span>
+        <span class="seller-selection-badge" role="status" aria-live="polite"><i class="bi bi-check2-square"></i>已选 <strong data-selected-count>0</strong> 件</span>
     </div>
     <form method="post" action="{% url 'bulk_assign_campaign' %}" id="bulk-campaign-form" class="seller-bulk-form">
         {% csrf_token %}

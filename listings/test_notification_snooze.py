@@ -234,6 +234,19 @@ class NotificationBulkSnoozeTests(TestCase):
         self.assertEqual(other_snoozed.snoozed_until, other_deadline)
         self.assertEqual(self.client.get(reverse('unread_summary')).json()['notifications'], 2)
 
+    def test_notification_center_announces_bulk_selection_count(self):
+        self.create_notification()
+
+        response = self.client.get(reverse('notification_list'), {'status': 'unread'})
+
+        self.assertContains(response, 'id="notification-selection-count"', html=False)
+        self.assertContains(
+            response,
+            'class="notification-selection-count" id="notification-selection-count" '
+            'role="status" aria-live="polite"',
+            html=False,
+        )
+
     def test_normalize_notification_ids_deduplicates_valid_ids_and_caps_batch(self):
         raw_ids = ['invalid', '1', '1', '0', '-2'] + [str(value) for value in range(2, 205)]
 

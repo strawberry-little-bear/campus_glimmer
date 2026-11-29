@@ -85,6 +85,19 @@ class MyItemsWorkspaceTests(TestCase):
         self.assertContains(response, '押金 ¥120.00')
         self.assertContains(response, '5 天借用')
 
+    def test_seller_selection_badge_announces_count_changes(self):
+        self.make_item('待批量整理教材')
+        self.client.force_login(self.seller)
+
+        response = self.client.get(reverse('my_items'))
+
+        self.assertContains(response, 'data-selected-count', html=False)
+        self.assertContains(
+            response,
+            'class="seller-selection-badge" role="status" aria-live="polite"',
+            html=False,
+        )
+
     def test_empty_workspace_keeps_tabs_and_publish_entry_visible(self):
         self.client.force_login(self.seller)
 

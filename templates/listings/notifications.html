@@ -91,7 +91,7 @@
     {% if notification_status_filter != 'read' %}
     <div class="notifications-bulk-panel">
         <label class="notification-select-all"><input type="checkbox" id="notification-select-all"><span>全选本页未读</span></label>
-        <span class="notification-selection-count" id="notification-selection-count">已选择 0 条</span>
+        <span class="notification-selection-count" id="notification-selection-count" role="status" aria-live="polite">已选择 0 条</span>
         <div class="notification-bulk-actions">
             {% if notification_status_filter == 'snoozed' %}
             <button type="submit" form="notification-bulk-form" formaction="{% url 'restore_selected_notifications' %}" class="btn btn-outline-primary btn-sm notification-bulk-submit" disabled><i class="bi bi-arrow-counterclockwise me-2"></i>恢复所选</button>
