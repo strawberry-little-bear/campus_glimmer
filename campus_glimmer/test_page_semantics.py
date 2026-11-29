@@ -1419,6 +1419,50 @@ class TouchTargetTests(SimpleTestCase):
             + '\n'.join('  ' + item for item in offenders),
         )
 
+
+class ProgressBarAccessibleValueTests(SimpleTestCase):
+    """进度条必须读得出名称和人类可理解的比例。
+
+    aria-valuenow 里的原始数值在不同组件里含义不同，读屏软件也不一定
+    统一播报百分比。这里要求每个 progressbar 都有名称和 aria-valuetext：
+    贡献进度读“40%”，补图进度读“3 件已完成，2 件待补图”。静态扫模板
+    可以覆盖空数据、他人视角和运营分支，避免只测到当前登录用户能看到的
+    一两条进度条。
+    """
+
+    TAG = re.compile(r'<\w+\b[^>]*>', re.I)
+    ROLE = re.compile(r'\brole=["\']progressbar["\']', re.I)
+    NAME = re.compile(r'\b(aria-label|aria-labelledby)=["\']([^"\']+)["\']', re.I)
+    VALUE_NOW = re.compile(r'\baria-valuenow=["\']([^"\']+)["\']', re.I)
+    VALUE_TEXT = re.compile(r'\baria-valuetext=["\']([^"\']+)["\']', re.I)
+
+    def test_every_progressbar_has_name_value_and_human_value_text(self):
+        offenders = []
+        for template in sorted(TEMPLATES_DIR.rglob('*.html')):
+            relative = template.relative_to(TEMPLATES_DIR).as_posix()
+            text = template.read_text(encoding='utf-8')
+            for match in self.TAG.finditer(text):
+                tag = match.group(0)
+                if not self.ROLE.search(tag):
+                    continue
+                line = text.count('\n', 0, match.start()) + 1
+                missing = []
+                if not self.NAME.search(tag):
+                    missing.append('aria-label/aria-labelledby')
+                if not self.VALUE_NOW.search(tag):
+                    missing.append('aria-valuenow')
+                if not self.VALUE_TEXT.search(tag):
+                    missing.append('aria-valuetext')
+                if missing:
+                    offenders.append('%s:%d 缺少 %s' % (
+                        relative, line, '、'.join(missing)))
+
+        self.assertEqual(
+            offenders, [],
+            '进度条对辅助技术不可理解：\n' + '\n'.join('  ' + item for item in offenders),
+        )
+
+
 class TableAccessibleNameTests(SimpleTestCase):
     """每张表都要有可访问名称：读屏软件进表之前，先得知道这是哪张表。
 

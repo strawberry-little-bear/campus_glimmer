@@ -55,7 +55,7 @@
                 {% else %}
                 <span>已达到当前贡献等级上限</span>
                 {% endif %}
-                <div class="progress" role="progressbar" aria-label="等级进度" aria-valuenow="{{ summary.progress_percent }}" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress" role="progressbar" aria-label="等级进度" aria-valuenow="{{ summary.progress_percent }}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="{{ summary.progress_percent }}%">
                     <div class="progress-bar" style="width: {{ summary.progress_percent }}%"></div>
                 </div>
             </div>
