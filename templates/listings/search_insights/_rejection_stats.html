@@ -33,7 +33,7 @@
             <td><span class="rewrite-candidate-confidence" data-level="{% if row.is_strong %}strong{% else %}weak{% endif %}">{{ row.threshold_display }}</span></td>
             <td>{% if row.last_seen %}{{ row.last_seen|date:"Y-m-d H:i" }}{% else %}&mdash;{% endif %}</td>
             <td class="synonym-effect-verdict">{{ row.note|default:"—" }}</td>
-            <td><form method="post" action="{% url 'restore_rewrite_candidate' %}" onsubmit="return confirm('撤销否决后，这条候选会重新参与挖掘，确定吗？');">{% csrf_token %}
+            <td><form method="post" action="{% url 'restore_rewrite_candidate' %}" data-confirm="撤销否决后，这条候选会重新参与挖掘，确定吗？">{% csrf_token %}
                 <input type="hidden" name="source" value="{{ row.source }}">
                 <input type="hidden" name="target" value="{{ row.target }}">
                 <button class="btn btn-outline-secondary btn-sm" type="submit"><i class="bi bi-arrow-counterclockwise me-1"></i>撤销否决</button>

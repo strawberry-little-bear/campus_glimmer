@@ -465,6 +465,34 @@ class ImplicitSubmitTests(SimpleTestCase):
             + '\n'.join('  ' + item for item in offenders),
         )
 
+class InlineEventHandlerTests(SimpleTestCase):
+    """模板不允许再写 on* 内联事件处理器。
+
+    内联处理器要求 CSP 放行 unsafe-inline，也让行为散在各模板里无法统一。
+    需要脚本参与的行为统一收敛到 main.js：提交确认用声明式的 data-confirm，
+    其余交互用事件委托。这里扫模板源，防止旧模式回潮。
+    """
+
+    INLINE_HANDLER = re.compile(
+        r"""\son(?:click|submit|change|input|load)\s*=""", re.I,
+    )
+
+    def test_templates_do_not_bind_inline_event_handlers(self):
+        offenders = []
+        for template in sorted(TEMPLATES_DIR.rglob('*.html')):
+            relative = template.relative_to(TEMPLATES_DIR).as_posix()
+            text = template.read_text(encoding='utf-8')
+            for match in self.INLINE_HANDLER.finditer(text):
+                line = text.count('\n', 0, match.start()) + 1
+                offenders.append('%s:%d' % (relative, line))
+
+        self.assertEqual(
+            offenders, [],
+            '以下模板仍使用内联 on* 事件处理器，请改为 main.js 里的委托或 '
+            'data-confirm 声明：\n' + '\n'.join('  ' + item for item in offenders),
+        )
+
+
 class DemoContentMixin:
     """一套够跑通主要页面的演示数据。
 

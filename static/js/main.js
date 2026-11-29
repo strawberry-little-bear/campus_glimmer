@@ -548,3 +548,17 @@ document.addEventListener('DOMContentLoaded', function () {
     refreshUnreadCounts();
     window.setInterval(refreshUnreadCounts, 30000);
 });
+
+/* ------------------------------------------------------------------
+   危险操作确认（data-confirm）
+
+   以前散在模板里的是 onsubmit="return confirm(...)" 内联处理器：CSP
+   禁掉 unsafe-inline 后整条失效，而且行为在模板之间悄悄分叉。改成
+   声明式的 data-confirm：表单带这个属性，提交前统一在这里弹确认，
+   文案跟在属性值里。脚本关掉时表单照常提交——确认是增强，不是门槛。
+------------------------------------------------------------------ */
+document.addEventListener('submit', function (event) {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-confirm')) return;
+    if (!window.confirm(form.getAttribute('data-confirm'))) event.preventDefault();
+});

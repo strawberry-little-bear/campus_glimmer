@@ -100,7 +100,7 @@
                 <input type="hidden" name="next" value="{{ request.get_full_path }}">
                 <button class="btn btn-sm {% if saved_search.is_active %}btn-outline-secondary{% else %}btn-outline-primary{% endif %}" type="submit">{% if saved_search.is_active %}<i class="bi bi-pause me-1"></i>暂停提醒{% else %}<i class="bi bi-play me-1"></i>恢复提醒{% endif %}</button>
             </form>
-            <form method="post" action="{% url 'delete_saved_search' saved_search.id %}" onsubmit="return confirm('确定删除这条关注搜索吗？');">
+            <form method="post" action="{% url 'delete_saved_search' saved_search.id %}" data-confirm="确定删除这条关注搜索吗？">
                 {% csrf_token %}
                 <input type="hidden" name="next" value="{{ request.get_full_path }}">
                 <button class="btn btn-sm btn-link text-danger" type="submit"><i class="bi bi-trash3 me-1"></i>删除</button>
