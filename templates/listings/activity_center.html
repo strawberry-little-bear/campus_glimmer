@@ -50,7 +50,7 @@
 
     <div class="activity-feed" aria-label="站内动态时间线">
         {% for group in activity_date_groups %}
-        <section class="notification-date-group activity-date-group" aria-labelledby="{{ group.id }}">
+        <section class="notification-date-group" aria-labelledby="{{ group.id }}">
             <header class="notification-date-head">
                 <h2 id="{{ group.id }}">{{ group.label }}</h2>
                 <span class="notification-date-weekday">{{ group.weekday }}</span>
