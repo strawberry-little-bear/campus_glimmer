@@ -4,6 +4,7 @@
 from io import BytesIO
 from unittest.mock import patch
 
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.test import TestCase
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -217,6 +218,20 @@ class ItemImageFormNormalizationTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, '单张不超过 10 MB 或 2000 万像素')
         self.assertContains(response, 'accept="image/*"')
+
+    def test_upload_page_announces_client_side_size_guard(self):
+        self.client.force_login(self.seller)
+        response = self.client.get(reverse('new_item'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '图片过大：单张不能超过 10 MB，请压缩后再选择。')
+
+    def test_stylesheet_styles_the_image_status_error(self):
+        css = (settings.BASE_DIR / 'static' / 'css' / 'style.css').read_text(
+            encoding='utf-8',
+        )
+
+        self.assertIn('[data-image-status].is-error', css)
 
     def test_invalid_image_still_gets_field_level_validation(self):
         upload = SimpleUploadedFile(

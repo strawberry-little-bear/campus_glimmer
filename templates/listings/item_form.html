@@ -229,14 +229,31 @@
         let objectUrl = null;
 
         if (input) {
+            // 与服务端硬上限保持一致（listings.image_processing）。
+            const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
             input.addEventListener('change', function () {
                 const file = input.files && input.files[0];
                 if (!file || !preview) return;
+                if (file.size > MAX_IMAGE_BYTES) {
+                    // 超限文件当场拦下，不用等提交后才发现被拒。
+                    if (objectUrl) URL.revokeObjectURL(objectUrl);
+                    objectUrl = null;
+                    input.value = '';
+                    card.classList.remove('has-new-image');
+                    if (status) {
+                        status.textContent = '图片过大：单张不能超过 10 MB，请压缩后再选择。';
+                        status.classList.add('is-error');
+                    }
+                    return;
+                }
                 if (objectUrl) URL.revokeObjectURL(objectUrl);
                 objectUrl = URL.createObjectURL(file);
                 preview.src = objectUrl;
                 card.classList.add('has-image', 'has-new-image');
-                if (status) status.textContent = file.name;
+                if (status) {
+                    status.classList.remove('is-error');
+                    status.textContent = file.name;
+                }
             });
         }
 

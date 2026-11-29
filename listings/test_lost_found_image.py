@@ -11,6 +11,7 @@ from datetime import timedelta
 from io import BytesIO
 from unittest.mock import patch
 
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.core.files.storage import default_storage
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -305,6 +306,18 @@ class LostFoundPhotoFormTests(TestCase):
 
         self.assertContains(edit_form, 'name="remove_photo"')
         self.assertContains(edit_form, post.image.list_image_url)
+
+    def test_the_photo_input_announces_a_client_side_size_guard(self):
+        new_form = self.client.get(reverse('new_lost_found'))
+        self.assertContains(new_form, 'aria-live="polite"')
+        self.assertContains(new_form, '图片过大：单张不能超过 10 MB，请压缩后再选择。')
+
+    def test_the_stylesheet_styles_the_photo_status(self):
+        css = (settings.BASE_DIR / 'static' / 'css' / 'style.css').read_text(
+            encoding='utf-8',
+        )
+        self.assertIn('.lost-found-photo-status', css)
+        self.assertIn('.lost-found-photo-status.is-error', css)
 
     def test_the_photo_input_never_renders_a_widget_clear_checkbox(self):
         self.client.post(
