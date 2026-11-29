@@ -493,6 +493,36 @@ class InlineEventHandlerTests(SimpleTestCase):
         )
 
 
+class ButtonTypeTests(SimpleTestCase):
+    """每个 <button> 都要写显式 type。
+
+    button 的默认 type 是 submit，浏览器行为没问题，但依赖默认值意味着
+    任何人后续在表单里加一个“看起来像按钮”的控件都可能顺手触发提交。
+    显式写出 type 让意图可见：submit 就是提交，button 就只是普通按钮。
+    这里扫模板源，防止新的无 type 按钮混进来。
+    """
+
+    BUTTON_TAG = re.compile(r'<button\b([^>]*)>', re.I)
+    TYPE_ATTR = re.compile(r'\btype\s*=', re.I)
+
+    def test_every_button_has_an_explicit_type(self):
+        offenders = []
+        for template in sorted(TEMPLATES_DIR.rglob('*.html')):
+            relative = template.relative_to(TEMPLATES_DIR).as_posix()
+            text = template.read_text(encoding='utf-8')
+            for match in self.BUTTON_TAG.finditer(text):
+                if self.TYPE_ATTR.search(match.group(1)):
+                    continue
+                line = text.count('\n', 0, match.start()) + 1
+                offenders.append('%s:%d' % (relative, line))
+
+        self.assertEqual(
+            offenders, [],
+            '以下模板里的 <button> 缺少显式 type，请写明 type="submit" 或 '
+            'type="button"：\n' + '\n'.join('  ' + item for item in offenders),
+        )
+
+
 class DemoContentMixin:
     """一套够跑通主要页面的演示数据。
 
