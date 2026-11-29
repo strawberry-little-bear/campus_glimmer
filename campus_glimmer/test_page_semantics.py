@@ -12,7 +12,7 @@ h1 之后直接跳了五级；卡片标题用 h3，让整个列表页从 h1 跳�
 这里用 Django test client 渲染同一批页面，再配一个 stdlib 的轻量 DOM 做同样的
 检查。没有新依赖，跑起来是秒级，可以挂在每次提交上。
 
-六类检查各有分工：
+以下检查各有分工：
 
 1. TemplateHeadingOrderTests 只读模板文件，不渲染。它能在没有数据、没有请求的
    情况下发现标题跳级，覆盖浏览器审计够不到的分支（空状态、他人视角）。
@@ -34,6 +34,10 @@ h1 之后直接跳了五级；卡片标题用 h3，让整个列表页从 h1 跳�
    42px / 72px / 89.6px 这类固定长度时，首格自然是图标、时间戳、序号这类一两个字的东西；
    模板长大后有人往同一行塞九字标签，轨道放不下就折行，行高从 20px 涨到 59px。
    浏览器审计要逐页逐宽度量才抓得到，这里改成扫样式表 + 模板源。
+
+8. SearchComboboxSemanticsTests 锁定全局搜索建议的组合框状态。输入框、
+   aria-controls、aria-expanded、listbox 名称和 JS 维护的 option/active-descendant
+   状态必须同时存在，否则自动补全对辅助技术就退化成一个普通输入框。
 
 第 2 类里的 id 引用完整性是后来补的，起因是一次真实的线上缺陷：Django 的
 BoundField.aria_describedby 会自动拼出 `id_<字段名>_helptext` /
@@ -1279,6 +1283,46 @@ class NavigationSemanticsTests(DemoContentMixin, TestCase):
                 if actual != wanted:
                     problems.append('%s：期望 %r，实际 %r' % (label, wanted, actual))
         self.assertEqual(problems, [], '\n'.join('  ' + item for item in problems))
+
+
+class SearchComboboxSemanticsTests(SimpleTestCase):
+    """全局搜索的自动补全必须保持完整组合框语义。
+
+    搜索框不只是普通输入框：它通过 JS 打开一个建议弹层。没有
+    role="combobox"，读屏软件不知道状态会变化；没有 aria-controls，
+    输入框和 listbox 脱节；没有初始 aria-expanded，第一次聚焦时无法
+    告诉用户弹层是关闭的。这里直接锁定模板源里的基础契约。
+    """
+
+    def _combobox(self):
+        builder = _parse((TEMPLATES_DIR / 'base.html').read_text(encoding='utf-8'))
+        inputs = [
+            node for node in _iter_nodes(builder.root, {'input'})
+            if node.attrs.get('role') == 'combobox'
+        ]
+        self.assertEqual(len(inputs), 1, '全局搜索应只有一个组合框输入')
+        return builder, inputs[0]
+
+    def test_search_input_has_combobox_state_and_a_real_popup(self):
+        builder, node = self._combobox()
+        self.assertEqual(node.attrs.get('type'), 'search')
+        self.assertEqual(node.attrs.get('aria-label'), '搜索商品')
+        self.assertEqual(node.attrs.get('aria-autocomplete'), 'list')
+        self.assertEqual(node.attrs.get('aria-expanded'), 'false')
+
+        controls = node.attrs.get('aria-controls')
+        self.assertEqual(controls, 'search-suggestions')
+        menu = builder.by_id.get(controls)
+        self.assertIsNotNone(menu, '组合框必须指向真实的建议弹层')
+        self.assertEqual(menu.attrs.get('role'), 'listbox')
+        self.assertEqual(menu.attrs.get('aria-label'), '搜索建议')
+        self.assertIn('hidden', menu.attrs)
+
+    def test_search_suggestion_script_maintains_option_semantics(self):
+        script = (PROJECT_ROOT / 'static' / 'js' / 'main.js').read_text(encoding='utf-8')
+        self.assertIn("setAttribute('role', 'option')", script)
+        self.assertIn("setAttribute('aria-selected', selected ? 'true' : 'false')", script)
+        self.assertIn("setAttribute('aria-activedescendant', optionNodes[index].id)", script)
 
 
 class StaffPageSemanticsTests(SemanticsChecksMixin, DemoContentMixin, TestCase):
