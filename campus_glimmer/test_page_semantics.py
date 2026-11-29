@@ -28,7 +28,9 @@ h1 之后直接跳了五级；卡片标题用 h3，让整个列表页从 h1 跳�
    当前页带 aria-current="page"。分页按钮长得都一样——一个图标或一串数字，
    同页出现多个分页器时更是完全无法分辨；而它只在数据够多页时才渲染出来，
    演示数据不特意造够页数就照不到，只能静态扫。
-6. GridFirstCellTests 约束窄首列网格的首格内容。第一轨写成
+6. DecorativeIconSemanticsTests 扫模板源，要求 Bootstrap 图标显式标记 aria-hidden。图标字体本身不该被当作文字朗读，名称必须放在相邻文本或父级控件上。
+
+7. GridFirstCellTests 约束窄首列网格的首格内容。第一轨写成
    42px / 72px / 89.6px 这类固定长度时，首格自然是图标、时间戳、序号这类一两个字的东西；
    模板长大后有人往同一行塞九字标签，轨道放不下就折行，行高从 20px 涨到 59px。
    浏览器审计要逐页逐宽度量才抓得到，这里改成扫样式表 + 模板源。
@@ -1474,6 +1476,47 @@ class ProgressBarAccessibleValueTests(SimpleTestCase):
         self.assertEqual(
             offenders, [],
             '进度条对辅助技术不可理解：\n' + '\n'.join('  ' + item for item in offenders),
+        )
+
+
+class DecorativeIconSemanticsTests(SimpleTestCase):
+    """Bootstrap 图标只负责视觉，不向辅助技术暴露假名称。
+
+    图标字体的字符会被读屏软件念成无意义的字形名，或者像正文一样制造噪声。
+    语义必须放在可见文本、aria-label 或父级控件上；图标本身用
+    aria-hidden="true" 明确排除。静态扫描所有模板源，可以覆盖循环、空状态和
+    渲染态演示数据碰不到的分支。
+    """
+
+    TAG = re.compile(r'<\w+\b[^>]*>', re.I)
+    CLASS = re.compile(r'\bclass=["\']([^"\']*)["\']', re.I)
+    HIDDEN = re.compile(r'\baria-hidden=["\']([^"\']*)["\']', re.I)
+
+    def _is_bootstrap_icon(self, class_value):
+        return any(item == 'bi' or item.startswith('bi-')
+                   for item in re.split(r'\s+', class_value.strip()))
+
+    def test_bootstrap_icons_are_marked_decorative(self):
+        offenders = []
+        total = 0
+        for template in sorted(TEMPLATES_DIR.rglob('*.html')):
+            relative = template.relative_to(TEMPLATES_DIR).as_posix()
+            text = template.read_text(encoding='utf-8')
+            for match in self.TAG.finditer(text):
+                class_match = self.CLASS.search(match.group(0))
+                if not class_match or not self._is_bootstrap_icon(class_match.group(1)):
+                    continue
+                total += 1
+                hidden = self.HIDDEN.search(match.group(0))
+                if not hidden or hidden.group(1).strip().lower() != 'true':
+                    line = text.count('\n', 0, match.start()) + 1
+                    offenders.append('%s:%d 的 Bootstrap 图标缺 aria-hidden="true"' % (
+                        relative, line))
+
+        self.assertGreater(total, 0, '没有扫到 Bootstrap 图标，检查逻辑失效了')
+        self.assertEqual(
+            offenders, [],
+            '装饰图标会污染可访问性树：\n' + '\n'.join('  ' + item for item in offenders),
         )
 
 

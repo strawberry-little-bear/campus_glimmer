@@ -45,12 +45,12 @@
         <div class="supply-lifecycle-block-heading"><strong>调度建议</strong><span>仅在越过阈值时给出</span></div>
         <ul>
             {% for recommendation in task_run_health.recommendations %}
-            <li><i class="bi bi-lightbulb me-1"></i>{{ recommendation }}</li>
+            <li><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>{{ recommendation }}</li>
             {% endfor %}
         </ul>
     </div>
     {% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>静默天数按最近一次<i>成功</i>运行计算：一直失败的命令同样每天都在跑，若按任意运行计算就会把自己伪装成健康的。--dry-run 只统计发送范围、不写入任何通知，默认不计入成功率。失败记录写在独立短事务里，业务事务回滚也不会带走失败证据，异常仍会原样抛出，不会因为接了台账就被吞掉。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>静默天数按最近一次<i>成功</i>运行计算：一直失败的命令同样每天都在跑，若按任意运行计算就会把自己伪装成健康的。--dry-run 只统计发送范围、不写入任何通知，默认不计入成功率。失败记录写在独立短事务里，业务事务回滚也不会带走失败证据，异常仍会原样抛出，不会因为接了台账就被吞掉。</div>
 
 </section>
 
@@ -92,9 +92,9 @@
     <div class="supply-lifecycle-recommendations mt-3">
         <div class="supply-lifecycle-block-heading"><strong>怎么读这张表</strong><span>分类只说明失败长什么样，不代表严重程度</span></div>
         <ul>
-            <li><i class="bi bi-info-circle me-1"></i>{{ task_run_failure_causes.summary }}</li>
-            <li><i class="bi bi-exclamation-triangle me-1"></i>同一个异常名可能是致命的配置错误，也可能只是“今天没有到期订单”的正常提前返回；分类不能代替判断，具体如何处理请结合原始备注和上方的调度健康面板。</li>
-            <li><i class="bi bi-search me-1"></i>未归类的失败说明备注里没有可识别的异常名，这类行需要回到调度日志里直接看堆栈。</li>
+            <li><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ task_run_failure_causes.summary }}</li>
+            <li><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>同一个异常名可能是致命的配置错误，也可能只是“今天没有到期订单”的正常提前返回；分类不能代替判断，具体如何处理请结合原始备注和上方的调度健康面板。</li>
+            <li><i class="bi bi-search me-1" aria-hidden="true"></i>未归类的失败说明备注里没有可识别的异常名，这类行需要回到调度日志里直接看堆栈。</li>
         </ul>
     </div>
 </section>

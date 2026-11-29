@@ -47,12 +47,12 @@
         {% endif %}
     </div>
 
-    <p class="phase-preparation-note mt-3"><i class="bi bi-info-circle me-1"></i>{{ academic_phase_supply_preparation.summary }}{% if not academic_phase_supply_preparation.benchmark_kind_matched %} 未找到同学期的历史同阶段，基准退到最近的其它学期类型，季节解释要更谨慎。{% endif %}</p>
+    <p class="phase-preparation-note mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ academic_phase_supply_preparation.summary }}{% if not academic_phase_supply_preparation.benchmark_kind_matched %} 未找到同学期的历史同阶段，基准退到最近的其它学期类型，季节解释要更谨慎。{% endif %}</p>
     <p class="phase-preparation-note mb-0">7 天供给基准只是把历史阶段的新增商品折算成等长窗口，<b>不是运营目标</b>；当前现货是构建面板那一刻的快照，不预测阶段开始时还剩多少。搜索和求购按记录上的分类外键聚合，分类删除后只能归入未设置分类，不回填历史。</p>
     {% else %}
     <div class="empty-inline mt-3">{{ academic_phase_supply_preparation.empty_reason }}</div>
     {% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>这里只输出分类聚合，不输出搜索词、标题、用户或链接；不自动配置专题、不改推荐、不发提醒、不创建任务。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>这里只输出分类聚合，不输出搜索词、标题、用户或链接；不自动配置专题、不改推荐、不发提醒、不创建任务。</div>
 </section><section class="content-card ops-panel mb-4 snapshot-quality-panel">
     <div class="ops-panel-heading">
         <div><span class="eyebrow eyebrow-soft">Snapshot</span><h2>学期阶段统计快照</h2></div>
@@ -82,7 +82,7 @@
                 </tbody>
             </table>
         </div>
-        <p class="snapshot-quality-note mb-0 mt-2"><i class="bi bi-info-circle me-1"></i>覆盖率的分母是应有阶段而不是快照行：用快照行当分母会把孤儿行算成「已覆盖」的一部分，而孤儿恰恰是多余的那些。</p>
+        <p class="snapshot-quality-note mb-0 mt-2"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>覆盖率的分母是应有阶段而不是快照行：用快照行当分母会把孤儿行算成「已覆盖」的一部分，而孤儿恰恰是多余的那些。</p>
 
         <div class="snapshot-quality-block-heading mt-3"><strong>匹配键失效与停用残留</strong><span>两件事分开报，不混在一个数里</span></div>
         <div class="ops-table-wrap">
@@ -103,7 +103,7 @@
                 </tbody>
             </table>
         </div>
-        <p class="snapshot-quality-note mb-0 mt-2"><i class="bi bi-info-circle me-1"></i>把停用残留算进孤儿，等于把一条被写死的行为报成故障。所以孤儿只指「学期还启用着、匹配键却对不上」——最常见的原因是改过 <code>AcademicTerm.starts_on</code>：<code>AcademicPhase.start_date</code> 是算出来的属性（<code>term.starts_on + start_offset</code>），一改整体平移，唯一约束全部失配，旧行不会被更新、只会被新键旁置。<b>台账里那次运行显示的「刷新阶段快照」条数不会有任何变化</b>，所以这件事只能从表里读出来。</p>
+        <p class="snapshot-quality-note mb-0 mt-2"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>把停用残留算进孤儿，等于把一条被写死的行为报成故障。所以孤儿只指「学期还启用着、匹配键却对不上」——最常见的原因是改过 <code>AcademicTerm.starts_on</code>：<code>AcademicPhase.start_date</code> 是算出来的属性（<code>term.starts_on + start_offset</code>），一改整体平移，唯一约束全部失配，旧行不会被更新、只会被新键旁置。<b>台账里那次运行显示的「刷新阶段快照」条数不会有任何变化</b>，所以这件事只能从表里读出来。</p>
 
         {% if academic_term_snapshot_quality.orphan_rows.orphan_rows %}
         <div class="ops-table-wrap mt-2">
@@ -184,9 +184,9 @@
             </table>
         </div>
         {% endif %}
-        <p class="snapshot-quality-note mb-0 mt-2"><i class="bi bi-info-circle me-1"></i>「没被刷到」和孤儿是两个角度：孤儿是<b>表里有当前不存在的阶段</b>，这里是<b>当前存在的阶段没被刷到</b>。两者都报，互不替代。前者对应的阶段已经被删或学期已停用，后者对应的阶段还在、只是没写到。</p>
+        <p class="snapshot-quality-note mb-0 mt-2"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>「没被刷到」和孤儿是两个角度：孤儿是<b>表里有当前不存在的阶段</b>，这里是<b>当前存在的阶段没被刷到</b>。两者都报，互不替代。前者对应的阶段已经被删或学期已停用，后者对应的阶段还在、只是没写到。</p>
 
-        <p class="snapshot-quality-note mb-0 mt-3"><i class="bi bi-info-circle me-1"></i>{{ academic_term_snapshot_quality.summary }}</p>
+        <p class="snapshot-quality-note mb-0 mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ academic_term_snapshot_quality.summary }}</p>
         {% for note in academic_term_snapshot_quality.recommendations %}
         <p class="snapshot-quality-note mb-0">{{ note }}</p>
         {% endfor %}
@@ -195,5 +195,5 @@
         <p class="snapshot-quality-note mb-0">本模块只报告，不刷新任何快照、不删任何孤儿行、不改任何 <code>AcademicTerm.starts_on</code>、不删任何 <code>AcademicPhase</code>、不改唯一约束、不加迁移。</p>
     </div>
     {% else %}<div class="empty-inline mt-3">快照表还是空的。第一次运行 <code>sync_academic_calendar</code> 之后，这里会开始统计。</div>{% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>这张表从迁移 0052 起长期只被写；学期日历现在会按封闭阶段读取它，本面板继续负责表自身的规模、覆盖、孤儿行与刷新状态。覆盖率低于 {{ academic_term_snapshot_quality.metrics.coverage_warn_percent }}% 时才单独提示，百分之几的缺口可以是手工维护的正常痕迹。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>这张表从迁移 0052 起长期只被写；学期日历现在会按封闭阶段读取它，本面板继续负责表自身的规模、覆盖、孤儿行与刷新状态。覆盖率低于 {{ academic_term_snapshot_quality.metrics.coverage_warn_percent }}% 时才单独提示，百分之几的缺口可以是手工维护的正常痕迹。</div>
 </section>

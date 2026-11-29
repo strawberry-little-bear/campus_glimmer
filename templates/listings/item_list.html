@@ -12,16 +12,16 @@
             {% if query %}正在为你筛选“{{ query }}”
             {% elif location %}正在浏览 {{ location.name }} 附近的好物
             {% else %}找到适合自己的好物，也把不再需要的分享出去。{% endif %}
-            {% if query and search_terms|length > 1 %}<span class="d-block small text-muted mt-2"><i class="bi bi-stars me-1"></i>已扩展匹配：{% for term in search_terms %}{% if not forloop.first %}{{ term }}{% if not forloop.last %}、{% endif %}{% endif %}{% endfor %}</span>{% endif %}
+            {% if query and search_terms|length > 1 %}<span class="d-block small text-muted mt-2"><i class="bi bi-stars me-1" aria-hidden="true"></i>已扩展匹配：{% for term in search_terms %}{% if not forloop.first %}{{ term }}{% if not forloop.last %}、{% endif %}{% endif %}{% endfor %}</span>{% endif %}
         </p>
     </div>
-    {% if user.is_authenticated %}<a href="{% url 'new_item' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-2"></i>发布闲置</a>{% endif %}
+    {% if user.is_authenticated %}<a href="{% url 'new_item' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>发布闲置</a>{% endif %}
 </div>
 
 <div class="row g-4">
     <aside class="col-lg-3">
         <div class="filter-panel mb-4">
-            <div class="filter-title"><span>商品分类</span><i class="bi bi-sliders2"></i></div>
+            <div class="filter-title"><span>商品分类</span><i class="bi bi-sliders2" aria-hidden="true"></i></div>
             <a class="filter-link {% if not category %}active{% endif %}" href="{% url 'item_list' %}">全部商品 <span>{{ page_obj.paginator.count }}</span></a>
             {% for category_option in categories %}
             <a class="filter-link {% if category and category_option.id == category.id %}active{% endif %}" href="{% url 'item_list_by_category' category_option.id %}">{{ category_option.name }} <span>{{ category_option.available_count }}</span></a>
@@ -29,17 +29,17 @@
         </div>
 
         <div class="filter-panel mb-4">
-            <div class="filter-title"><span>交易地点</span><i class="bi bi-geo-alt"></i></div>
+            <div class="filter-title"><span>交易地点</span><i class="bi bi-geo-alt" aria-hidden="true"></i></div>
             <a class="filter-link {% if not location %}active{% endif %}" href="{% url 'item_list' %}{% if query %}?q={{ query }}{% endif %}">全部地点</a>
             {% for location_option in locations %}
             <a class="filter-link {% if location and location_option.id == location.id %}active{% endif %}" href="?location={{ location_option.id }}{% if query %}&q={{ query }}{% endif %}{% if sort != 'latest' %}&sort={{ sort }}{% endif %}">
-                <span><i class="bi bi-pin-map me-1"></i>{{ location_option.name }}</span><span>{{ location_option.available_count }}</span>
+                <span><i class="bi bi-pin-map me-1" aria-hidden="true"></i>{{ location_option.name }}</span><span>{{ location_option.available_count }}</span>
             </a>
             {% empty %}<p class="text-muted small mb-0">管理员还没有配置校园地点</p>{% endfor %}
         </div>
 
         <div class="filter-panel advanced-filter-panel">
-            <div class="filter-title"><span>精细筛选</span><i class="bi bi-funnel"></i></div>
+            <div class="filter-title"><span>精细筛选</span><i class="bi bi-funnel" aria-hidden="true"></i></div>
             <form method="get" action="{% if category %}{% url 'item_list_by_category' category.id %}{% else %}{% url 'item_list' %}{% endif %}" class="advanced-filter-form">
                 <input type="hidden" name="q" value="{{ query }}">
                 {% if location %}<input type="hidden" name="location" value="{{ location.id }}">{% endif %}
@@ -55,7 +55,7 @@
                         <input name="max_price" value="{{ max_price }}" class="form-control form-control-sm" inputmode="decimal" placeholder="最高" aria-label="最高价格">
                     </div>
                 </div>
-                <button type="submit" class="btn btn-primary btn-sm w-100"><i class="bi bi-check2 me-1"></i>应用筛选</button>
+                <button type="submit" class="btn btn-primary btn-sm w-100"><i class="bi bi-check2 me-1" aria-hidden="true"></i>应用筛选</button>
             </form>
         </div>
     </aside>
@@ -82,7 +82,7 @@
 
         <form class="catalog-search-bar mb-4" action="{% if category %}{% url 'item_list_by_category' category.id %}{% else %}{% url 'item_list' %}{% endif %}" method="get" role="search">
             <div class="catalog-search-field">
-                <i class="bi bi-search"></i>
+                <i class="bi bi-search" aria-hidden="true"></i>
                 <input class="form-control" type="search" name="q" value="{{ query }}" placeholder="搜索书名、数码、生活好物或校园地点" aria-label="搜索校园好物" autocomplete="off">
             </div>
             {% if location %}<input type="hidden" name="location" value="{{ location.id }}">{% endif %}
@@ -90,13 +90,13 @@
             {% if min_price %}<input type="hidden" name="min_price" value="{{ min_price }}">{% endif %}
             {% if max_price %}<input type="hidden" name="max_price" value="{{ max_price }}">{% endif %}
             {% if sort != 'latest' %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
-            <button class="btn btn-primary" type="submit"><i class="bi bi-arrow-right me-1"></i>搜索</button>
-            {% if query or condition or location or min_price or max_price %}<a class="catalog-clear-filter" href="{% url 'item_list' %}"><i class="bi bi-x-circle me-1"></i>清除筛选</a>{% endif %}
+            <button class="btn btn-primary" type="submit"><i class="bi bi-arrow-right me-1" aria-hidden="true"></i>搜索</button>
+            {% if query or condition or location or min_price or max_price %}<a class="catalog-clear-filter" href="{% url 'item_list' %}"><i class="bi bi-x-circle me-1" aria-hidden="true"></i>清除筛选</a>{% endif %}
         </form>
 
         {% if item_active_filters %}
         <div class="catalog-active-filters" aria-label="已启用的搜索条件">
-            <span class="catalog-active-filters-label"><i class="bi bi-check2-circle me-1"></i>已启用 {{ item_active_filter_count }} 个条件</span>
+            <span class="catalog-active-filters-label"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>已启用 {{ item_active_filter_count }} 个条件</span>
             {% for filter in item_active_filters %}
             <a class="catalog-active-filter" href="{{ filter.remove_url }}" title="移除{{ filter.label }}条件" aria-label="移除{{ filter.label }}条件：{{ filter.value }}">
                 <span>{{ filter.label }}：{{ filter.value }}</span><i class="bi bi-x-lg" aria-hidden="true"></i>
@@ -119,7 +119,7 @@
                 <input type="hidden" name="next" value="{{ request.get_full_path }}">
                 <div class="input-group input-group-sm">
                     {{ saved_search_form.name }}
-                    <button class="btn btn-primary" type="submit"><i class="bi bi-bell me-1"></i>保存关注</button>
+                    <button class="btn btn-primary" type="submit"><i class="bi bi-bell me-1" aria-hidden="true"></i>保存关注</button>
                 </div>
             </form>
         </section>
@@ -130,22 +130,22 @@
             {% empty %}
             <div class="col-12">
                 <div class="empty-state catalog-empty-state py-5">
-                    <i class="bi bi-search display-6 d-block mb-3"></i>
+                    <i class="bi bi-search display-6 d-block mb-3" aria-hidden="true"></i>
                     {% if item_active_filter_count %}
                     <h2 class="h3">这组条件暂时没有结果</h2>
                     <p>已启用 {{ item_active_filter_count }} 个条件。可以逐项移除上方条件，也可以先保留筛选，等新商品出现时再回来。</p>
                     <div class="catalog-empty-actions">
-                        <a href="{% url 'item_list' %}" class="btn btn-outline-primary"><i class="bi bi-grid me-1"></i>浏览全部商品</a>
-                        {% if user.is_authenticated %}<a href="#saved-search-prompt" class="btn btn-light"><i class="bi bi-bell me-1"></i>保存这组关注</a>
-                        {% else %}<a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}" class="btn btn-light"><i class="bi bi-bell me-1"></i>登录后保存关注</a>{% endif %}
-                        <a href="{% url 'new_demand' %}?{{ demand_prefill_query }}" class="btn btn-light"><i class="bi bi-megaphone me-1"></i>发布求购</a>
+                        <a href="{% url 'item_list' %}" class="btn btn-outline-primary"><i class="bi bi-grid me-1" aria-hidden="true"></i>浏览全部商品</a>
+                        {% if user.is_authenticated %}<a href="#saved-search-prompt" class="btn btn-light"><i class="bi bi-bell me-1" aria-hidden="true"></i>保存这组关注</a>
+                        {% else %}<a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}" class="btn btn-light"><i class="bi bi-bell me-1" aria-hidden="true"></i>登录后保存关注</a>{% endif %}
+                        <a href="{% url 'new_demand' %}?{{ demand_prefill_query }}" class="btn btn-light"><i class="bi bi-megaphone me-1" aria-hidden="true"></i>发布求购</a>
                     </div>
                     {% else %}
                     <h2 class="h3">暂时还没有可浏览的商品</h2>
                     <p>可以稍后再来看看，也可以发布第一件闲置或求购，让校园里的需求先流动起来。</p>
                     <div class="catalog-empty-actions">
-                        {% if user.is_authenticated %}<a href="{% url 'new_item' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>发布闲置</a>{% endif %}
-                        <a href="{% url 'demand_list' %}" class="btn btn-outline-primary"><i class="bi bi-megaphone me-1"></i>看看求购广场</a>
+                        {% if user.is_authenticated %}<a href="{% url 'new_item' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>发布闲置</a>{% endif %}
+                        <a href="{% url 'demand_list' %}" class="btn btn-outline-primary"><i class="bi bi-megaphone me-1" aria-hidden="true"></i>看看求购广场</a>
                     </div>
                     {% endif %}
                 </div>

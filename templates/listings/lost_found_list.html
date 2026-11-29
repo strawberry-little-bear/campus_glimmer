@@ -3,9 +3,9 @@
 {% block content %}
 <div class="page-intro lost-found-intro">
     <div><span class="eyebrow">CAMPUS LOST & FOUND</span><h1>{% if is_mine %}我的失物招领{% else %}失物招领{% endif %}</h1><p>{% if is_mine %}管理你发布的丢失与拾到记录，及时处理新线索。{% else %}把线索留在校园里，让丢失的物品更快遇见拾到它的人。{% endif %}</p></div>
-    <div class="d-flex gap-2 flex-wrap"><a href="{% if is_mine %}{% url 'lost_found_list' %}{% else %}{% url 'my_lost_found' %}{% endif %}" class="btn btn-light">{% if is_mine %}浏览全部记录{% else %}我的记录{% endif %}</a><a href="{% url 'new_lost_found' %}" class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i>发布记录</a></div>
+    <div class="d-flex gap-2 flex-wrap"><a href="{% if is_mine %}{% url 'lost_found_list' %}{% else %}{% url 'my_lost_found' %}{% endif %}" class="btn btn-light">{% if is_mine %}浏览全部记录{% else %}我的记录{% endif %}</a><a href="{% url 'new_lost_found' %}" class="btn btn-primary"><i class="bi bi-plus-circle me-1" aria-hidden="true"></i>发布记录</a></div>
 </div>
-<div class="lost-found-explain content-card mb-4"><div class="lost-found-explain-icon"><i class="bi bi-stars"></i></div><div><strong>系统会帮你寻找可能匹配</strong><p>匹配会综合比较记录类型、分类、地点、发生时间和描述关键词，并展示可解释的匹配依据；它只是线索推荐，最终仍需双方核验。</p></div></div>
+<div class="lost-found-explain content-card mb-4"><div class="lost-found-explain-icon"><i class="bi bi-stars" aria-hidden="true"></i></div><div><strong>系统会帮你寻找可能匹配</strong><p>匹配会综合比较记录类型、分类、地点、发生时间和描述关键词，并展示可解释的匹配依据；它只是线索推荐，最终仍需双方核验。</p></div></div>
 
 <section class="content-card demand-filter-card lost-found-filter-card" aria-labelledby="lost-found-filter-title">
     {% include 'listings/_filter_workspace_heading.html' with workspace_id='lost-found-filter' filter_title='筛选失物招领记录' result_count=page_obj.paginator.count active_count=lost_found_active_filter_count reset_url=request.path %}
@@ -46,7 +46,7 @@
                     <option value="popular" {% if lost_found_sort == 'popular' %}selected{% endif %}>浏览最多</option>
                 </select>
             </label>
-            <button class="btn btn-primary demand-filter-submit" type="submit"><i class="bi bi-funnel me-1"></i>应用</button>
+            <button class="btn btn-primary demand-filter-submit" type="submit"><i class="bi bi-funnel me-1" aria-hidden="true"></i>应用</button>
         </div>
         {% include 'listings/_filter_workspace_chips.html' with active_filters=lost_found_active_filters %}
     </form>
@@ -62,22 +62,22 @@
     <div class="col-md-6 col-xl-4">
         <article class="lost-found-card h-100">
             {% if post.image %}<a class="lost-found-card-media" href="{% url 'lost_found_detail' post.id %}"><img src="{{ post.image.list_image_url }}" alt="{{ post.title }} 的照片"{% if post.image.list_image_width %} width="{{ post.image.list_image_width }}" height="{{ post.image.list_image_height }}"{% endif %} loading="lazy" decoding="async"></a>{% endif %}
-            <div class="lost-found-card-head"><span class="lost-found-type {% if post.post_type == 'lost' %}lost-found-type-lost{% else %}lost-found-type-found{% endif %}"><i class="bi {% if post.post_type == 'lost' %}bi-search{% else %}bi-hand-index-thumb{% endif %} me-1"></i>{{ post.get_post_type_display }}</span><small>{{ post.created_at|date:'m月d日 H:i' }}</small></div>
+            <div class="lost-found-card-head"><span class="lost-found-type {% if post.post_type == 'lost' %}lost-found-type-lost{% else %}lost-found-type-found{% endif %}"><i class="bi {% if post.post_type == 'lost' %}bi-search{% else %}bi-hand-index-thumb{% endif %} me-1" aria-hidden="true"></i>{{ post.get_post_type_display }}</span><small>{{ post.created_at|date:'m月d日 H:i' }}</small></div>
             <h2><a href="{% url 'lost_found_detail' post.id %}">{{ post.title }}</a></h2>
             <p>{{ post.description|truncatechars:92 }}</p>
-            <div class="lost-found-card-meta">{% if post.category %}<span><i class="bi bi-tag me-1"></i>{{ post.category.name }}</span>{% endif %}{% if post.location %}<span><i class="bi bi-geo-alt me-1"></i>{{ post.location.name }}</span>{% endif %}</div>
-            <div class="lost-found-card-footer"><span><i class="bi bi-clock me-1"></i>{{ post.occurred_at|date:'m月d日 H:i' }}</span><span><i class="bi bi-eye me-1"></i>{{ post.view_count }}</span></div>
+            <div class="lost-found-card-meta">{% if post.category %}<span><i class="bi bi-tag me-1" aria-hidden="true"></i>{{ post.category.name }}</span>{% endif %}{% if post.location %}<span><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ post.location.name }}</span>{% endif %}</div>
+            <div class="lost-found-card-footer"><span><i class="bi bi-clock me-1" aria-hidden="true"></i>{{ post.occurred_at|date:'m月d日 H:i' }}</span><span><i class="bi bi-eye me-1" aria-hidden="true"></i>{{ post.view_count }}</span></div>
         </article>
     </div>
     {% empty %}
     <div class="col-12">
         <div class="empty-state py-5">
-            <i class="bi bi-search display-6 d-block mb-3"></i>
+            <i class="bi bi-search display-6 d-block mb-3" aria-hidden="true"></i>
             <h2 class="h3">{% if lost_found_active_filter_count %}没有符合这组条件的记录{% elif is_mine %}你还没有发布过失物招领记录{% else %}还没有公开的失物招领记录{% endif %}</h2>
             <p>{% if lost_found_active_filter_count %}可以逐项移除筛选条件，或换一个关键词、分类和地点再试。{% elif is_mine %}发布第一条记录，让校园里的线索更容易找到你。{% else %}发布一条记录，让丢失物品和拾到它的人更快相遇。{% endif %}</p>
             <div class="demand-empty-actions">
-                {% if lost_found_active_filter_count %}<a href="{{ request.path }}" class="btn btn-light"><i class="bi bi-arrow-counterclockwise me-1"></i>清除筛选</a>{% endif %}
-                <a href="{% url 'new_lost_found' %}" class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i>发布记录</a>
+                {% if lost_found_active_filter_count %}<a href="{{ request.path }}" class="btn btn-light"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>清除筛选</a>{% endif %}
+                <a href="{% url 'new_lost_found' %}" class="btn btn-primary"><i class="bi bi-plus-circle me-1" aria-hidden="true"></i>发布记录</a>
             </div>
         </div>
     </div>

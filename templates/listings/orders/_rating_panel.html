@@ -11,7 +11,7 @@
         {% if my_rating %}
         <span class="rating-score-badge"><span class="rating-stars" aria-label="{{ my_rating.score }} 星">{% for star in '12345' %}{% if forloop.counter <= my_rating.score %}★{% else %}☆{% endif %}{% endfor %}</span> {{ my_rating.score }}.0</span>
         {% else %}
-        <a href="{% url 'rate_order' order.id %}" class="btn btn-primary"><i class="bi bi-star me-2"></i>去评价</a>
+        <a href="{% url 'rate_order' order.id %}" class="btn btn-primary"><i class="bi bi-star me-2" aria-hidden="true"></i>去评价</a>
         {% endif %}
     </div>
     {% if my_rating.comment %}<p class="rating-own-comment mt-3 mb-0">“{{ my_rating.comment|linebreaksbr }}”</p>{% endif %}

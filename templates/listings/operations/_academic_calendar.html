@@ -21,12 +21,12 @@ ops-semester-phase 的两个视角并列，chip 文案和内容终于对得上�
         <div class="academic-calendar-warning"><span>当前阶段完成交易</span><strong>{% for term in academic_calendar.terms %}{% if term.is_current %}{% for row in term.phases %}{% if row.is_current %}{{ row.completed_orders }}{% endif %}{% endfor %}{% endif %}{% endfor %}</strong><small>阶段内累计</small></div>
     </div>
     {% if academic_calendar.context.phase_note %}
-    <div class="academic-calendar-note mt-3"><i class="bi bi-calendar3 me-1"></i>{{ academic_calendar.context.term_name }}{{ academic_calendar.context.phase_label }}：{{ academic_calendar.context.phase_note }}。</div>
+    <div class="academic-calendar-note mt-3"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>{{ academic_calendar.context.term_name }}{{ academic_calendar.context.phase_label }}：{{ academic_calendar.context.phase_note }}。</div>
     {% endif %}
     <div class="academic-source-summary mt-3{% if academic_calendar.source.has_snapshot_miss %} academic-source-miss{% endif %}">
-        <i class="bi bi-database me-1"></i>本页 {{ academic_calendar.source.row_total }} 个阶段行里，<strong>{{ academic_calendar.source.snapshot_row_total }}</strong> 行读的是每周刷新的阶段快照，<strong>{{ academic_calendar.source.live_row_total }}</strong> 行是实时算的（其中 {{ academic_calendar.source.running_live_row_total }} 行是阶段未结束，{{ academic_calendar.source.fallback_live_row_total }} 行是已结束后的兜底）{% if academic_calendar.source.snapshot_share is not None %}，快照占 {{ academic_calendar.source.snapshot_share }}%{% endif %}{% if academic_calendar.source.closed_snapshot_share is not None %}，已结束阶段里快照占 {{ academic_calendar.source.closed_snapshot_share }}%{% endif %}。已结束阶段的计数早就封闭（四张业务表的 <code>created_at</code> 全是 <code>auto_now_add</code>，没有写入路径回头改它们），读快照与实时算在数值上一致；<strong>进行中的阶段一律实时算</strong>——快照最多是上周的，而当前阶段恰好是这块看板上唯一有人盯着的一行。
+        <i class="bi bi-database me-1" aria-hidden="true"></i>本页 {{ academic_calendar.source.row_total }} 个阶段行里，<strong>{{ academic_calendar.source.snapshot_row_total }}</strong> 行读的是每周刷新的阶段快照，<strong>{{ academic_calendar.source.live_row_total }}</strong> 行是实时算的（其中 {{ academic_calendar.source.running_live_row_total }} 行是阶段未结束，{{ academic_calendar.source.fallback_live_row_total }} 行是已结束后的兜底）{% if academic_calendar.source.snapshot_share is not None %}，快照占 {{ academic_calendar.source.snapshot_share }}%{% endif %}{% if academic_calendar.source.closed_snapshot_share is not None %}，已结束阶段里快照占 {{ academic_calendar.source.closed_snapshot_share }}%{% endif %}。已结束阶段的计数早就封闭（四张业务表的 <code>created_at</code> 全是 <code>auto_now_add</code>，没有写入路径回头改它们），读快照与实时算在数值上一致；<strong>进行中的阶段一律实时算</strong>——快照最多是上周的，而当前阶段恰好是这块看板上唯一有人盯着的一行。
         {% if academic_calendar.source.has_snapshot_miss %}
-        <div class="academic-source-miss-alert"><i class="bi bi-exclamation-triangle me-1"></i><strong>{{ academic_calendar.source.fallback_live_row_total }} 个已结束阶段没有读到匹配快照</strong>，当前用实时计算兜底：缺行 {{ academic_calendar.source.missing_snapshot_total }} 个，区间不匹配 {{ academic_calendar.source.range_mismatch_total }} 个。请核对 <code>sync_academic_calendar</code> 的运行记录和阶段边界；这里只报告，不自动补刷。</div>
+        <div class="academic-source-miss-alert"><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i><strong>{{ academic_calendar.source.fallback_live_row_total }} 个已结束阶段没有读到匹配快照</strong>，当前用实时计算兜底：缺行 {{ academic_calendar.source.missing_snapshot_total }} 个，区间不匹配 {{ academic_calendar.source.range_mismatch_total }} 个。请核对 <code>sync_academic_calendar</code> 的运行记录和阶段边界；这里只报告，不自动补刷。</div>
         {% endif %}
     </div>
     {% for term in academic_calendar.terms %}
@@ -52,5 +52,5 @@ ops-semester-phase 的两个视角并列，chip 文案和内容终于对得上�
     </div>
     {% endfor %}
     {% else %}<div class="empty-inline mt-3">还没有配置学期日历。在后台「学期日历」中录入起止日期后，这里会按阶段展示交易高峰。</div>{% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>阶段按「开学两周 / 常规教学 / 考试周 / 毕业季」等偏移天数划分，偏移量可在后台调整；阶段之间的对比说明的是供给节律，不代表单个用户的因果结论。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>阶段按「开学两周 / 常规教学 / 考试周 / 毕业季」等偏移天数划分，偏移量可在后台调整；阶段之间的对比说明的是供给节律，不代表单个用户的因果结论。</div>
 </section>

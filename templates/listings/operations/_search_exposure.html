@@ -66,9 +66,9 @@
         </table>
     </div>
 
-    <p class="search-pairing-note mb-0 mt-3"><i class="bi bi-info-circle me-1"></i>{{ search_impression_pairing_quality.note }}</p>
+    <p class="search-pairing-note mb-0 mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ search_impression_pairing_quality.note }}</p>
     {% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>本面板只读 <code>SearchImpression</code> 与 <code>SearchClick</code>：不加请求 ID、不回填历史点击、不改搜索页写入、不修改位置质量面板的过滤规则，也不输出搜索词、用户名或商品标题。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>本面板只读 <code>SearchImpression</code> 与 <code>SearchClick</code>：不加请求 ID、不回填历史点击、不改搜索页写入、不修改位置质量面板的过滤规则，也不输出搜索词、用户名或商品标题。</div>
 </section>
 
 <section class="content-card ops-panel mb-4 search-exposure-cold-start-panel">
@@ -79,7 +79,7 @@
     {% if not search_exposure_cold_start.has_data %}
     <div class="empty-inline">统计周期内还没有新发布商品；这里不会为空历史发明 0% 的冷启动率。</div>
     {% else %}
-    <p class="text-muted small mb-3"><i class="bi bi-hourglass-split me-1"></i>{{ search_exposure_cold_start.summary }}</p>
+    <p class="text-muted small mb-3"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>{{ search_exposure_cold_start.summary }}</p>
     <div class="row g-3 mb-4">
         <div class="col-md-3"><div class="ops-mini-stat"><span>可观察队列</span><strong>{{ search_exposure_cold_start.metrics.cohort_item_count }}</strong><small>发布已满 {{ search_exposure_cold_start.observation_hours }} 小时</small></div></div>
         <div class="col-md-3"><div class="ops-mini-stat"><span>已首曝</span><strong>{{ search_exposure_cold_start.metrics.exposed_item_count }}</strong><small>发布后进入过搜索结果页</small></div></div>
@@ -152,7 +152,7 @@
             </tbody>
         </table>
     </div>
-    <p class="text-muted small mb-0 mt-2"><i class="bi bi-list-ul me-1"></i>页面最多显示 {{ search_exposure_cold_start.item_row_limit }} 条，完整清单见 CSV 导出（{{ search_exposure_cold_start.item_total_count }} 条）。</p>
+    <p class="text-muted small mb-0 mt-2"><i class="bi bi-list-ul me-1" aria-hidden="true"></i>页面最多显示 {{ search_exposure_cold_start.item_row_limit }} 条，完整清单见 CSV 导出（{{ search_exposure_cold_start.item_total_count }} 条）。</p>
     {% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>{{ search_exposure_cold_start.boundary_note }}</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>{{ search_exposure_cold_start.boundary_note }}</div>
 </section>

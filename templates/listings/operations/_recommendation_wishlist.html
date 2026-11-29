@@ -26,7 +26,7 @@
                 </tbody>
             </table>
         </div>
-        <p class="favorite-collection-note mb-0 mt-2"><i class="bi bi-info-circle me-1"></i>「窗口内新建」和「当前总量」是两件事，不放进同一列：分组可以被删（删完收藏变未分组），收藏可以被取消（<code>toggle_favorite</code> 的 <code>delete</code> 分支）。所以左边数的是这 {{ favorite_collection_quality.period_days }} 天发生过什么，右边数的是现在有什么。</p>
+        <p class="favorite-collection-note mb-0 mt-2"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>「窗口内新建」和「当前总量」是两件事，不放进同一列：分组可以被删（删完收藏变未分组），收藏可以被取消（<code>toggle_favorite</code> 的 <code>delete</code> 分支）。所以左边数的是这 {{ favorite_collection_quality.period_days }} 天发生过什么，右边数的是现在有什么。</p>
 
         <div class="favorite-collection-block-heading mt-3"><strong>分组大小分布</strong><span>分子分母都是分组，问的是往里放了几条</span></div>
         <div class="ops-table-wrap">
@@ -99,7 +99,7 @@
         <p class="favorite-collection-note mb-0 mt-2">分组名在同一个用户内唯一（<code>UniqueConstraint(fields=['user', 'name'])</code>），所以「使用用户数」天然就是去重过的，不需要另做去重。</p>
         {% endif %}
 
-        <p class="favorite-collection-note mb-0 mt-3"><i class="bi bi-info-circle me-1"></i>{{ favorite_collection_quality.summary }}</p>
+        <p class="favorite-collection-note mb-0 mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ favorite_collection_quality.summary }}</p>
         {% for note in favorite_collection_quality.recommendations %}
         <p class="favorite-collection-note mb-0">{{ note }}</p>
         {% endfor %}
@@ -111,5 +111,5 @@
         <p class="favorite-collection-note mb-0">四类分母各自独立，不能混：当前全部收藏、当前全部分组、当前有收藏的用户、窗口内新建。拿「有收藏的用户」当分母去报分组渗透率，会把没收藏过任何东西的人也算进分母，而他们根本看不到分组功能。「当前」是快照不是窗口，所以窗口内的新建规模和当前快照在面板上分开摆。</p>
     </div>
     {% else %}<div class="empty-inline mt-3">站内还没有任何心愿单分组。第一个分组建出来之后，这里会开始统计。</div>{% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>空分组按 <code>FavoriteCollection.created_at</code> 拆「刚建」和「早就建了还空着」，{{ favorite_collection_quality.metrics.empty_grace_days }} 天没有理论依据，取的是「一个真心想用分组的人不会一周都想不起来往里放第一条」这个量级。两条占比相差不满 {{ favorite_collection_quality.metrics.noise_points }} 个百分点视为噪声。本模块只报告，不新建分组、不合并分组、不改任何一条 <code>Favorite.collection</code>、不改任何分组名、不动 <code>FavoriteCollectionForm</code> 的任何校验、不给任何用户排名、不预设任何分组名。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>空分组按 <code>FavoriteCollection.created_at</code> 拆「刚建」和「早就建了还空着」，{{ favorite_collection_quality.metrics.empty_grace_days }} 天没有理论依据，取的是「一个真心想用分组的人不会一周都想不起来往里放第一条」这个量级。两条占比相差不满 {{ favorite_collection_quality.metrics.noise_points }} 个百分点视为噪声。本模块只报告，不新建分组、不合并分组、不改任何一条 <code>Favorite.collection</code>、不改任何分组名、不动 <code>FavoriteCollectionForm</code> 的任何校验、不给任何用户排名、不预设任何分组名。</div>
 </section>

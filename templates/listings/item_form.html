@@ -4,7 +4,7 @@
 {% block content %}
 <div class="page-intro item-editor-intro">
     <div class="item-editor-intro-copy">
-        <a href="{% if item %}{% url 'item_detail' item.id %}{% else %}{% url 'item_list' %}{% endif %}" class="back-link"><i class="bi bi-arrow-left me-2"></i>{% if item %}返回商品详情{% else %}返回商品集{% endif %}</a>
+        <a href="{% if item %}{% url 'item_detail' item.id %}{% else %}{% url 'item_list' %}{% endif %}" class="back-link"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>{% if item %}返回商品详情{% else %}返回商品集{% endif %}</a>
         <span class="eyebrow eyebrow-soft">{% if item %}继续完善你的商品{% else %}分享你的闲置{% endif %}</span>
         <h1>{{ title }}</h1>
         <p>{% if item %}修改会立即同步到商品详情；图片和展示时间也可以在这里一起调整。{% else %}把信息写清楚、把交易方式说明白，好物更容易遇见合适的新主人。{% endif %}</p>

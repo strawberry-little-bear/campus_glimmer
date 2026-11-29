@@ -17,8 +17,8 @@
             </div>
         </div>
         <div class="account-hero-actions">
-            <a href="{% url 'public_profile' user.id %}" class="btn btn-light"><i class="bi bi-person-badge me-2"></i>公开档案</a>
-            <a href="{% url 'profile' %}" class="btn btn-primary"><i class="bi bi-arrow-left me-2"></i>返回账户中心</a>
+            <a href="{% url 'public_profile' user.id %}" class="btn btn-light"><i class="bi bi-person-badge me-2" aria-hidden="true"></i>公开档案</a>
+            <a href="{% url 'profile' %}" class="btn btn-primary"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>返回账户中心</a>
         </div>
     </section>
 
@@ -31,7 +31,7 @@
                     <div class="account-panel-head">
                         <div>
                             <span class="eyebrow eyebrow-soft">Account</span>
-                            <h2><i class="bi bi-person-gear me-2"></i>账户信息</h2>
+                            <h2><i class="bi bi-person-gear me-2" aria-hidden="true"></i>账户信息</h2>
                         </div>
                         <small class="account-panel-hint">用户名与登录邮箱</small>
                     </div>
@@ -51,7 +51,7 @@
                 <aside class="account-side-stack">
                     <section class="account-side-card profile-avatar-card">
                         <div class="account-side-head">
-                            <span class="account-side-icon"><i class="bi bi-person-circle"></i></span>
+                            <span class="account-side-icon"><i class="bi bi-person-circle" aria-hidden="true"></i></span>
                             <span><small>展现在公开档案</small><h2>头像</h2></span>
                         </div>
                         {% for field in p_form %}
@@ -67,7 +67,7 @@
                         {% endfor %}
                         <p class="profile-avatar-hint">建议使用正方形图片，上传后可在页面顶部实时预览。</p>
                     </section>
-                    <p class="account-privacy-note"><i class="bi bi-shield-lock me-2"></i>联系方式仅自己可见，不会出现在公开档案或商品页面。</p>
+                    <p class="account-privacy-note"><i class="bi bi-shield-lock me-2" aria-hidden="true"></i>联系方式仅自己可见，不会出现在公开档案或商品页面。</p>
                 </aside>
             </div>
         </div>
@@ -76,7 +76,7 @@
             <div class="account-panel-head">
                 <div>
                     <span class="eyebrow eyebrow-soft">Profile</span>
-                    <h2><i class="bi bi-person-vcard me-2"></i>个人资料</h2>
+                    <h2><i class="bi bi-person-vcard me-2" aria-hidden="true"></i>个人资料</h2>
                 </div>
                 <small class="account-panel-hint">联系方式仅自己可见</small>
             </div>
@@ -107,8 +107,8 @@
         </section>
 
         <div class="profile-edit-actions">
-            <a href="{% url 'profile' %}" class="btn btn-outline-secondary"><i class="bi bi-x-lg me-2"></i>取消</a>
-            <button type="submit" class="btn btn-success"><i class="bi bi-check2 me-2"></i>保存更改</button>
+            <a href="{% url 'profile' %}" class="btn btn-outline-secondary"><i class="bi bi-x-lg me-2" aria-hidden="true"></i>取消</a>
+            <button type="submit" class="btn btn-success"><i class="bi bi-check2 me-2" aria-hidden="true"></i>保存更改</button>
         </div>
     </form>
 </div>

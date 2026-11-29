@@ -74,7 +74,7 @@
                 </tbody>
             </table>
         </div>
-        <p class="recommendation-quality-note mb-0"><i class="bi bi-info-circle me-1"></i>{{ recommendation_quality.summary }}</p>
+        <p class="recommendation-quality-note mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ recommendation_quality.summary }}</p>
         {% for note in recommendation_quality.recommendations %}
         <p class="recommendation-quality-note mb-0">{{ note }}</p>
         {% endfor %}
@@ -84,5 +84,5 @@
         <p class="recommendation-quality-note mb-0">两条理由的正反馈比例相差不满 {{ recommendation_quality.metrics.reason_noise_points }} 个百分点视为噪声，同一个量级的理由之间的这点差别，运营看不出来、也动不了手。本面板只报告，不调 +10、不调 0.8、不调 +8、不改任何一句理由文案、不把负反馈的商品加进黑名单。</p>
     </div>
     {% else %}<div class="empty-inline mt-3">当前周期既没有推荐反馈、也没有首页推荐曝光——推荐卡一次都没被渲染过。用户打开首页看到「为你挑选」那一栏、或在卡上点第一次「想看看」「不感兴趣」后，这里会开始统计。</div>{% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>按理由聚合，不按用户、不按商品：按用户是排名（隐私，也不是运营射程），按商品让被推一万次和一次不可比。理由是打分的可解释输出，也是运营唯一能动手改的东西。「想看看」之后有没有真的去看，只算表态之后 {{ recommendation_quality.metrics.followup_window_days }} 天内的浏览与下单——先看后点不算，超过窗口的浏览可能是用户在翻历史记录。本模块只报告，不改权重。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>按理由聚合，不按用户、不按商品：按用户是排名（隐私，也不是运营射程），按商品让被推一万次和一次不可比。理由是打分的可解释输出，也是运营唯一能动手改的东西。「想看看」之后有没有真的去看，只算表态之后 {{ recommendation_quality.metrics.followup_window_days }} 天内的浏览与下单——先看后点不算，超过窗口的浏览可能是用户在翻历史记录。本模块只报告，不改权重。</div>
 </section>

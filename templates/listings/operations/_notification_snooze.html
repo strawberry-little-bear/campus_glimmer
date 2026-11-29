@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Snooze return</span><h2>延后的通知，延了之后回来了吗</h2></div>
         <span class="ops-panel-hint">「现在不方便」第一次被运营读到，和处理慢是两件事</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-clock-history me-1"></i>用户点一下「延后 2 小时 / 24 小时 / 3 天」，这条通知就从顶部未读提醒里消失，到期后自己回来。而<code>notification_response</code> 的处理时长从上线到现在都是同一个式子 <code>read_at - created_at</code>——一条当天被延后 3 天、到期当天被读的通知，读出来是「处理了 3 天」。<strong>这 3 天不是平台慢，是用户自己说「现在不方便」。</strong>本面板把它拆出来：延后和未读是两种完全不同的沉默，前者是提醒被看见了、被明确地推到以后，后者是提醒根本没被看见。</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-clock-history me-1" aria-hidden="true"></i>用户点一下「延后 2 小时 / 24 小时 / 3 天」，这条通知就从顶部未读提醒里消失，到期后自己回来。而<code>notification_response</code> 的处理时长从上线到现在都是同一个式子 <code>read_at - created_at</code>——一条当天被延后 3 天、到期当天被读的通知，读出来是「处理了 3 天」。<strong>这 3 天不是平台慢，是用户自己说「现在不方便」。</strong>本面板把它拆出来：延后和未读是两种完全不同的沉默，前者是提醒被看见了、被明确地推到以后，后者是提醒根本没被看见。</p>
     {% if not notification_snooze_return.has_data %}
     <div class="empty-inline">{{ notification_snooze_return.summary }}</div>
     {% else %}
@@ -125,7 +125,7 @@
         </table>
     </div>
     <div class="empty-inline">按类型聚合，不列任何一条通知的原文：通知的标题和内容是收发双方的私域内容，把一条搬上看板，等于把两个用户之间的一句话搬到第三方眼前。不足 {{ notification_snooze_return.min_bucket_sample }} 条的类型只报数字。</div>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>「此刻」两块不按统计周期过滤：此刻还有 {{ notification_snooze_return.current.still_snoozed_count }} 条被延后着、{{ notification_snooze_return.current.overdue_count }} 条到期未读（中位等了 {{ notification_snooze_return.current.overdue_median_label }}，最久 {{ notification_snooze_return.current.overdue_max_days }} 天）——一个周期开始之前就到期未读的通知，恰恰是最不该被藏起来的一件。这里只报告：不加迁移、不加字段、不改写入路径、不自动取消延后、不自动标记已读、不按用户排名；空平台报「&mdash;」不报 0 天。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>「此刻」两块不按统计周期过滤：此刻还有 {{ notification_snooze_return.current.still_snoozed_count }} 条被延后着、{{ notification_snooze_return.current.overdue_count }} 条到期未读（中位等了 {{ notification_snooze_return.current.overdue_median_label }}，最久 {{ notification_snooze_return.current.overdue_max_days }} 天）——一个周期开始之前就到期未读的通知，恰恰是最不该被藏起来的一件。这里只报告：不加迁移、不加字段、不改写入路径、不自动取消延后、不自动标记已读、不按用户排名；空平台报「&mdash;」不报 0 天。</div>
     {% endif %}
 </section>
 

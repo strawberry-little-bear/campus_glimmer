@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Disputes</span><h2>交易争议处理得公不公平，第一次被运营读到</h2></div>
         <span class="ops-panel-hint">哪一类更容易被驳回，证据什么时候到，意见写了没写</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-shield-exclamation me-1"></i><code>OrderDispute</code> 是站内唯一一条「一笔交易走不下去，双方自己谈不拢，请平台介入」的记录。<code>governance_sla.py</code> 已经把它并进了治理队列，和商品举报、交付预约异常、借用逾期催收放在一张表里比时效——那个模块回答的是「这条争议多久被处理」。<strong>它从来没有回答过另外三个问题，而这三个问题比时效更接近「治理公不公平」：哪一类争议更容易被驳回；证据提交得晚不晚；处理意见写了没有。</strong>更麻烦的是从来没有人从「谁发起」这个方向看过争议，而它是这套治理里唯一的方向信号。</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-shield-exclamation me-1" aria-hidden="true"></i><code>OrderDispute</code> 是站内唯一一条「一笔交易走不下去，双方自己谈不拢，请平台介入」的记录。<code>governance_sla.py</code> 已经把它并进了治理队列，和商品举报、交付预约异常、借用逾期催收放在一张表里比时效——那个模块回答的是「这条争议多久被处理」。<strong>它从来没有回答过另外三个问题，而这三个问题比时效更接近「治理公不公平」：哪一类争议更容易被驳回；证据提交得晚不晚；处理意见写了没有。</strong>更麻烦的是从来没有人从「谁发起」这个方向看过争议，而它是这套治理里唯一的方向信号。</p>
     {% if not dispute_resolution_quality.has_data %}
     <div class="empty-inline">{{ dispute_resolution_quality.summary }}</div>
     {% else %}
@@ -160,9 +160,9 @@
         </table>
     </div>
     {% if dispute_resolution_quality.slowest_rows.row_total > dispute_resolution_quality.slowest_rows.row_limit %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>清单最多列 {{ dispute_resolution_quality.slowest_rows.row_limit }} 条，完整的在导出里。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>清单最多列 {{ dispute_resolution_quality.slowest_rows.row_limit }} 条，完整的在导出里。</p>
     {% endif %}
     {% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-exclamation me-1"></i>本模块只报告，<strong>不改 <code>resolve_dispute</code> 的表单、不强制 <code>resolution_note</code> 必填、不改 <code>add_dispute_evidence</code> 的开放状态、不催证据、不催处理意见、不按用户做任何聚合或排名、不做「疑似滥诉」检测</strong>。让处理意见变成必填会让驳回率数字变好看，但会让处理人在没话说的时候写废话，而一段「经核实，情况属实」比空着更糟——它让双方以为理由已经给了。<strong>填写率是一个要被看见的数字，不是一个要被填满的格子。</strong>而催来的材料不是证据，是应付。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-exclamation me-1" aria-hidden="true"></i>本模块只报告，<strong>不改 <code>resolve_dispute</code> 的表单、不强制 <code>resolution_note</code> 必填、不改 <code>add_dispute_evidence</code> 的开放状态、不催证据、不催处理意见、不按用户做任何聚合或排名、不做「疑似滥诉」检测</strong>。让处理意见变成必填会让驳回率数字变好看，但会让处理人在没话说的时候写废话，而一段「经核实，情况属实」比空着更糟——它让双方以为理由已经给了。<strong>填写率是一个要被看见的数字，不是一个要被填满的格子。</strong>而催来的材料不是证据，是应付。</div>
     {% endif %}
 </section>

@@ -26,7 +26,7 @@
             {% empty %}
             <tr>
                 <td colspan="{% if row_mode == 'all' %}6{% else %}4{% endif %}" class="seller-desk-empty">
-                    <i class="bi {% if row_mode == 'all' %}bi-box-seam{% else %}bi-inbox{% endif %}"></i>
+                    <i class="bi {% if row_mode == 'all' %}bi-box-seam{% else %}bi-inbox{% endif %}" aria-hidden="true"></i>
                     <strong>{{ empty_message }}</strong>
                     {% if row_mode == 'all' %}
                     <p>发布第一件商品后，这里会集中显示生命周期、批量和日常管理工具。</p>

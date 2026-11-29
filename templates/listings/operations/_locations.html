@@ -62,13 +62,13 @@
                 <h3>二、当前业务与周期交付</h3>
                 <div class="ops-split-list">
                     <div>
-                        <h3><i class="bi bi-box-seam me-1"></i>当前快照</h3>
+                        <h3><i class="bi bi-box-seam me-1" aria-hidden="true"></i>当前快照</h3>
                         <div class="ops-rank-row"><span>在售没有地点</span><strong>{{ location_registry_quality.coverage.item_without_location }}</strong><small>无法参与地点筛选</small></div>
                         <div class="ops-rank-row"><span>求购没有地点</span><strong>{{ location_registry_quality.coverage.demand_without_location }}</strong><small>无法参与就近匹配</small></div>
                         <div class="ops-rank-row"><span>关注未限定地点</span><strong>{{ location_registry_quality.coverage.saved_search_without_location }}</strong><small>全站范围提醒</small></div>
                     </div>
                     <div>
-                        <h3><i class="bi bi-geo-alt me-1"></i>交付地点来源</h3>
+                        <h3><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>交付地点来源</h3>
                         {% for row in location_registry_quality.delivery_rows %}
                         <div class="ops-rank-row"><span>{{ row.label }}</span><strong>{{ row.count }}</strong><small>{% if row.share is None %}暂无订单{% else %}{{ row.share }}%{% endif %}</small></div>
                         {% endfor %}
@@ -154,7 +154,7 @@
     </div>
     {% endif %}
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>本面板只读：不改地点开关、不改业务外键、不自动合并近似重名、不补写档案字段；商品、求购和关注搜索名称不进入输出。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>本面板只读：不改地点开关、不改业务外键、不自动合并近似重名、不补写档案字段；商品、求购和关注搜索名称不进入输出。</div>
     {% endif %}
 </section>
 
@@ -237,7 +237,7 @@
         </div>
     </div>
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>队列构建只读：不改地点开关、不改业务外键、不自动合并近似重名、不补写档案字段；决策由后台单独留痕，不隐藏当前信号，也不输出复核人或备注。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>队列构建只读：不改地点开关、不改业务外键、不自动合并近似重名、不补写档案字段；决策由后台单独留痕，不隐藏当前信号，也不输出复核人或备注。</div>
     {% endif %}
 </section>
 
@@ -314,6 +314,6 @@
         </div>
     </div>
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>没有历史队列快照和决策编辑审计表，本面板不计算跨周期处理率、不给升降方向；首次决策按本地午夜归期，暂缓停留按最后一次更新的完整本地日期数观察。输出不包含复核人与备注。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>没有历史队列快照和决策编辑审计表，本面板不计算跨周期处理率、不给升降方向；首次决策按本地午夜归期，暂缓停留按最后一次更新的完整本地日期数观察。输出不包含复核人与备注。</div>
     {% endif %}
 </section>

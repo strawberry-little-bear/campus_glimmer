@@ -42,8 +42,8 @@
         <dt>交付地点</dt><dd>{% if order.meeting_location %}{{ order.meeting_location.name }}{% if order.meeting_location.address %} · {{ order.meeting_location.address }}{% endif %}{% else %}待双方沟通{% endif %}</dd>
         {% if appointment %}<dt>交付时间</dt><dd>{{ appointment.start_at|date:'Y年m月d日 H:i' }} – {{ appointment.end_at|date:'H:i' }} <span class="appointment-status appointment-status-{{ appointment.status }}">{{ appointment.get_status_display }}</span></dd>{% endif %}
         {% if order.buyer_note %}<dt>买家备注</dt><dd>{{ order.buyer_note|linebreaksbr }}</dd>{% endif %}
-        {% if order.status == 'pending' and order.confirmation_deadline %}<dt>确认截止</dt><dd><span class="order-deadline"><i class="bi bi-hourglass-split me-1"></i>{{ order.confirmation_deadline|date:'Y年m月d日 H:i' }} 前</span></dd>{% endif %}
-        {% if order.item.trade_mode == 'borrow' and order.return_due_at %}<dt>预计归还</dt><dd><span class="{% if order.status == 'borrowed' and order.return_due_at < now %}text-danger{% endif %}"><i class="bi bi-calendar2-check me-1"></i>{{ order.return_due_at|date:'Y年m月d日 H:i' }}</span></dd>{% endif %}
+        {% if order.status == 'pending' and order.confirmation_deadline %}<dt>确认截止</dt><dd><span class="order-deadline"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>{{ order.confirmation_deadline|date:'Y年m月d日 H:i' }} 前</span></dd>{% endif %}
+        {% if order.item.trade_mode == 'borrow' and order.return_due_at %}<dt>预计归还</dt><dd><span class="{% if order.status == 'borrowed' and order.return_due_at < now %}text-danger{% endif %}"><i class="bi bi-calendar2-check me-1" aria-hidden="true"></i>{{ order.return_due_at|date:'Y年m月d日 H:i' }}</span></dd>{% endif %}
         {% if order.item.trade_mode == 'borrow' and order.returned_at %}<dt>实际归还</dt><dd>{{ order.returned_at|date:'Y年m月d日 H:i' }}</dd>{% endif %}
     </dl>
 </section>

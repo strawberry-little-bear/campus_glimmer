@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Lost &amp; found leads</span><h2>失物招领的线索，有多少条走到了「已确认」</h2></div>
         <span class="ops-panel-hint">发布了有没有人理，确认了有没有找回来</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-search-heart me-1"></i><code>LostFoundPost</code> 是站内唯一一条「我丢了 / 我捡到了」的记录，<code>LostFoundLead</code> 是它的线索表：一个人看到一条记录，私下提交一条说明，等发布者确认。这条链路是站内<strong>唯一一条不经过交易就完成的互助</strong>——没有 <code>Order</code>、没有价格、没有交付确认，走的是「发布 → 有人私下提线索 → 发布者确认 → 双方自己联系」四步。<strong>这四步每一步都在写库，却从来没有人把它们连起来看过。</strong></p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-search-heart me-1" aria-hidden="true"></i><code>LostFoundPost</code> 是站内唯一一条「我丢了 / 我捡到了」的记录，<code>LostFoundLead</code> 是它的线索表：一个人看到一条记录，私下提交一条说明，等发布者确认。这条链路是站内<strong>唯一一条不经过交易就完成的互助</strong>——没有 <code>Order</code>、没有价格、没有交付确认，走的是「发布 → 有人私下提线索 → 发布者确认 → 双方自己联系」四步。<strong>这四步每一步都在写库，却从来没有人把它们连起来看过。</strong></p>
     {% if not lost_found_lead_quality.has_data %}
     <div class="empty-inline">{{ lost_found_lead_quality.summary }}</div>
     {% else %}
@@ -177,11 +177,11 @@
             </table>
         </div>
         {% if lost_found_lead_quality.pending_rows.row_total > lost_found_lead_quality.pending_rows.row_limit %}
-        <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>清单最多列 {{ lost_found_lead_quality.pending_rows.row_limit }} 条，完整的在导出里。</p>
+        <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>清单最多列 {{ lost_found_lead_quality.pending_rows.row_limit }} 条，完整的在导出里。</p>
         {% endif %}
     </div>
     {% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>本模块只报告，<strong>不改 <code>review_lost_found_lead</code> 的批量清理逻辑、不催反馈、不读 <code>message</code> 和 <code>identifying_features</code> 的任何一个字符、不改 <code>score_lost_found_posts</code> 的权重、不按用户做任何聚合或排名、不做「疑似骗线索」检测</strong>。失物招领是站内信任浓度最高的一条链路，把它做成排行榜会直接毁掉它——「提供线索排行榜」会让帮忙变成刷分，「没人认领的记录排行榜」会让丢东西的人难堪。而催来的反馈不是反馈，是应付。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>本模块只报告，<strong>不改 <code>review_lost_found_lead</code> 的批量清理逻辑、不催反馈、不读 <code>message</code> 和 <code>identifying_features</code> 的任何一个字符、不改 <code>score_lost_found_posts</code> 的权重、不按用户做任何聚合或排名、不做「疑似骗线索」检测</strong>。失物招领是站内信任浓度最高的一条链路，把它做成排行榜会直接毁掉它——「提供线索排行榜」会让帮忙变成刷分，「没人认领的记录排行榜」会让丢东西的人难堪。而催来的反馈不是反馈，是应付。</div>
     {% endif %}
 </section>
 

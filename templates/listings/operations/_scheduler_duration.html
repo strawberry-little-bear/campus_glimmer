@@ -34,10 +34,10 @@
         </div>
     </div>
     <ul class="ops-panel-notes mt-3">
-        <li><i class="bi bi-info-circle me-1"></i>中位数回答“典型的一次有多久”，回答不了“最慢的那一档有多慢”：一个命令五十次四秒、一次四十秒，中位数在每个窗口里都是四秒，而调度窗口正是在被那一档悄悄吃掉。</li>
-        <li><i class="bi bi-hourglass-split me-1"></i>分位数取某次真实发生过的运行，不是插值出来的值——插值 P90 会落在第九次和第十次之间，那是一次从未发生过的运行。</li>
-        <li><i class="bi bi-exclamation-triangle me-1"></i>失败运行不进分位：失败可能毫秒级退出，也可能挂到被调度器杀掉，算进去会让同一个数字同时描述“多常坏”和“好的时候多慢”。失败次数仍列在运行次数里。</li>
-        <li><i class="bi bi-shield-check me-1"></i>此处只报告，不拆分命令、不改调度配置、不把统计写回台账。</li>
+        <li><i class="bi bi-info-circle me-1" aria-hidden="true"></i>中位数回答“典型的一次有多久”，回答不了“最慢的那一档有多慢”：一个命令五十次四秒、一次四十秒，中位数在每个窗口里都是四秒，而调度窗口正是在被那一档悄悄吃掉。</li>
+        <li><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>分位数取某次真实发生过的运行，不是插值出来的值——插值 P90 会落在第九次和第十次之间，那是一次从未发生过的运行。</li>
+        <li><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>失败运行不进分位：失败可能毫秒级退出，也可能挂到被调度器杀掉，算进去会让同一个数字同时描述“多常坏”和“好的时候多慢”。失败次数仍列在运行次数里。</li>
+        <li><i class="bi bi-shield-check me-1" aria-hidden="true"></i>此处只报告，不拆分命令、不改调度配置、不把统计写回台账。</li>
     </ul>
     {% else %}
     <p class="text-muted mb-0 mt-3">窗口内还没有成功的定时任务运行。</p>
@@ -77,10 +77,10 @@
             </table>
         </div>
         <ul class="ops-panel-notes mt-3">
-            <li><i class="bi bi-info-circle me-1"></i>其余面板都按命令切，看不见小时级的互相排队：七个命令共用同一块磁盘、同一个连接池和校园接口那点配额，两条各自四秒的命令配在同一分钟启动会跑成十一秒。</li>
-            <li><i class="bi bi-clock-history me-1"></i>小时按本地时钟切，不按 UTC：本地凌晨两点的那次运行在 UTC 里是前一天傍晚六点，按 UTC 分桶会把拥塞报在一个没人配过的小时刻上。</li>
-            <li><i class="bi bi-hourglass-split me-1"></i>“这一小时比平时慢”用命令自己的全周期中位数当基线，不是小时之间互比：一条每次都慢的命令不该让它跑过的每个小时都显得拥塞。</li>
-            <li><i class="bi bi-shield-check me-1"></i>此处只报告，不改调度配置、不自动挪任务、不把统计写回台账。</li>
+            <li><i class="bi bi-info-circle me-1" aria-hidden="true"></i>其余面板都按命令切，看不见小时级的互相排队：七个命令共用同一块磁盘、同一个连接池和校园接口那点配额，两条各自四秒的命令配在同一分钟启动会跑成十一秒。</li>
+            <li><i class="bi bi-clock-history me-1" aria-hidden="true"></i>小时按本地时钟切，不按 UTC：本地凌晨两点的那次运行在 UTC 里是前一天傍晚六点，按 UTC 分桶会把拥塞报在一个没人配过的小时刻上。</li>
+            <li><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>“这一小时比平时慢”用命令自己的全周期中位数当基线，不是小时之间互比：一条每次都慢的命令不该让它跑过的每个小时都显得拥塞。</li>
+            <li><i class="bi bi-shield-check me-1" aria-hidden="true"></i>此处只报告，不改调度配置、不自动挪任务、不把统计写回台账。</li>
         </ul>
         {% else %}
         <p class="text-muted mb-0 mt-3">窗口内还没有已记录的定时任务运行。</p>

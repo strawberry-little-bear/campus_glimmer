@@ -4,7 +4,7 @@
 
 {% block content %}
 <div class="form-page-heading">
-    <a href="{% if item %}{% url 'item_detail' item.id %}{% else %}{% url 'inbox' %}{% endif %}" class="back-link"><i class="bi bi-arrow-left me-2"></i>返回</a>
+    <a href="{% if item %}{% url 'item_detail' item.id %}{% else %}{% url 'inbox' %}{% endif %}" class="back-link"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>返回</a>
     <span class="eyebrow eyebrow-soft">Private message</span>
     <h1>发送消息给 {{ receiver.username }}</h1>
     <p>把问题和期望说清楚，对方回复起来会更快。</p>
@@ -41,7 +41,7 @@
         </div>
         <div class="form-actions">
             <a href="{% if item %}{% url 'item_detail' item.id %}{% else %}{% url 'inbox' %}{% endif %}" class="btn btn-light">取消</a>
-            <button type="submit" class="btn btn-primary px-4"><i class="bi bi-send me-2"></i>发送消息</button>
+            <button type="submit" class="btn btn-primary px-4"><i class="bi bi-send me-2" aria-hidden="true"></i>发送消息</button>
         </div>
     </form>
 </div>

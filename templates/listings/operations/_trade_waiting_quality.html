@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Availability watch</span><h2>等一个有货的人等了多久，第一次被运营读到</h2></div>
         <span class="ops-panel-hint">「有货时提醒我」现在还在等的人，等了多久了</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-bell me-1"></i><code>ItemAvailabilityWatch</code> 是站内唯一一条「用户主动表达想要、商品真的回来了、然后证据被删掉」的队列。模型只有 <code>user</code>、<code>item</code>、<code>created_at</code> 三个字段，<strong>唯一的消费路径在发出通知的那一刻就把记录删掉了</strong>——<code>availability.py</code> 的 <code>notify_item_available</code> 在一个事务里捞出这件商品的全部关注，逐条发通知，发成功就 <code>watch.delete()</code>。于是「从点下关注到商品真的回来隔了多久」这个分布，对已经等到的那批人数不出来，<strong>唯一的证据在通知发出的那一刻就被抹掉了，事后无法回补</strong>。本模块不报那个数，也不用一个近似值冒充它；它报的是当前还挂着的关注等了多久——那是存量不是流量，而存量才是现在能动作的那一批。</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-bell me-1" aria-hidden="true"></i><code>ItemAvailabilityWatch</code> 是站内唯一一条「用户主动表达想要、商品真的回来了、然后证据被删掉」的队列。模型只有 <code>user</code>、<code>item</code>、<code>created_at</code> 三个字段，<strong>唯一的消费路径在发出通知的那一刻就把记录删掉了</strong>——<code>availability.py</code> 的 <code>notify_item_available</code> 在一个事务里捞出这件商品的全部关注，逐条发通知，发成功就 <code>watch.delete()</code>。于是「从点下关注到商品真的回来隔了多久」这个分布，对已经等到的那批人数不出来，<strong>唯一的证据在通知发出的那一刻就被抹掉了，事后无法回补</strong>。本模块不报那个数，也不用一个近似值冒充它；它报的是当前还挂着的关注等了多久——那是存量不是流量，而存量才是现在能动作的那一批。</p>
     {% if not availability_watch_quality.has_data %}
     <div class="empty-inline">{{ availability_watch_quality.summary }}</div>
     {% else %}
@@ -73,7 +73,7 @@
         </table>
     </div>
     {% if availability_watch_quality.dead_letter_row_total > availability_watch_quality.dead_letter_row_limit %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>清单最多列 {{ availability_watch_quality.dead_letter_row_limit }} 条，完整的在导出里。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>清单最多列 {{ availability_watch_quality.dead_letter_row_limit }} 条，完整的在导出里。</p>
     {% endif %}
     <p class="small text-muted mt-2 mb-0">判据是<strong>商品已经恢复在售、关注却还挂着</strong>：<code>item.is_available_now</code> 为真，而这条关注没有等到通知。它只有三个来源——用户关掉了「商品重新有货」这一类通知（此时 <code>create_notification</code> 返回 <code>None</code>，关注不被删除，从此挂在一件正在出售的商品上）、卖家编辑商品重新上架（<code>edit_item</code> 不走 <code>notify_item_available</code>）、双方确认归还（<code>confirm_return</code> 也不走）。<strong>这不是一个统计缺口，是一个静默的功能失效</strong>：用户点了一个按钮，得到一个「已设置」的成功反馈，然后什么都等不到。没有报错、没有日志、没有任何一行代码知道这件事发生过。</p>
     <h3 class="h6 mb-3 mt-4">白等：商品已经不可交易，人还在等</h3>
@@ -97,9 +97,9 @@
         </table>
     </div>
     {% if availability_watch_quality.long_wait_row_total > availability_watch_quality.long_wait_row_limit %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>清单最多列 {{ availability_watch_quality.long_wait_row_limit }} 条，完整的在导出里。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>清单最多列 {{ availability_watch_quality.long_wait_row_limit }} 条，完整的在导出里。</p>
     {% endif %}
     <p class="small text-muted mt-2 mb-0">死信是「商品回来了却没人知道」，这里是「商品还没回来，而人已经等了很久」。前者是平台的漏报，后者多半是白等——<strong>但卖家随时可能重新上架，平台没有能力替一个具体的人决定这条关注该不该继续挂着</strong>。只报规模和等了多久，不给方向。</p>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-bell me-1"></i>本模块只报告，<strong>不改 <code>notify_item_available</code> 的删除语义、不自动清理任何一条关注、不补发漏掉的通知、不给卖家看「有 N 个人在等」、不读任何自由文本</strong>。一次性提醒删掉关注是正确的业务行为，为一次统计去改一条正在跑的业务路径不划算；而给卖家看等待人数，是平台在改变卖家和等他的人之间的力量对比，要做也得单独设计。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-bell me-1" aria-hidden="true"></i>本模块只报告，<strong>不改 <code>notify_item_available</code> 的删除语义、不自动清理任何一条关注、不补发漏掉的通知、不给卖家看「有 N 个人在等」、不读任何自由文本</strong>。一次性提醒删掉关注是正确的业务行为，为一次统计去改一条正在跑的业务路径不划算；而给卖家看等待人数，是平台在改变卖家和等他的人之间的力量对比，要做也得单独设计。</div>
     {% endif %}
 </section>

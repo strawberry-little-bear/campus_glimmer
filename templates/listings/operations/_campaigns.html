@@ -37,13 +37,13 @@
     {% if campaign_analytics.attention_rows %}
     <div class="campaign-attention-list mt-3">
         {% for campaign in campaign_analytics.attention_rows %}
-        <div class="campaign-attention campaign-attention-{{ campaign.performance_tone }}"><i class="bi bi-lightbulb"></i><span><strong>{{ campaign.title }}：{{ campaign.performance_label }}</strong><small>{{ campaign.performance_note }}</small></span></div>
+        <div class="campaign-attention campaign-attention-{{ campaign.performance_tone }}"><i class="bi bi-lightbulb" aria-hidden="true"></i><span><strong>{{ campaign.title }}：{{ campaign.performance_label }}</strong><small>{{ campaign.performance_note }}</small></span></div>
         {% endfor %}
     </div>
     {% endif %}
     <div class="campaign-subheading mt-4">
         <div><h3>专题目标与节奏</h3><p>目标按自己的起止时间计算，不受看板 7 天或 30 天窗口切换影响。</p></div>
-        <a href="{% url 'admin:listings_campaigngoal_changelist' %}" class="btn btn-sm btn-outline-success"><i class="bi bi-sliders me-1"></i>配置专题目标</a>
+        <a href="{% url 'admin:listings_campaigngoal_changelist' %}" class="btn btn-sm btn-outline-success"><i class="bi bi-sliders me-1" aria-hidden="true"></i>配置专题目标</a>
     </div>
     {% if campaign_analytics.goal_rows %}
     <div class="ops-table-wrap mt-2"><table class="table ops-table align-middle mb-0 campaign-goal-table"><caption class="visually-hidden">校园专题表现 · 专题目标与节奏</caption><thead><tr><th>专题 / 目标</th><th>完成进度</th><th>目标窗口</th><th>节奏偏差</th><th>状态</th><th>说明</th></tr></thead><tbody>
@@ -125,8 +125,8 @@
     </tbody></table></div>
     {% if campaign_analytics.comparison.is_truncated %}<div class="empty-inline mt-2">对比表最多展示 {{ campaign_analytics.comparison.rows|length }} 个已结束专题；其余专题保留在统计结果中，未在本次页面展开。</div>{% endif %}
     {% else %}<div class="empty-inline mt-3">当前统计周期还没有已结束的专题；进行中和未设置结束时间的专题不会进入跨专题对比。</div>{% endif %}
-    <div class="campaign-phase-cross-summary mt-3"><i class="bi bi-bar-chart-line me-1"></i>{{ campaign_analytics.comparison.conclusion }}</div>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i><strong>漏斗口径：</strong>浏览用户按报告窗口内最近一次浏览去重；预约用户是浏览用户中在同一窗口创建预约的去重买家；完成交易用户再要求其对应订单当前状态为 <code>completed</code>。收藏与报名是意向分支，不强行拼成连续漏斗。顶部漏斗汇总会把各专题用户数相加，同一用户参与多个专题会被重复计数，因此只适合看整体规模，不能当作全站去重用户数。<br><strong>目标口径：</strong>目标值实时从业务表重算，不保存快照；目标窗口独立于看板周期。节奏偏差等于完成率减去已流逝时间比例，低于 -10 个百分点标记为需要推进。<br><strong>报名与摘要：</strong>报名只表示用户关注专题，摘要订阅则表示用户额外同意接收上新提醒；两者都不锁定商品、不创建订单，也不进入预约率或成交率的分子、分母。合并摘要跨专题时，各专题行会各计一次同一条通知，顶部汇总按通知去重；摘要已读只代表触达被看到，不代表购买意向。<br><strong>跨专题对比：</strong>浏览用户达到 {{ campaign_analytics.comparison.min_viewers }} 人、预约用户达到 {{ campaign_analytics.comparison.min_orders }} 人时才显示对应阶段的率值；不足门槛只报数字，不排名也不判断方向。同分专题并列，排序只作活动复盘参考。</div>
+    <div class="campaign-phase-cross-summary mt-3"><i class="bi bi-bar-chart-line me-1" aria-hidden="true"></i>{{ campaign_analytics.comparison.conclusion }}</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i><strong>漏斗口径：</strong>浏览用户按报告窗口内最近一次浏览去重；预约用户是浏览用户中在同一窗口创建预约的去重买家；完成交易用户再要求其对应订单当前状态为 <code>completed</code>。收藏与报名是意向分支，不强行拼成连续漏斗。顶部漏斗汇总会把各专题用户数相加，同一用户参与多个专题会被重复计数，因此只适合看整体规模，不能当作全站去重用户数。<br><strong>目标口径：</strong>目标值实时从业务表重算，不保存快照；目标窗口独立于看板周期。节奏偏差等于完成率减去已流逝时间比例，低于 -10 个百分点标记为需要推进。<br><strong>报名与摘要：</strong>报名只表示用户关注专题，摘要订阅则表示用户额外同意接收上新提醒；两者都不锁定商品、不创建订单，也不进入预约率或成交率的分子、分母。合并摘要跨专题时，各专题行会各计一次同一条通知，顶部汇总按通知去重；摘要已读只代表触达被看到，不代表购买意向。<br><strong>跨专题对比：</strong>浏览用户达到 {{ campaign_analytics.comparison.min_viewers }} 人、预约用户达到 {{ campaign_analytics.comparison.min_orders }} 人时才显示对应阶段的率值；不足门槛只报数字，不排名也不判断方向。同分专题并列，排序只作活动复盘参考。</div>
 </section>
 <section class="content-card ops-panel mb-4 campaign-phase-review-panel">
     <div class="ops-panel-heading">
@@ -166,13 +166,13 @@
             </tbody>
         </table>
     </div>
-    <div class="campaign-phase-cross-summary mt-3"><i class="bi bi-bar-chart-line me-1"></i>{{ campaign_phase_review.cross_campaign.conclusion }}</div>
+    <div class="campaign-phase-cross-summary mt-3"><i class="bi bi-bar-chart-line me-1" aria-hidden="true"></i>{{ campaign_phase_review.cross_campaign.conclusion }}</div>
     {% if campaign_phase_review.is_truncated %}<div class="empty-inline mt-2">只回看最近 {{ campaign_phase_review.limit }} 个已结束专题；更早的专题保留在历史数据里，不进入这次请求。</div>{% endif %}
     {% if campaign_phase_review.summary.invalid_campaign_count %}<div class="empty-inline mt-2">有 {{ campaign_phase_review.summary.invalid_campaign_count }} 个专题的起止时间无效，未进入阶段统计。</div>{% endif %}
     {% else %}
     <div class="empty-inline mt-3">当前还没有已经结束、且起止时间有效的校园专题。进行中和未设置结束时间的专题会明确忽略。</div>
     {% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>只读复盘：边界采用半开区间，结束时刻不计入；完成交易只数当前状态为 <code>completed</code> 的订单。三段中任一段预约不足 3 次时只报数字；这里不输出用户名、商品标题或订单号，也不调整专题、商品、曝光或通知。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>只读复盘：边界采用半开区间，结束时刻不计入；完成交易只数当前状态为 <code>completed</code> 的订单。三段中任一段预约不足 3 次时只报数字；这里不输出用户名、商品标题或订单号，也不调整专题、商品、曝光或通知。</div>
 </section>
 
 <section class="content-card ops-panel mb-4 campaign-digest-shape-panel">
@@ -297,5 +297,5 @@
         {% endif %}
     </div>
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>此处只报告：不加迁移、不改频率选项、不改发送边界、不取消任何命中、不补发任何摘要、不按频率做任何自动处置。摘要阅读率由 <code>campaign_analytics</code> 报，本模块不重复。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>此处只报告：不加迁移、不改频率选项、不改发送边界、不取消任何命中、不补发任何摘要、不按频率做任何自动处置。摘要阅读率由 <code>campaign_analytics</code> 报，本模块不重复。</div>
 </section>

@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Category price reference</span><h2>分类调价参考</h2></div>
         <span class="ops-panel-hint">当前价格快照，不按看板周期过滤</span>
     </div>
-    <p class="small text-muted mb-3"><i class="bi bi-tags me-1"></i>{{ category_price_reference.note }}</p>
+    <p class="small text-muted mb-3"><i class="bi bi-tags me-1" aria-hidden="true"></i>{{ category_price_reference.note }}</p>
     {% if not category_price_reference.has_data %}
     <div class="empty-inline">{{ category_price_reference.empty_text }}</div>
     {% else %}
@@ -40,7 +40,7 @@
             </table>
         </div>
     </div>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>样本沿用商品详情页价格参考，但不逐件调用详情页函数，避免看板引入逐商品 N+1 查询。已预订与已售出可作为价格证据，不计入当前运营动作；本面板不输出商品或卖家，不自动改价，也不把“高于常见区间”读成卖贵了。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>样本沿用商品详情页价格参考，但不逐件调用详情页函数，避免看板引入逐商品 N+1 查询。已预订与已售出可作为价格证据，不计入当前运营动作；本面板不输出商品或卖家，不自动改价，也不把“高于常见区间”读成卖贵了。</div>
     {% endif %}
 </section>
 

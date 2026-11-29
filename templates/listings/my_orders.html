@@ -11,26 +11,26 @@
         <p class="text-muted mb-0">把买到与卖出的预约放在同一张工作台上，先处理待推进的订单，再回看已经完成的交易。</p>
     </div>
     <div class="trade-desk-actions">
-        <a href="{% url 'my_items' %}" class="btn btn-outline-primary"><i class="bi bi-box-seam me-1"></i>管理我的商品</a>
-        <a href="{% url 'item_list' %}" class="btn btn-success"><i class="bi bi-compass me-1"></i>继续逛逛</a>
+        <a href="{% url 'my_items' %}" class="btn btn-outline-primary"><i class="bi bi-box-seam me-1" aria-hidden="true"></i>管理我的商品</a>
+        <a href="{% url 'item_list' %}" class="btn btn-success"><i class="bi bi-compass me-1" aria-hidden="true"></i>继续逛逛</a>
     </div>
 </div>
 
 <section class="trade-desk-overview" aria-label="交易概览">
     <a class="trade-overview-card trade-overview-all" href="?state=all">
-        <span class="trade-overview-icon"><i class="bi bi-receipt"></i></span>
+        <span class="trade-overview-icon"><i class="bi bi-receipt" aria-hidden="true"></i></span>
         <span class="trade-overview-copy"><small>全部交易</small><strong>{{ order_counts.all }}</strong><span>买入 {{ order_counts.buying }} · 卖出 {{ order_counts.selling }}</span></span>
     </a>
     <a class="trade-overview-card trade-overview-active" href="?state=active">
-        <span class="trade-overview-icon"><i class="bi bi-activity"></i></span>
+        <span class="trade-overview-icon"><i class="bi bi-activity" aria-hidden="true"></i></span>
         <span class="trade-overview-copy"><small>正在推进</small><strong>{{ order_counts.active }}</strong><span>等待确认、交付或归还</span></span>
     </a>
     <a class="trade-overview-card trade-overview-completed" href="?state=completed">
-        <span class="trade-overview-icon"><i class="bi bi-check2-circle"></i></span>
+        <span class="trade-overview-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
         <span class="trade-overview-copy"><small>已经完成</small><strong>{{ order_counts.completed }}</strong><span>交易完成或借用已归还</span></span>
     </a>
     <a class="trade-overview-card trade-overview-cancelled" href="?state=cancelled">
-        <span class="trade-overview-icon"><i class="bi bi-slash-circle"></i></span>
+        <span class="trade-overview-icon"><i class="bi bi-slash-circle" aria-hidden="true"></i></span>
         <span class="trade-overview-copy"><small>已经取消</small><strong>{{ order_counts.cancelled }}</strong><span>保留取消前后的完整记录</span></span>
     </a>
 </section>
@@ -61,7 +61,7 @@
         </h2>
     </div>
     <span class="trade-list-count">
-        <i class="bi bi-layers me-1"></i>{% if page_obj.paginator.count %}第 {{ page_obj.start_index }}–{{ page_obj.end_index }} 笔 · 共 {{ page_obj.paginator.count }} 笔{% else %}0 笔{% endif %}
+        <i class="bi bi-layers me-1" aria-hidden="true"></i>{% if page_obj.paginator.count %}第 {{ page_obj.start_index }}–{{ page_obj.end_index }} 笔 · 共 {{ page_obj.paginator.count }} 笔{% else %}0 笔{% endif %}
     </span>
 </div>
 
@@ -78,18 +78,18 @@
 
         <div class="trade-order-main">
             <div class="trade-order-kicker">
-                <span class="trade-role trade-role-{{ order.viewer_role }}"><i class="bi {% if order.viewer_role == 'buyer' %}bi-bag-check{% else %}bi-shop{% endif %}"></i>{{ order.viewer_role_label }}</span>
+                <span class="trade-role trade-role-{{ order.viewer_role }}"><i class="bi {% if order.viewer_role == 'buyer' %}bi-bag-check{% else %}bi-shop{% endif %}" aria-hidden="true"></i>{{ order.viewer_role_label }}</span>
                 <span class="order-status order-status-{{ order.status }}">{{ order.get_status_display }}</span>
-                {% if order.is_overdue %}<span class="trade-overdue-badge"><i class="bi bi-exclamation-triangle"></i>已超时</span>{% endif %}
+                {% if order.is_overdue %}<span class="trade-overdue-badge"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>已超时</span>{% endif %}
             </div>
             <a class="trade-order-title" href="{% url 'order_detail' order.id %}">{{ order.item.title }}</a>
             <div class="trade-order-meta">
-                <span><i class="bi bi-person"></i>{{ order.counterparty_role }} {{ order.counterparty.username }}</span>
-                <span><i class="bi bi-calendar3"></i>发起于 {{ order.created_at|date:"Y-m-d H:i" }}</span>
-                {% if order.meeting_location %}<span><i class="bi bi-geo-alt"></i>{{ order.meeting_location.name }}</span>{% endif %}
+                <span><i class="bi bi-person" aria-hidden="true"></i>{{ order.counterparty_role }} {{ order.counterparty.username }}</span>
+                <span><i class="bi bi-calendar3" aria-hidden="true"></i>发起于 {{ order.created_at|date:"Y-m-d H:i" }}</span>
+                {% if order.meeting_location %}<span><i class="bi bi-geo-alt" aria-hidden="true"></i>{{ order.meeting_location.name }}</span>{% endif %}
             </div>
             <div class="trade-next-step">
-                <span><i class="bi bi-arrow-right-circle"></i>下一步</span>
+                <span><i class="bi bi-arrow-right-circle" aria-hidden="true"></i>下一步</span>
                 <strong>{{ order.next_step }}</strong>
                 {% if order.deadline_at %}
                 <small class="{% if order.is_overdue %}is-overdue{% endif %}">{{ order.deadline_label }} {{ order.deadline_at|date:"m-d H:i" }}</small>
@@ -110,12 +110,12 @@
                 <small>约定成交价</small>
                 {% endif %}
             </div>
-            <a href="{% url 'order_detail' order.id %}" class="btn btn-outline-primary btn-sm trade-order-action">查看交易<i class="bi bi-chevron-right ms-1"></i></a>
+            <a href="{% url 'order_detail' order.id %}" class="btn btn-outline-primary btn-sm trade-order-action">查看交易<i class="bi bi-chevron-right ms-1" aria-hidden="true"></i></a>
         </div>
     </article>
     {% empty %}
     <div class="empty-state trade-empty-state">
-        <i class="bi bi-receipt display-6 d-block mb-3"></i>
+        <i class="bi bi-receipt display-6 d-block mb-3" aria-hidden="true"></i>
         {% if selected_state == 'all' %}
         <h2 class="h3">还没有交易记录</h2>
         <p>遇到合适的商品后，可以从详情页发起预约。买家与卖家的每一笔交易都会汇总在这里。</p>
@@ -138,9 +138,9 @@
 <nav class="trade-desk-pagination" aria-label="我的交易分页">
     <ul class="pagination justify-content-center mb-0">
         {% if page_obj.has_previous %}
-        <li class="page-item"><a class="page-link" href="?state={{ selected_state }}&amp;page={{ page_obj.previous_page_number }}" aria-label="上一页"><i class="bi bi-chevron-left"></i></a></li>
+        <li class="page-item"><a class="page-link" href="?state={{ selected_state }}&amp;page={{ page_obj.previous_page_number }}" aria-label="上一页"><i class="bi bi-chevron-left" aria-hidden="true"></i></a></li>
         {% else %}
-        <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-left"></i></span></li>
+        <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-left" aria-hidden="true"></i></span></li>
         {% endif %}
         {% for num in page_numbers %}
             {% if num %}
@@ -156,9 +156,9 @@
             {% endif %}
         {% endfor %}
         {% if page_obj.has_next %}
-        <li class="page-item"><a class="page-link" href="?state={{ selected_state }}&amp;page={{ page_obj.next_page_number }}" aria-label="下一页"><i class="bi bi-chevron-right"></i></a></li>
+        <li class="page-item"><a class="page-link" href="?state={{ selected_state }}&amp;page={{ page_obj.next_page_number }}" aria-label="下一页"><i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
         {% else %}
-        <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-right"></i></span></li>
+        <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-right" aria-hidden="true"></i></span></li>
         {% endif %}
     </ul>
 </nav>

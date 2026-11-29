@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Gift application queue</span><h2>免费领取的申请队列，第一次被运营读到</h2></div>
         <span class="ops-panel-hint">队列长度、处理时长与申请说明，第一次被运营读到</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-gift me-1"></i><code>GiftApplication</code> 是站内唯一一条「多人竞争、平台只记录不排序」的队列：一件免费商品可以被任意多的人同时申请，卖家在后台看到一列 <code>pending</code>，选定一个，其余的人由 <code>accept_gift_application</code> 在同一笔事务里置成 <code>rejected</code>。<code>applicant_note</code> 唯一的写路径是 <code>applicant_note=form.cleaned_data.get('buyer_note', '')</code>，唯一的读路径是 <code>admin.py</code> 的 <code>search_fields</code>；<code>decided_at</code> 有三处写路径——卖家选定申请人、其余的人置 <code>rejected</code>、申请人自己撤回——读路径只有后台的 <code>list_display</code> 和 <code>list_filter</code>。<strong>两个字段的差值，从来没有任何一行代码算过。</strong>而运营侧的处境比这个差更难看：现在分不出一件免费商品是「没人要」还是「有 8 个人要、卖家还没决定」——前者该去改免费商品的曝光位置，后者该去催卖家决定，后台把两者显示成同一个样子：一列 <code>pending</code>。</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-gift me-1" aria-hidden="true"></i><code>GiftApplication</code> 是站内唯一一条「多人竞争、平台只记录不排序」的队列：一件免费商品可以被任意多的人同时申请，卖家在后台看到一列 <code>pending</code>，选定一个，其余的人由 <code>accept_gift_application</code> 在同一笔事务里置成 <code>rejected</code>。<code>applicant_note</code> 唯一的写路径是 <code>applicant_note=form.cleaned_data.get('buyer_note', '')</code>，唯一的读路径是 <code>admin.py</code> 的 <code>search_fields</code>；<code>decided_at</code> 有三处写路径——卖家选定申请人、其余的人置 <code>rejected</code>、申请人自己撤回——读路径只有后台的 <code>list_display</code> 和 <code>list_filter</code>。<strong>两个字段的差值，从来没有任何一行代码算过。</strong>而运营侧的处境比这个差更难看：现在分不出一件免费商品是「没人要」还是「有 8 个人要、卖家还没决定」——前者该去改免费商品的曝光位置，后者该去催卖家决定，后台把两者显示成同一个样子：一列 <code>pending</code>。</p>
     {% if not gift_application_queue.has_data %}
     <div class="empty-inline">{{ gift_application_queue.summary }}</div>
     {% else %}
@@ -90,7 +90,7 @@
                 </table>
             </div>
             {% if gift_application_queue.category_row_total > gift_application_queue.category_row_limit %}
-            <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>分类最多列 {{ gift_application_queue.category_row_limit }} 条，完整的在导出里。</p>
+            <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>分类最多列 {{ gift_application_queue.category_row_limit }} 条，完整的在导出里。</p>
             {% endif %}
             <p class="small text-muted mt-2 mb-0"><strong>选中率高不等于商品好</strong>：一件没人申请的免费商品和一件八人抢的免费商品，选中率一个是 100%（如果它被处理了）一个是 12.5%，而这个 100% 说明的恰恰是「没人要」——单看选中率会读反。所以这一列只当参照，判断一类免费商品行不行要看的是队列长度那一列。</p>
         </div>
@@ -117,7 +117,7 @@
         </table>
     </div>
     {% if gift_application_queue.item_row_total > gift_application_queue.item_row_limit %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>商品最多列 {{ gift_application_queue.item_row_limit }} 条，完整的在导出里。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>商品最多列 {{ gift_application_queue.item_row_limit }} 条，完整的在导出里。</p>
     {% endif %}
     <h3 class="h6 mb-3 mt-4">被申请人自己撤回的申请</h3>
     <div class="table-responsive">
@@ -141,10 +141,10 @@
         </table>
     </div>
     {% if gift_application_queue.withdrawn_row_total > gift_application_queue.withdrawn_row_limit %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>清单最多列 {{ gift_application_queue.withdrawn_row_limit }} 条，完整的在导出里。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>清单最多列 {{ gift_application_queue.withdrawn_row_limit }} 条，完整的在导出里。</p>
     {% endif %}
     <p class="small text-muted mt-2 mb-0">撤回<strong>单独一档，不和「未选中」混在一起</strong>：它是申请人自己点的，可能是改主意了，也可能是等太久等不住了——平台没有能力区分这两者。所以这里只报规模，<strong>不给方向</strong>。每行只带说明的字数，<strong>一个字符的正文都不读</strong>：<code>applicant_note</code> 是自由文本，可能写着电话、微信、楼栋号。说明文字会由 <code>accept_gift_application</code> 原样带进订单的 <code>buyer_note</code>，那是申请人在这个队列里唯一一次自由表达，本模块不替它做任何加工。</p>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-gift me-1"></i>本模块只报告，<strong>不给卖家排序、不替卖家推荐申请人、不改任何一条申请的状态</strong>：队列现在是按先来后到排的，任何「更该被选中」的排序都是平台在替一个具体的人做决定，而这个决定会直接决定另一个人能不能拿到东西。不催卖家、不给申请人发提醒、不把统计写回任何记录。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-gift me-1" aria-hidden="true"></i>本模块只报告，<strong>不给卖家排序、不替卖家推荐申请人、不改任何一条申请的状态</strong>：队列现在是按先来后到排的，任何「更该被选中」的排序都是平台在替一个具体的人做决定，而这个决定会直接决定另一个人能不能拿到东西。不催卖家、不给申请人发提醒、不把统计写回任何记录。</div>
     {% endif %}
 </section>
 

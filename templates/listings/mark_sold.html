@@ -4,7 +4,7 @@
 
 {% block content %}
 <div class="form-page-heading">
-    <a href="{% url 'item_detail' item.id %}" class="back-link"><i class="bi bi-arrow-left me-2"></i>返回商品</a>
+    <a href="{% url 'item_detail' item.id %}" class="back-link"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>返回商品</a>
     <span class="eyebrow eyebrow-soft">Listing status</span>
     <h1>修改商品状态</h1>
     <p>状态变更后，关注了这件商品的同学会收到提醒。</p>
@@ -38,7 +38,7 @@
         </div>
         <div class="form-actions">
             <a href="{% url 'item_detail' item.id %}" class="btn btn-light">取消</a>
-            <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check2 me-2"></i>保存更改</button>
+            <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check2 me-2" aria-hidden="true"></i>保存更改</button>
         </div>
     </form>
 </div>

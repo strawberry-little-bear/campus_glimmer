@@ -2,7 +2,7 @@
 状态记录分区：订单事件的时间线。
 {% endcomment %}{% if events %}
 <section class="order-timeline">
-    <div class="card-section-heading"><h2><i class="bi bi-clock-history me-2"></i>状态记录</h2><span>{{ events|length }} 次变更</span></div>
+    <div class="card-section-heading"><h2><i class="bi bi-clock-history me-2" aria-hidden="true"></i>状态记录</h2><span>{{ events|length }} 次变更</span></div>
     <ol class="timeline-list mt-3">
         {% for event in events %}
         <li class="timeline-item {% if forloop.last %}is-current{% endif %}">

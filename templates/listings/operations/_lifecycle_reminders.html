@@ -15,7 +15,7 @@
         <div><span>其中完成交易</span><strong>{{ lifecycle_reminder_effect.summary.completed_after }}</strong><small>订单走到终态</small></div>
         <div{% if lifecycle_reminder_effect.summary.read_but_inactive %} class="supply-lifecycle-summary-warning"{% endif %}><span>看了但没动</span><strong>{{ lifecycle_reminder_effect.summary.read_but_inactive }}</strong><small>另有 {{ lifecycle_reminder_effect.summary.untouched }} 件完全没动作</small></div>
     </div>
-    <p class="small text-muted mb-3"><i class="bi bi-journal-check me-1"></i>{{ lifecycle_reminder_effect.source_note }}跨学期对比前先看这三行：混合与旧时间戳越多，历史口径越需要保守解读。</p>
+    <p class="small text-muted mb-3"><i class="bi bi-journal-check me-1" aria-hidden="true"></i>{{ lifecycle_reminder_effect.source_note }}跨学期对比前先看这三行：混合与旧时间戳越多，历史口径越需要保守解读。</p>
 
     <div class="row g-3 mt-1">
         <div class="col-lg-7">
@@ -144,13 +144,13 @@
         <div class="supply-lifecycle-block-heading"><strong>运营建议</strong><span>仅在越过阈值时给出</span></div>
         <ul>
             {% for recommendation in lifecycle_reminder_effect.recommendations %}
-            <li><i class="bi bi-lightbulb me-1"></i>{{ recommendation }}</li>
+            <li><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>{{ recommendation }}</li>
             {% endfor %}
         </ul>
     </div>
     {% endif %}
     {% else %}<div class="empty-inline mt-3">周期内还没有发送过生命周期提醒，调度任务执行后这里会开始统计触达与行动情况。</div>{% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>这里只统计「提醒之后发生」的动作，不区分是否由提醒引起：卖家完全可能在提醒前就已决定整理商品。刷新看主动刷新时间，成交看订单走到终态；编辑商品不算动作，因为任何保存都会改写更新时间。「当前仍未真正收到」用当前偏好与免打扰时段重算，不是发送当天的历史快照。分类与提醒负担分层仍只是观察：低于 {{ lifecycle_reminder_effect.segment_threshold }} 件商品的分组只报数字、不判方向，也不按行动率给分类或卖家排名。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>这里只统计「提醒之后发生」的动作，不区分是否由提醒引起：卖家完全可能在提醒前就已决定整理商品。刷新看主动刷新时间，成交看订单走到终态；编辑商品不算动作，因为任何保存都会改写更新时间。「当前仍未真正收到」用当前偏好与免打扰时段重算，不是发送当天的历史快照。分类与提醒负担分层仍只是观察：低于 {{ lifecycle_reminder_effect.segment_threshold }} 件商品的分组只报数字、不判方向，也不按行动率给分类或卖家排名。</div>
 </section>
 <section class="content-card ops-panel mb-4 lifecycle-reminder-action-trend-panel">
     <div class="ops-panel-heading">
@@ -211,11 +211,11 @@
     <div class="supply-lifecycle-recommendations mt-3">
         <div class="supply-lifecycle-block-heading"><strong>怎么读这张表</strong><span>只报告，不调频也不改文案</span></div>
         <ul>
-            <li><i class="bi bi-info-circle me-1"></i>{{ lifecycle_reminder_action_trend.summary }}</li>
-            <li><i class="bi bi-slash-circle me-1"></i>只有行动率带方向：打开通知和动手整理是两件事，打开率涨了只说明文案被看见，不说明提醒更有用。被提醒商品数也不判方向，发得更多只代表这个周期更忙。</li>
-            <li><i class="bi bi-clock-history me-1"></i>本周期还在走，最后一天是残缺的；上一周期是完整的。读「这个月比上个月差」之前，先确认这个月已经过完。</li>
-            <li><i class="bi bi-arrow-left-right me-1"></i>一个周期里没有任何提醒时，行动率不存在而不是零——上一周期有提醒而本期没有，报的是「本期无提醒」，不是「行动率降到 0」。</li>
-            <li><i class="bi bi-slash-circle me-1"></i>这里仍然只报相关性：比例说的是「提醒之后有动作的比例变了」，不是「提醒变得更有说服力了」。不改发送频率、不改阈值、不自动调频。</li>
+            <li><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ lifecycle_reminder_action_trend.summary }}</li>
+            <li><i class="bi bi-slash-circle me-1" aria-hidden="true"></i>只有行动率带方向：打开通知和动手整理是两件事，打开率涨了只说明文案被看见，不说明提醒更有用。被提醒商品数也不判方向，发得更多只代表这个周期更忙。</li>
+            <li><i class="bi bi-clock-history me-1" aria-hidden="true"></i>本周期还在走，最后一天是残缺的；上一周期是完整的。读「这个月比上个月差」之前，先确认这个月已经过完。</li>
+            <li><i class="bi bi-arrow-left-right me-1" aria-hidden="true"></i>一个周期里没有任何提醒时，行动率不存在而不是零——上一周期有提醒而本期没有，报的是「本期无提醒」，不是「行动率降到 0」。</li>
+            <li><i class="bi bi-slash-circle me-1" aria-hidden="true"></i>这里仍然只报相关性：比例说的是「提醒之后有动作的比例变了」，不是「提醒变得更有说服力了」。不改发送频率、不改阈值、不自动调频。</li>
         </ul>
     </div>
 </section>
@@ -261,11 +261,11 @@
     <div class="supply-lifecycle-recommendations mt-3">
         <div class="supply-lifecycle-block-heading"><strong>怎么读这张表</strong><span>只报告，不调频也不改冷却期</span></div>
         <ul>
-            <li><i class="bi bi-info-circle me-1"></i>{{ lifecycle_reminder_term_trend.summary }}</li>
-            <li><i class="bi bi-database me-1"></i>{{ lifecycle_reminder_term_trend.source_note }}</li>
-            <li><i class="bi bi-slash-circle me-1"></i>{{ lifecycle_reminder_term_trend.refresh_note }}</li>
-            <li><i class="bi bi-clock-history me-1"></i>每个商品取阶段内最晚一次提醒，观察 14 天；只有阶段结束后再过 14 天的格子才进入对比，避免用半截窗口比较完整历史窗口。</li>
-            <li><i class="bi bi-shield-check me-1"></i>终态转化只说明共同变化，不说明提醒引起成交或归还；不输出卖家身份、不排名、不打标签、不自动调整提醒频率。</li>
+            <li><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ lifecycle_reminder_term_trend.summary }}</li>
+            <li><i class="bi bi-database me-1" aria-hidden="true"></i>{{ lifecycle_reminder_term_trend.source_note }}</li>
+            <li><i class="bi bi-slash-circle me-1" aria-hidden="true"></i>{{ lifecycle_reminder_term_trend.refresh_note }}</li>
+            <li><i class="bi bi-clock-history me-1" aria-hidden="true"></i>每个商品取阶段内最晚一次提醒，观察 14 天；只有阶段结束后再过 14 天的格子才进入对比，避免用半截窗口比较完整历史窗口。</li>
+            <li><i class="bi bi-shield-check me-1" aria-hidden="true"></i>终态转化只说明共同变化，不说明提醒引起成交或归还；不输出卖家身份、不排名、不打标签、不自动调整提醒频率。</li>
         </ul>
     </div>
 </section>

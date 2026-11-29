@@ -14,7 +14,7 @@
     <a class="error-skip-link" href="#main-content">跳到主要内容</a>
     <header class="error-header">
         <a class="error-brand" href="/" aria-label="拾光校园首页">
-            <span class="error-brand-mark" aria-hidden="true"><i class="bi bi-stars"></i></span>
+            <span class="error-brand-mark" aria-hidden="true"><i class="bi bi-stars" aria-hidden="true"></i></span>
             <span><strong>拾光校园</strong><small>Campus Glimmer</small></span>
         </a>
         <span class="error-header-note"><i class="bi bi-shield-check" aria-hidden="true"></i>安全、清晰地说明问题</span>
@@ -24,7 +24,7 @@
         <section class="error-card" aria-labelledby="error-title">
             <div class="error-visual" aria-hidden="true">
                 <span class="error-code">{% block error_code %}注意{% endblock %}</span>
-                <span class="error-icon"><i class="bi {% block error_icon %}bi-exclamation-circle{% endblock %}"></i></span>
+                <span class="error-icon"><i class="bi {% block error_icon %}bi-exclamation-circle{% endblock %}" aria-hidden="true"></i></span>
                 <span class="error-orbit error-orbit-one"></span>
                 <span class="error-orbit error-orbit-two"></span>
             </div>

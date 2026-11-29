@@ -8,37 +8,37 @@
         <div class="account-hero-main">
             <div class="account-avatar-wrap">
                 <img src="{{ profile_user.profile.avatar.url }}" alt="{{ profile_user.username }}" class="account-avatar" width="90" height="90" decoding="async">
-                {% if campus_verification %}<span class="account-avatar-status" title="已完成校园身份认证"><i class="bi bi-patch-check-fill"></i></span>{% endif %}
+                {% if campus_verification %}<span class="account-avatar-status" title="已完成校园身份认证"><i class="bi bi-patch-check-fill" aria-hidden="true"></i></span>{% endif %}
             </div>
             <div class="account-identity">
                 <span class="eyebrow eyebrow-soft">Trust profile</span>
                 <div class="account-name-row">
                     <h1>{{ profile_user.username }}的交易档案</h1>
-                    {% if campus_verification %}<span class="campus-verified-badge"><i class="bi bi-patch-check-fill"></i>{{ campus_verification.domain_name|default:'校园身份已认证' }}</span>{% endif %}
+                    {% if campus_verification %}<span class="campus-verified-badge"><i class="bi bi-patch-check-fill" aria-hidden="true"></i>{{ campus_verification.domain_name|default:'校园身份已认证' }}</span>{% endif %}
                 </div>
                 <p class="account-bio">{% if profile_user.profile.bio %}{{ profile_user.profile.bio }}{% else %}这位同学还没有填写公开简介。{% endif %}</p>
             </div>
         </div>
         {% if is_self %}<div class="account-hero-actions">
-            <a href="{% url 'profile' %}" class="btn btn-light"><i class="bi bi-person me-2"></i>返回我的资料</a>
+            <a href="{% url 'profile' %}" class="btn btn-light"><i class="bi bi-person me-2" aria-hidden="true"></i>返回我的资料</a>
         </div>{% endif %}
     </section>
 
     <div class="account-stat-grid">
         <div class="account-stat-card is-static">
-            <span class="account-stat-icon"><i class="bi bi-bag-check"></i></span>
+            <span class="account-stat-icon"><i class="bi bi-bag-check" aria-hidden="true"></i></span>
             <span><small>完成交易</small><strong>{{ reputation.completed_orders }}</strong><em>笔已完成交易</em></span>
         </div>
         <div class="account-stat-card is-static">
-            <span class="account-stat-icon is-blue"><i class="bi bi-shield-check"></i></span>
+            <span class="account-stat-icon is-blue"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
             <span><small>履约率</small><strong>{% if reputation.completion_rate is not None %}{{ reputation.completion_rate }}%{% else %}—{% endif %}</strong><em>只统计已关闭交易</em></span>
         </div>
         <div class="account-stat-card is-static">
-            <span class="account-stat-icon is-warm"><i class="bi bi-star"></i></span>
+            <span class="account-stat-icon is-warm"><i class="bi bi-star" aria-hidden="true"></i></span>
             <span><small>平均评价</small><strong>{% if reputation.rating_average is not None %}{{ reputation.rating_average }}{% else %}—{% endif %}</strong><em>来自 {{ reputation.rating_count }} 条评价</em></span>
         </div>
         <div class="account-stat-card is-static">
-            <span class="account-stat-icon is-gold"><i class="bi bi-box-seam"></i></span>
+            <span class="account-stat-icon is-gold"><i class="bi bi-box-seam" aria-hidden="true"></i></span>
             <span><small>在售商品</small><strong>{{ reputation.active_listings }}</strong><em>件正在发布</em></span>
         </div>
     </div>
@@ -47,7 +47,7 @@
         <div class="account-panel-head">
             <div>
                 <span class="eyebrow eyebrow-soft">Trade record</span>
-                <h2><i class="bi bi-bar-chart-line me-2"></i>交易表现</h2>
+                <h2><i class="bi bi-bar-chart-line me-2" aria-hidden="true"></i>交易表现</h2>
             </div>
             <small class="account-panel-hint">可解释的公开指标</small>
         </div>
@@ -57,16 +57,16 @@
             <div><span>收到评价</span><strong>{{ reputation.rating_count }} 条</strong></div>
             <div><span>已确认交付异常</span><strong>{{ reputation.confirmed_incidents }} 次</strong></div>
         </div>
-        <div class="public-profile-status"><i class="bi bi-shield-check"></i><div><strong>{{ reputation.label }}</strong><small>基于公开交易记录生成</small></div></div>
-        {% if reputation.badges %}<div class="seller-reputation-badges">{% for badge in reputation.badges %}<span><i class="bi bi-check2-circle me-1"></i>{{ badge }}</span>{% endfor %}</div>{% endif %}
-        <p class="public-profile-note mb-0"><i class="bi bi-info-circle me-1"></i>履约率只统计已关闭的交易，不代表对未来交易结果的保证。</p>
+        <div class="public-profile-status"><i class="bi bi-shield-check" aria-hidden="true"></i><div><strong>{{ reputation.label }}</strong><small>基于公开交易记录生成</small></div></div>
+        {% if reputation.badges %}<div class="seller-reputation-badges">{% for badge in reputation.badges %}<span><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>{{ badge }}</span>{% endfor %}</div>{% endif %}
+        <p class="public-profile-note mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>履约率只统计已关闭的交易，不代表对未来交易结果的保证。</p>
     </section>
 
     <section class="account-panel public-profile-panel">
         <div class="account-panel-head">
             <div>
                 <span class="eyebrow eyebrow-soft">Campus contribution</span>
-                <h2><i class="bi bi-stars me-2"></i>校园互助贡献</h2>
+                <h2><i class="bi bi-stars me-2" aria-hidden="true"></i>校园互助贡献</h2>
             </div>
             <span class="account-panel-badge">{{ contribution.total_points }} 分</span>
         </div>
@@ -91,7 +91,7 @@
         <div class="account-event-list">
             {% for event in contribution.recent_events %}
             <div class="account-event-row">
-                <span class="account-event-icon"><i class="bi bi-check2"></i></span>
+                <span class="account-event-icon"><i class="bi bi-check2" aria-hidden="true"></i></span>
                 <span><strong>{{ event.title }}</strong><small>{{ event.description }}</small></span>
                 <em>+{{ event.points }}</em>
             </div>
@@ -100,15 +100,15 @@
         {% else %}
         <p class="empty-inline mb-0">完成交易、按时归还借用品等行为会逐步形成你的校园互助档案。</p>
         {% endif %}
-        <div class="account-subheading"><span><i class="bi bi-award me-2"></i>互助徽章</span><small>按可验证事件逐步解锁</small></div>
+        <div class="account-subheading"><span><i class="bi bi-award me-2" aria-hidden="true"></i>互助徽章</span><small>按可验证事件逐步解锁</small></div>
         <div class="account-badge-grid">
             {% for badge in contribution.badges %}
             <div class="account-badge {% if not badge.earned %}is-locked{% endif %}">
-                <span class="account-badge-icon"><i class="bi {{ badge.icon }}"></i></span>
+                <span class="account-badge-icon"><i class="bi {{ badge.icon }}" aria-hidden="true"></i></span>
                 <span class="account-badge-copy">
                     <strong>{{ badge.title }}</strong>
                     <small>{{ badge.description }}</small>
-                    {% if badge.earned %}<em><i class="bi bi-check2-circle me-1"></i>已解锁</em>{% else %}<em>还需 {{ badge.remaining }} 次</em>{% endif %}
+                    {% if badge.earned %}<em><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>已解锁</em>{% else %}<em>还需 {{ badge.remaining }} 次</em>{% endif %}
                 </span>
             </div>
             {% endfor %}
@@ -119,7 +119,7 @@
         <div class="account-panel-head">
             <div>
                 <span class="eyebrow eyebrow-soft">Mutual aid</span>
-                <h2><i class="bi bi-hand-thumbs-up me-2"></i>校园互助反馈</h2>
+                <h2><i class="bi bi-hand-thumbs-up me-2" aria-hidden="true"></i>校园互助反馈</h2>
             </div>
             <small class="account-panel-hint">隐私安全的结果摘要</small>
         </div>
@@ -129,7 +129,7 @@
             <div><strong>{% if reputation.mutual_aid_completion_rate is not None %}{{ reputation.mutual_aid_completion_rate }}%{% else %}—{% endif %}</strong><span>互助完成率</span></div>
             <div><strong>{{ reputation.mutual_aid_positive_tag_count }}</strong><span>积极过程标签</span></div>
         </div>
-        <p class="public-profile-note mb-0"><i class="bi bi-shield-check me-1"></i>只统计被互助发布者确认过的结果，不展示具体对象、私信内容或反馈原文；完成率不代表对未来互助结果的保证。</p>
+        <p class="public-profile-note mb-0"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>只统计被互助发布者确认过的结果，不展示具体对象、私信内容或反馈原文；完成率不代表对未来互助结果的保证。</p>
     </section>
 
     <div class="row g-4 align-items-start">
@@ -138,14 +138,14 @@
                 <div class="account-panel-head">
                     <div>
                         <span class="eyebrow eyebrow-soft">Active listings</span>
-                        <h2><i class="bi bi-box-seam me-2"></i>正在发布</h2>
+                        <h2><i class="bi bi-box-seam me-2" aria-hidden="true"></i>正在发布</h2>
                     </div>
                     <small class="account-panel-hint">{{ reputation.active_listings }} 件</small>
                 </div>
                 <div class="public-profile-items">
                     {% for item in active_items %}
                     <a href="{% url 'item_detail' item.id %}" class="public-profile-item">
-                        {% with image=item.images.all.0 %}{% if image %}<img src="{{ image.list_image_url }}" alt="{{ item.title }}"{% if image.list_image_width %} width="{{ image.list_image_width }}" height="{{ image.list_image_height }}"{% endif %} loading="lazy" decoding="async">{% else %}<div class="public-profile-item-placeholder"><i class="bi bi-image"></i></div>{% endif %}{% endwith %}
+                        {% with image=item.images.all.0 %}{% if image %}<img src="{{ image.list_image_url }}" alt="{{ item.title }}"{% if image.list_image_width %} width="{{ image.list_image_width }}" height="{{ image.list_image_height }}"{% endif %} loading="lazy" decoding="async">{% else %}<div class="public-profile-item-placeholder"><i class="bi bi-image" aria-hidden="true"></i></div>{% endif %}{% endwith %}
                         <div><strong>{{ item.title }}</strong><small>{{ item.category.name }}{% if item.location %} · {{ item.location.name }}{% endif %}</small><b>{% if item.trade_mode == 'free' %}免费{% elif item.trade_mode == 'borrow' %}限期借用{% else %}¥{{ item.price|floatformat:2 }}{% endif %}</b></div>
                     </a>
                     {% empty %}<p class="empty-inline mb-0">当前没有公开中的商品。</p>{% endfor %}
@@ -157,7 +157,7 @@
                 <div class="account-panel-head">
                     <div>
                         <span class="eyebrow eyebrow-soft">Recent reviews</span>
-                        <h2><i class="bi bi-chat-square-heart me-2"></i>最近评价</h2>
+                        <h2><i class="bi bi-chat-square-heart me-2" aria-hidden="true"></i>最近评价</h2>
                     </div>
                     <small class="account-panel-hint">{{ reputation.rating_count }} 条</small>
                 </div>

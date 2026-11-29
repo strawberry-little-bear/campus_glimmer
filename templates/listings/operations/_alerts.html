@@ -11,12 +11,12 @@
         {% for alert in operational_alerts %}
         <article class="ops-alert ops-alert-{{ alert.severity }}">
             <div class="ops-alert-icon">
-                {% if alert.severity == 'critical' %}<i class="bi bi-exclamation-octagon"></i>{% else %}<i class="bi bi-exclamation-triangle"></i>{% endif %}
+                {% if alert.severity == 'critical' %}<i class="bi bi-exclamation-octagon" aria-hidden="true"></i>{% else %}<i class="bi bi-exclamation-triangle" aria-hidden="true"></i>{% endif %}
             </div>
             <div class="ops-alert-body">
                 <div class="ops-alert-title"><strong>{{ alert.title }}</strong><span>{{ alert.severity_label }}</span></div>
                 <p>{{ alert.message }}</p>
-                <a class="ops-inline-link" href="{% url alert.action_url_name %}?days={{ period_days }}{% if alert.action_anchor %}#{{ alert.action_anchor }}{% endif %}">{{ alert.action_label }} <i class="bi bi-arrow-up-right"></i></a>
+                <a class="ops-inline-link" href="{% url alert.action_url_name %}?days={{ period_days }}{% if alert.action_anchor %}#{{ alert.action_anchor }}{% endif %}">{{ alert.action_label }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
             </div>
             <div class="ops-alert-metric"><strong>{{ alert.metric }}</strong><small>{{ alert.metric_label }}</small></div>
         </article>
@@ -25,7 +25,7 @@
 </section>
 {% else %}
 <section class="content-card ops-panel ops-alert-panel ops-alert-clear mb-4">
-    <div class="ops-alert-clear-icon"><i class="bi bi-check2-circle"></i></div>
+    <div class="ops-alert-clear-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></div>
     <div><span class="eyebrow eyebrow-soft">All clear</span><h2>暂时没有高优先级提醒</h2><p>当前周期的搜索、审核和交易信号都在可观察范围内，继续保持节奏即可。</p></div>
 </section>
 {% endif %}

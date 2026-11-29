@@ -60,7 +60,7 @@
         </div>
     </div>
     {% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-database me-1"></i>{{ item_refresh_event_ledger.source_note }} {{ item_refresh_event_ledger.history_note }} 本面板只读，不清零、不改额度、不回填、不按卖家排名，也不把刷新次数本身解释为提醒效果。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-database me-1" aria-hidden="true"></i>{{ item_refresh_event_ledger.source_note }} {{ item_refresh_event_ledger.history_note }} 本面板只读，不清零、不改额度、不回填、不按卖家排名，也不把刷新次数本身解释为提醒效果。</div>
 </section>
 
 <section class="content-card ops-panel mb-4 refresh-quota-drift-panel">
@@ -68,7 +68,7 @@
         <div><span class="eyebrow eyebrow-soft">Refresh quota drift</span><h2>刷新额度为什么是一次性的</h2></div>
         <span class="ops-panel-hint">「本月刷新次数」这句话，和代码里真正生效的那条判据</span>
     </div>
-    <p class="refresh-quota-drift-note mb-3"><i class="bi bi-arrow-clockwise me-1"></i><code>_refresh_state</code> 的第二条判据是 <code>refresh_count &gt;= MAX_REFRESH_PER_MONTH</code>（{{ refresh_quota_drift.max_refresh_per_month }}），常量名、文案和 <code>supply_lifecycle</code> 的英文 docstring 都写着「monthly」。但 <strong><code>refresh_count</code> 是从不清零的累计计数器</strong>——全仓没有任何一处把它写回 0。所以上限实际生效的口径是：<strong>这件商品发布至今最多刷新 {{ refresh_quota_drift.max_refresh_per_month }} 次</strong>，不是「本月」。</p>
+    <p class="refresh-quota-drift-note mb-3"><i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i><code>_refresh_state</code> 的第二条判据是 <code>refresh_count &gt;= MAX_REFRESH_PER_MONTH</code>（{{ refresh_quota_drift.max_refresh_per_month }}），常量名、文案和 <code>supply_lifecycle</code> 的英文 docstring 都写着「monthly」。但 <strong><code>refresh_count</code> 是从不清零的累计计数器</strong>——全仓没有任何一处把它写回 0。所以上限实际生效的口径是：<strong>这件商品发布至今最多刷新 {{ refresh_quota_drift.max_refresh_per_month }} 次</strong>，不是「本月」。</p>
     {% if not refresh_quota_drift.has_data %}
     <div class="empty-inline">{{ refresh_quota_drift.summary }}</div>
     {% else %}
@@ -79,7 +79,7 @@
         <div class="col-md-3"><div class="ops-mini-stat"><span>本周期撞墙</span><strong>{{ refresh_quota_drift.wall.hit_wall_count }}</strong><small>占周期内刷新 {{ refresh_quota_drift.wall.hit_wall_share }}%</small></div></div>
     </div>
     {% if refresh_quota_drift.quota.is_small_sample %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>在售商品不足 {{ refresh_quota_drift.min_measured_items }} 件，占比只报数字不给方向。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>在售商品不足 {{ refresh_quota_drift.min_measured_items }} 件，占比只报数字不给方向。</p>
     {% endif %}
 
     <div class="row g-4">
@@ -181,7 +181,7 @@
             </table>
         </div>
         {% if refresh_quota_drift.drift_list.truncated %}
-        <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>清单最多列 {{ refresh_quota_drift.drift_list.rows|length }} 条，按沉底天数从长到短排；完整的在导出里。</p>
+        <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>清单最多列 {{ refresh_quota_drift.drift_list.rows|length }} 条，按沉底天数从长到短排；完整的在导出里。</p>
         {% endif %}
         <p class="small text-muted mt-2 mb-0"><strong>按沉底天数排，不按刷新次数排</strong>——运营要先去处理搁得最久的那些，不是刷得最勤的那些。商品标题只取前 20 个字符：这份清单是给「现在去核实」用的，不是给归档用的。</p>
     </div>
@@ -202,7 +202,7 @@
                 </table>
             </div>
             {% if refresh_quota_drift.wall.is_small_sample %}
-            <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>本周期刷新过的商品不足 {{ refresh_quota_drift.min_measured_items }} 件，占比只报数字不给方向。</p>
+            <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>本周期刷新过的商品不足 {{ refresh_quota_drift.min_measured_items }} 件，占比只报数字不给方向。</p>
             {% endif %}
             <p class="small text-muted mt-2 mb-0"><strong>这个数是精确的，理由有点巧。</strong>限流判据是 <code>&gt;= {{ refresh_quota_drift.max_refresh_per_month }}</code>，而 <code>refresh_count</code> 只会被加一，所以它最多到 {{ refresh_quota_drift.max_refresh_per_month }}、永远不可能到 {{ refresh_quota_drift.max_refresh_per_month|add:1 }}；于是 <code>count</code> 等于 {{ refresh_quota_drift.max_refresh_per_month }} 时，<code>last_refreshed_at</code> 就是撞墙那一刻，不需要一张刷新历史表。分母只收本周期刷新过的商品——一次都没刷过的商品不可能在本周期撞墙。</p>
         </div>
@@ -212,6 +212,6 @@
         </div>
     </div>
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>本模块只报告，<strong>不改 <code>_refresh_state</code> 的任何一条判据、不清零 <code>refresh_count</code>、不加刷新历史表、不动那条「本月刷新次数已达上限」的文案</strong>，也不把统计写回任何记录。<code>supply_lifecycle</code> 已经报过「刷新额度已用尽的卖家有多少位」，这里不复述那个数，只报额度这件事本身在商品层面差了多少。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>本模块只报告，<strong>不改 <code>_refresh_state</code> 的任何一条判据、不清零 <code>refresh_count</code>、不加刷新历史表、不动那条「本月刷新次数已达上限」的文案</strong>，也不把统计写回任何记录。<code>supply_lifecycle</code> 已经报过「刷新额度已用尽的卖家有多少位」，这里不复述那个数，只报额度这件事本身在商品层面差了多少。</div>
     {% endif %}
 </section>

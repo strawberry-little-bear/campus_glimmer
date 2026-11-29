@@ -10,9 +10,9 @@
         <p>把商品、搜索与交易行为放在同一张看板里，观察校园市场正在发生什么。</p>
     </div>
     <div class="d-flex flex-wrap align-items-center gap-2">
-        <a href="{% url 'operations_dashboard_export' %}?days={{ period_days }}" class="btn btn-outline-success btn-sm"><i class="bi bi-download me-1"></i>导出 CSV</a>
-        <a href="{% url 'search_insights' %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-search-heart me-1"></i>搜索洞察</a>
-        <a href="{% url 'report_list' %}" class="btn btn-outline-warning btn-sm"><i class="bi bi-flag me-1"></i>商品举报{% if metrics.pending_reports %}（{{ metrics.pending_reports }}）{% endif %}</a><a href="{% url 'moderation_queue' %}" class="btn btn-outline-dark btn-sm"><i class="bi bi-shield-check me-1"></i>内容审核{% if pending_moderation_count %}（{{ pending_moderation_count }}{% if pending_high_moderation_count %}，高风险 {{ pending_high_moderation_count }}{% endif %}）{% endif %}</a><a href="{% url 'dispute_list' %}" class="btn btn-outline-danger btn-sm"><i class="bi bi-shield-exclamation me-1"></i>交易争议{% if pending_dispute_count %}（{{ pending_dispute_count }}）{% endif %}</a>
+        <a href="{% url 'operations_dashboard_export' %}?days={{ period_days }}" class="btn btn-outline-success btn-sm"><i class="bi bi-download me-1" aria-hidden="true"></i>导出 CSV</a>
+        <a href="{% url 'search_insights' %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-search-heart me-1" aria-hidden="true"></i>搜索洞察</a>
+        <a href="{% url 'report_list' %}" class="btn btn-outline-warning btn-sm"><i class="bi bi-flag me-1" aria-hidden="true"></i>商品举报{% if metrics.pending_reports %}（{{ metrics.pending_reports }}）{% endif %}</a><a href="{% url 'moderation_queue' %}" class="btn btn-outline-dark btn-sm"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>内容审核{% if pending_moderation_count %}（{{ pending_moderation_count }}{% if pending_high_moderation_count %}，高风险 {{ pending_high_moderation_count }}{% endif %}）{% endif %}</a><a href="{% url 'dispute_list' %}" class="btn btn-outline-danger btn-sm"><i class="bi bi-shield-exclamation me-1" aria-hidden="true"></i>交易争议{% if pending_dispute_count %}（{{ pending_dispute_count }}）{% endif %}</a>
         <form method="get" class="operations-period-form">
         <label for="operations-days" class="small text-muted">统计周期</label>
         <select id="operations-days" name="days" class="form-select form-select-sm">
@@ -26,14 +26,14 @@
 </div>
 
 <div class="operations-period-note mb-4">
-    <i class="bi bi-calendar3 me-2"></i>
+    <i class="bi bi-calendar3 me-2" aria-hidden="true"></i>
     {{ period_start|date:"Y年m月d日" }} — {{ period_end|date:"Y年m月d日" }} · 仅限管理员可见
 </div>
 
 <div class="operations-panels">
 
 <nav class="ops-jump" aria-label="运营看板分区导航">
-    <span class="ops-jump-title"><i class="bi bi-signpost-split me-1"></i>分区</span>
+    <span class="ops-jump-title"><i class="bi bi-signpost-split me-1" aria-hidden="true"></i>分区</span>
     <div class="ops-jump-scroll">
         {% for group_label, items in operations_sections %}
         <span class="ops-jump-group">
@@ -87,5 +87,5 @@
 
 </div>
 
-<div class="ops-footer-note"><i class="bi bi-shield-check me-1"></i>数据来自结构化业务记录，适合用于迭代观察，不替代人工判断。</div>
+<div class="ops-footer-note"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>数据来自结构化业务记录，适合用于迭代观察，不替代人工判断。</div>
 {% endblock %}

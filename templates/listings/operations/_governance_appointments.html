@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Meeting incident quality</span><h2>交付预约异常处理得公不公平</h2></div>
         <span class="ops-panel-hint">按异常类型拆驳回率，按结局拆意见填写率</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-person-exclamation me-1"></i><code>MeetingIncident</code> 是站内唯一一条「约好了见面，其中一方在现场出了状况」的记录，也是站内<strong>唯一一条直指线下人身安全</strong>的申诉。而它此前被读到的程度比 <code>Report</code> 还浅：<code>governance_sla</code> 报了时效，<code>analytics</code> 报了新增计数，<code>meeting_attendance</code> 只对照 <code>reason == "no_show"</code> 一类、列的是具体工单。<strong>而 <code>resolution_note</code> 此前只有两处读者：后台的搜索框和写入它的那行代码——一个字段被写、被搜，从来没被统计过。</strong></p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-person-exclamation me-1" aria-hidden="true"></i><code>MeetingIncident</code> 是站内唯一一条「约好了见面，其中一方在现场出了状况」的记录，也是站内<strong>唯一一条直指线下人身安全</strong>的申诉。而它此前被读到的程度比 <code>Report</code> 还浅：<code>governance_sla</code> 报了时效，<code>analytics</code> 报了新增计数，<code>meeting_attendance</code> 只对照 <code>reason == "no_show"</code> 一类、列的是具体工单。<strong>而 <code>resolution_note</code> 此前只有两处读者：后台的搜索框和写入它的那行代码——一个字段被写、被搜，从来没被统计过。</strong></p>
     {% if not meeting_incident_quality.has_data %}
     <div class="empty-inline">当前周期还没有交付预约异常。异常是站内唯一一条直指线下安全的申诉，它此刻没有发生——这些数都不存在，不是零。</div>
     {% else %}
@@ -116,7 +116,7 @@
         </div>
     </div>
     {% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-person-check me-1"></i>这里只报告：不加迁移、不改 <code>MeetingIncident</code> 的任何字段、不改写入路径、不自动驳回或自动关单。不读 <code>detail</code> 与 <code>resolution_note</code> 的自由文本，只读长度与空否。空分母报「—」不报 0：0 会被读成「写了，占比很小」，而事实是「没有样本」。不排名、不报任何人的用户名，那不是看板，是公开处刑清单。不把驳回率和处理人挂钩——按 <code>reviewer</code> 拆驳回率是一份考官成绩单。不重复 <code>meeting_attendance</code> 的到场对照：那个模块对照的是具体工单，本模块只读聚合数字。受 <code>OneToOneField(appointment)</code> 限制，不报「同一场约会里双方各报一次」——那个数结构上恒为 0，报出来是一个永远为 0 的常数。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-person-check me-1" aria-hidden="true"></i>这里只报告：不加迁移、不改 <code>MeetingIncident</code> 的任何字段、不改写入路径、不自动驳回或自动关单。不读 <code>detail</code> 与 <code>resolution_note</code> 的自由文本，只读长度与空否。空分母报「—」不报 0：0 会被读成「写了，占比很小」，而事实是「没有样本」。不排名、不报任何人的用户名，那不是看板，是公开处刑清单。不把驳回率和处理人挂钩——按 <code>reviewer</code> 拆驳回率是一份考官成绩单。不重复 <code>meeting_attendance</code> 的到场对照：那个模块对照的是具体工单，本模块只读聚合数字。受 <code>OneToOneField(appointment)</code> 限制，不报「同一场约会里双方各报一次」——那个数结构上恒为 0，报出来是一个永远为 0 的常数。</div>
     {% if not meeting_incident_quality.outcome.total_count %}
     <div class="empty-inline mt-2">{{ meeting_incident_quality.summary }}</div>
     {% endif %}

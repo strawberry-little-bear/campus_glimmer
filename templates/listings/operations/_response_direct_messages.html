@@ -127,8 +127,8 @@
         </div>
     </div>
     {% else %}<div class="empty-inline mt-3">当前周期还没有私信数据，发出第一条私信后这里会开始统计响应时效。</div>{% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>响应时长按「第一次被标记为已读的时间−私信发出时间」计算，只统计带时间戳的样本；未读私信不计入时长分布，否则会把没回复当成零秒回复。本面板只给运营看，不对对话双方暴露「对方已读」，也不给任何人打回复速度分。</div>
-    <div class="ops-footer-note text-start mt-2"><i class="bi bi-info-circle me-1"></i>{{ chat_response.context_note }}分类与交易方式不输出用户名、商品标题或私信内容，也不给任何场景或回复速度打分。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>响应时长按「第一次被标记为已读的时间−私信发出时间」计算，只统计带时间戳的样本；未读私信不计入时长分布，否则会把没回复当成零秒回复。本面板只给运营看，不对对话双方暴露「对方已读」，也不给任何人打回复速度分。</div>
+    <div class="ops-footer-note text-start mt-2"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ chat_response.context_note }}分类与交易方式不输出用户名、商品标题或私信内容，也不给任何场景或回复速度打分。</div>
 </section>
 
 <section class="content-card ops-panel mb-4 chat-response-trend-panel">
@@ -163,12 +163,12 @@
                 </tbody>
             </table>
         </div>
-        <p class="chat-response-trend-note mb-0"><i class="bi bi-info-circle me-1"></i>{{ chat_response_trend.summary }}</p>
+        <p class="chat-response-trend-note mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ chat_response_trend.summary }}</p>
         <p class="chat-response-trend-note mb-0">P90 与双向会话占比只报数不判方向：一封信躺半个月就能把 P90 抬起来，而会话变得双向不等于更健康——也可能是两个人为一件谁都不买的商品聊了很久。</p>
         <p class="chat-response-trend-note mb-0">中位时长需要两侧各 {{ chat_response_trend.min_latency_sample }} 条带时间戳的样本，比例需要两侧各 {{ chat_response_trend.min_sent_sample }} 条私信；任一侧不足就只报数字，不猜方向。上一周期的打开时刻若在 read_at 上线前就发生过，那周期没有可比的时长，不是变快了。</p>
     </div>
     {% else %}<div class="empty-inline mt-3">两个周期内都没有私信记录，发出第一条私信后这里会开始统计跨周期变化。</div>{% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>两条曲线都按私信发出时刻归期，两侧窗口等长、都从本地午夜切，与搜索趋势面板同一套口径。未打开按「占本周期发出总量的比例」判，不按次数差判：次数是原始计数，量涨起来每条曲线都会跟着涨。本模块只报告，不改写任何一条私信、不调整静默期阈值、不给任何人打回复速度分。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>两条曲线都按私信发出时刻归期，两侧窗口等长、都从本地午夜切，与搜索趋势面板同一套口径。未打开按「占本周期发出总量的比例」判，不按次数差判：次数是原始计数，量涨起来每条曲线都会跟着涨。本模块只报告，不改写任何一条私信、不调整静默期阈值、不给任何人打回复速度分。</div>
 </section>
 
 <section class="content-card ops-panel mb-4 chat-trade-correlation-panel">
@@ -205,9 +205,9 @@
             </tbody>
         </table>
     </div>
-    <p class="chat-trade-correlation-note mb-0"><i class="bi bi-info-circle me-1"></i>{{ chat_trade_correlation.note }}</p>
+    <p class="chat-trade-correlation-note mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ chat_trade_correlation.note }}</p>
     <p class="chat-trade-correlation-note mb-0">每个响应档需要 {{ chat_trade_correlation.min_bucket_sample }} 个成熟且可计时的会话才把成交率读成可用信号；不足时数字照报。统计周期内触碰过但第一条询问在周期外的会话有 {{ chat_trade_correlation.summary.started_before_period }} 个，不算新会话。</p>
     <p class="chat-trade-correlation-note mb-0">面板不输出用户名、商品标题、订单号或私信内容，也不按用户、商品、分类或响应速度排名；不给回复速度打分，不把结果写回推荐、信誉或风控。</p>
     {% else %}<div class="empty-inline mt-3">当前周期还没有关联商品的买家私信，出现第一条新会话后这里会开始统计共同变化。</div>{% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>这不是因果结论：响应快与成交可能同时来自商品热度、开学季、价格、库存或双方时间安排。此面板只把对齐后的分母放在一起，供运营继续观察。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>这不是因果结论：响应快与成交可能同时来自商品热度、开学季、价格、库存或双方时间安排。此面板只把对齐后的分母放在一起，供运营继续观察。</div>
 </section>

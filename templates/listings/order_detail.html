@@ -7,7 +7,7 @@
         <h1>订单详情</h1>
         <p><span class="order-detail-item-name">{{ order.item.title }}</span><span aria-hidden="true">·</span>创建于 {{ order.created_at|date:'Y年m月d日 H:i' }}</p>
     </div>
-    <a href="{% url 'my_orders' %}" class="btn btn-outline-primary order-detail-back"><i class="bi bi-receipt me-2"></i>我的交易</a>
+    <a href="{% url 'my_orders' %}" class="btn btn-outline-primary order-detail-back"><i class="bi bi-receipt me-2" aria-hidden="true"></i>我的交易</a>
 </header>
 
 <div class="order-detail-layout">

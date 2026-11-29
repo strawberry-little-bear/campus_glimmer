@@ -9,12 +9,12 @@
         <h1 class="mt-2">通知偏好</h1>
         <p class="text-muted mb-0">默认全部开启。关闭某类提醒后，新的站内通知不会再写入通知中心，历史记录不受影响。</p>
     </div>
-    <a href="{% url 'notification_list' %}" class="btn btn-outline-primary"><i class="bi bi-bell me-1"></i>返回通知中心</a>
+    <a href="{% url 'notification_list' %}" class="btn btn-outline-primary"><i class="bi bi-bell me-1" aria-hidden="true"></i>返回通知中心</a>
 </div>
 
 <section class="content-card notification-preference-panel">
     <div class="notification-preference-summary">
-        <div class="notification-preference-summary-icon"><i class="bi bi-sliders2"></i></div>
+        <div class="notification-preference-summary-icon"><i class="bi bi-sliders2" aria-hidden="true"></i></div>
         <div>
             <strong>当前已开启 {{ enabled_notification_count }} / {{ notification_kind_count }} 类提醒</strong>
             <p>免打扰时段：{% if quiet_hours_enabled %}已开启{% else %}已关闭{% endif %}。交易进展、互动消息和运营反馈可以分别管理，之后也能随时恢复。</p>
@@ -45,7 +45,7 @@
         <section class="notification-quiet-hours" aria-labelledby="quiet-hours-title">
             <div class="notification-quiet-hours-heading">
                 <div>
-                    <strong id="quiet-hours-title"><i class="bi bi-moon-stars me-1"></i>{{ form.quiet_hours_enabled.label }}</strong>
+                    <strong id="quiet-hours-title"><i class="bi bi-moon-stars me-1" aria-hidden="true"></i>{{ form.quiet_hours_enabled.label }}</strong>
                     <small id="{{ form.quiet_hours_enabled.id_for_label }}_helptext">{{ form.quiet_hours_enabled.help_text }}</small>
                 </div>
                 <span class="notification-switch">
@@ -60,7 +60,7 @@
         </section>
         <div class="notification-preference-actions">
             <a href="{% url 'notification_list' %}" class="btn btn-light">取消</a>
-            <button type="submit" class="btn btn-primary"><i class="bi bi-check2 me-1"></i>保存设置</button>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check2 me-1" aria-hidden="true"></i>保存设置</button>
         </div>
     </form>
 </section>

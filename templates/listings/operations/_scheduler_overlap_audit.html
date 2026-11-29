@@ -41,11 +41,11 @@
             </table>
         </div>
         <ul class="ops-panel-notes mt-3">
-            <li><i class="bi bi-info-circle me-1"></i>{{ task_run_overlap.summary }}</li>
-            <li><i class="bi bi-arrow-repeat me-1"></i>运行间隔从台账反推，不读 crontab：crontab 记的是写下来的安排，不是真正跑出来的节奏，一次被拖慢的运行会让实际间隔长于配置。</li>
-            <li><i class="bi bi-hourglass-bottom me-1"></i>重叠按台账里真实发生过的成对运行数：前一次的开始加它自己的耗时晚于后一次的开始，才算一对。比值报在旁边，从不代替对数。</li>
-            <li><i class="bi bi-speedometer2 me-1"></i>逼近用观测到的最长一次耗时当基数，不用分位：决定会不会撞上下一次的是真正跑过最长的那次，分位会把它抹掉。</li>
-            <li><i class="bi bi-shield-check me-1"></i>此处只报告，不改调度配置、不自动挪任务、不把统计写回台账。</li>
+            <li><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ task_run_overlap.summary }}</li>
+            <li><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>运行间隔从台账反推，不读 crontab：crontab 记的是写下来的安排，不是真正跑出来的节奏，一次被拖慢的运行会让实际间隔长于配置。</li>
+            <li><i class="bi bi-hourglass-bottom me-1" aria-hidden="true"></i>重叠按台账里真实发生过的成对运行数：前一次的开始加它自己的耗时晚于后一次的开始，才算一对。比值报在旁边，从不代替对数。</li>
+            <li><i class="bi bi-speedometer2 me-1" aria-hidden="true"></i>逼近用观测到的最长一次耗时当基数，不用分位：决定会不会撞上下一次的是真正跑过最长的那次，分位会把它抹掉。</li>
+            <li><i class="bi bi-shield-check me-1" aria-hidden="true"></i>此处只报告，不改调度配置、不自动挪任务、不把统计写回台账。</li>
         </ul>
     </div>
     {% else %}
@@ -141,10 +141,10 @@
     {% endif %}
 
     <ul class="ops-panel-notes mt-3">
-        <li><i class="bi bi-shield-check me-1"></i>这一面板先审台账行自身：时间、状态、失败备注和指标形状；它不重复健康度面板的“任务是否按时跑”。</li>
-        <li><i class="bi bi-clock-history me-1"></i><code>duration_ms</code> 来自单调时钟，开始 / 结束时间来自墙钟；差异超过 {{ task_run_ledger_integrity.duration_mismatch_base_ms }} 毫秒或时间戳间隔的 {{ task_run_ledger_integrity.duration_mismatch_share_percent }}% 才算严重不一致。</li>
-        <li><i class="bi bi-braces me-1"></i>指标可读率的分母只有成功且非 dry-run 的行；失败行不要求指标，dry-run 不承诺发送。</li>
-        <li><i class="bi bi-tags me-1"></i>未知命令和未知指标键只单列，不计为问题行；它们提醒名单或字段清单需要扩展。</li>
-        <li><i class="bi bi-eye-slash me-1"></i>不输出原始失败备注，不修复台账、不回填指标、不改调度配置。</li>
+        <li><i class="bi bi-shield-check me-1" aria-hidden="true"></i>这一面板先审台账行自身：时间、状态、失败备注和指标形状；它不重复健康度面板的“任务是否按时跑”。</li>
+        <li><i class="bi bi-clock-history me-1" aria-hidden="true"></i><code>duration_ms</code> 来自单调时钟，开始 / 结束时间来自墙钟；差异超过 {{ task_run_ledger_integrity.duration_mismatch_base_ms }} 毫秒或时间戳间隔的 {{ task_run_ledger_integrity.duration_mismatch_share_percent }}% 才算严重不一致。</li>
+        <li><i class="bi bi-braces me-1" aria-hidden="true"></i>指标可读率的分母只有成功且非 dry-run 的行；失败行不要求指标，dry-run 不承诺发送。</li>
+        <li><i class="bi bi-tags me-1" aria-hidden="true"></i>未知命令和未知指标键只单列，不计为问题行；它们提醒名单或字段清单需要扩展。</li>
+        <li><i class="bi bi-eye-slash me-1" aria-hidden="true"></i>不输出原始失败备注，不修复台账、不回填指标、不改调度配置。</li>
     </ul>
 </section>

@@ -2,7 +2,7 @@
 双方评价分区：买卖双方互相留下的评价列表。
 {% endcomment %}{% if ratings %}
 <section class="content-card order-ratings-card">
-    <div class="card-section-heading"><h2><i class="bi bi-chat-square-heart me-2"></i>双方评价</h2><span>{{ ratings|length }} 条</span></div>
+    <div class="card-section-heading"><h2><i class="bi bi-chat-square-heart me-2" aria-hidden="true"></i>双方评价</h2><span>{{ ratings|length }} 条</span></div>
     <div class="rating-list mt-3">
         {% for rating in ratings %}
         <article class="rating-card">

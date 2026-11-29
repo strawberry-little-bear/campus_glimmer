@@ -10,10 +10,10 @@
         <p class="text-muted mb-0">从发布、补图到专题与续期，在同一个工作台里掌握每件商品的下一步。</p>
     </div>
     <div class="seller-desk-actions">
-        <a href="{% url 'new_item' %}" class="btn btn-success"><i class="bi bi-plus-lg me-1"></i>发布新商品</a>
-        <a href="{% url 'bulk_create_items' %}" class="btn btn-outline-primary"><i class="bi bi-collection me-1"></i>批量发布</a>
+        <a href="{% url 'new_item' %}" class="btn btn-success"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>发布新商品</a>
+        <a href="{% url 'bulk_create_items' %}" class="btn btn-outline-primary"><i class="bi bi-collection me-1" aria-hidden="true"></i>批量发布</a>
         {% if has_bulk_listing_image_queue %}
-        <a href="{% url 'bulk_listing_image_queue' %}" class="btn btn-outline-secondary"><i class="bi bi-images me-1"></i>本批次补图</a>
+        <a href="{% url 'bulk_listing_image_queue' %}" class="btn btn-outline-secondary"><i class="bi bi-images me-1" aria-hidden="true"></i>本批次补图</a>
         {% endif %}
     </div>
 </div>
@@ -39,7 +39,7 @@
     {% if lifecycle.attention %}
     <div class="lifecycle-attention">
         <div class="lifecycle-attention-heading">
-            <i class="bi bi-exclamation-triangle me-1"></i>
+            <i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>
             <strong>建议尽快处理</strong>
             <span>按紧急程度排序，最多列出前 5 件</span>
         </div>
@@ -76,7 +76,7 @@
             <h2 id="seller-bulk-title">批量管理勾选商品</h2>
             <p>在“全部”页签勾选商品，再统一整理专题，或为即将到期的一批商品续期。</p>
         </div>
-        <span class="seller-selection-badge" role="status" aria-live="polite"><i class="bi bi-check2-square"></i>已选 <strong data-selected-count>0</strong> 件</span>
+        <span class="seller-selection-badge" role="status" aria-live="polite"><i class="bi bi-check2-square" aria-hidden="true"></i>已选 <strong data-selected-count>0</strong> 件</span>
     </div>
     <form method="post" action="{% url 'bulk_assign_campaign' %}" id="bulk-campaign-form" class="seller-bulk-form">
         {% csrf_token %}
@@ -88,14 +88,14 @@
                     <option value="none">移出当前专题</option>
                     {% for campaign in campaigns %}<option value="{{ campaign.id }}">加入：{{ campaign.title }}</option>{% endfor %}
                 </select>
-                <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-stars me-1"></i>应用专题</button>
+                <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-stars me-1" aria-hidden="true"></i>应用专题</button>
             </div>
         </div>
         <div class="seller-bulk-step">
             <label for="bulk-expiry-input">新的展示截止时间</label>
             <div class="seller-bulk-control">
                 <input type="datetime-local" name="expires_at" id="bulk-expiry-input" class="form-control form-control-sm" aria-label="批量续期的新展示截止时间">
-                <button type="submit" formaction="{% url 'bulk_renew_items' %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-calendar-check me-1"></i>批量续期</button>
+                <button type="submit" formaction="{% url 'bulk_renew_items' %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-calendar-check me-1" aria-hidden="true"></i>批量续期</button>
             </div>
         </div>
     </form>
@@ -121,12 +121,12 @@
                 已过期 <span class="my-items-tab-count">{{ item_counts.expired }}</span>
             </a>
         </nav>
-        <span class="my-items-tabs-note"><i class="bi bi-info-circle me-1"></i>状态标签页只改变当前视图，不会修改商品</span>
+        <span class="my-items-tabs-note"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>状态标签页只改变当前视图，不会修改商品</span>
     </div>
 
     <div class="my-items-pane" id="{{ selected_tab }}" aria-labelledby="{{ selected_tab }}-tab">
         <div class="my-items-resultbar">
-            <span><i class="bi bi-layers me-1"></i>{% if page_obj.paginator.count %}第 {{ page_obj.start_index }}–{{ page_obj.end_index }} 件 · 共 {{ page_obj.paginator.count }} 件{% else %}当前 0 件{% endif %}</span>
+            <span><i class="bi bi-layers me-1" aria-hidden="true"></i>{% if page_obj.paginator.count %}第 {{ page_obj.start_index }}–{{ page_obj.end_index }} 件 · 共 {{ page_obj.paginator.count }} 件{% else %}当前 0 件{% endif %}</span>
             <strong>{{ selected_tab_label }}</strong>
         </div>
         {% include 'listings/_my_items_table.html' with items=items row_mode=selected_tab table_caption=table_caption empty_message=empty_message return_url=return_url only %}
@@ -135,9 +135,9 @@
         <nav class="my-items-pagination" aria-label="{{ selected_tab_label }}分页">
             <ul class="pagination pagination-sm justify-content-center mb-0">
                 {% if page_obj.has_previous %}
-                <li class="page-item"><a class="page-link" href="?tab={{ selected_tab }}&amp;page={{ page_obj.previous_page_number }}" aria-label="上一页"><i class="bi bi-chevron-left"></i></a></li>
+                <li class="page-item"><a class="page-link" href="?tab={{ selected_tab }}&amp;page={{ page_obj.previous_page_number }}" aria-label="上一页"><i class="bi bi-chevron-left" aria-hidden="true"></i></a></li>
                 {% else %}
-                <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-left"></i></span></li>
+                <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-left" aria-hidden="true"></i></span></li>
                 {% endif %}
                 {% for num in page_numbers %}
                     {% if num %}
@@ -153,9 +153,9 @@
                     {% endif %}
                 {% endfor %}
                 {% if page_obj.has_next %}
-                <li class="page-item"><a class="page-link" href="?tab={{ selected_tab }}&amp;page={{ page_obj.next_page_number }}" aria-label="下一页"><i class="bi bi-chevron-right"></i></a></li>
+                <li class="page-item"><a class="page-link" href="?tab={{ selected_tab }}&amp;page={{ page_obj.next_page_number }}" aria-label="下一页"><i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
                 {% else %}
-                <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-right"></i></span></li>
+                <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-right" aria-hidden="true"></i></span></li>
                 {% endif %}
             </ul>
         </nav>

@@ -2,30 +2,30 @@
 {% load static %}
 {% block title %}{{ demand.title }} · 求购广场{% endblock %}
 {% block content %}
-<div class="mb-3"><a href="{% if user.is_authenticated and demand.requester_id == user.id %}{% url 'my_demands' %}{% else %}{% url 'demand_list' %}{% endif %}" class="back-link"><i class="bi bi-arrow-left me-2"></i>{% if user.is_authenticated and demand.requester_id == user.id %}返回我的求购{% else %}返回求购广场{% endif %}</a></div>
+<div class="mb-3"><a href="{% if user.is_authenticated and demand.requester_id == user.id %}{% url 'my_demands' %}{% else %}{% url 'demand_list' %}{% endif %}" class="back-link"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>{% if user.is_authenticated and demand.requester_id == user.id %}返回我的求购{% else %}返回求购广场{% endif %}</a></div>
 
 <div class="row g-4 align-items-start">
     <div class="col-lg-8">
         <article class="content-card demand-detail-card">
             <div class="demand-detail-top">
-                <span class="demand-status {% if demand.status != 'active' %}is-muted{% endif %}"><i class="bi bi-bullseye me-1"></i>{{ demand.get_status_display }}</span>
-                <span class="text-muted small"><i class="bi bi-eye me-1"></i>{{ demand.view_count }} 次浏览</span>
+                <span class="demand-status {% if demand.status != 'active' %}is-muted{% endif %}"><i class="bi bi-bullseye me-1" aria-hidden="true"></i>{{ demand.get_status_display }}</span>
+                <span class="text-muted small"><i class="bi bi-eye me-1" aria-hidden="true"></i>{{ demand.view_count }} 次浏览</span>
             </div>
             <h1>{{ demand.title }}</h1>
             <div class="demand-detail-meta">
-                {% if demand.category %}<span><i class="bi bi-tag me-1"></i>{{ demand.category.name }}</span>{% endif %}
-                {% if demand.location %}<span><i class="bi bi-geo-alt me-1"></i>{{ demand.location.name }}</span>{% endif %}
-                <span><i class="bi bi-calendar3 me-1"></i>发布于 {{ demand.created_at|date:'Y年m月d日 H:i' }}</span>
-                {% if demand.expires_at %}<span><i class="bi bi-hourglass-split me-1"></i>截止 {{ demand.expires_at|date:'m月d日 H:i' }}</span>{% endif %}
+                {% if demand.category %}<span><i class="bi bi-tag me-1" aria-hidden="true"></i>{{ demand.category.name }}</span>{% endif %}
+                {% if demand.location %}<span><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ demand.location.name }}</span>{% endif %}
+                <span><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>发布于 {{ demand.created_at|date:'Y年m月d日 H:i' }}</span>
+                {% if demand.expires_at %}<span><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>截止 {{ demand.expires_at|date:'m月d日 H:i' }}</span>{% endif %}
             </div>
             <div class="demand-budget"><small>预算范围</small><strong>{% if demand.min_price and demand.max_price %}¥{{ demand.min_price }} - ¥{{ demand.max_price }}{% elif demand.max_price %}最高 ¥{{ demand.max_price }}{% elif demand.min_price %}至少 ¥{{ demand.min_price }}{% else %}预算面议{% endif %}</strong></div>
             <div class="demand-description">{{ demand.description|linebreaks }}</div>
-            {% if user.is_authenticated and demand.requester_id != user.id and demand.status == 'active' %}<a class="btn btn-primary" href="{% url 'send_message' demand.requester.id %}"><i class="bi bi-chat-dots me-2"></i>联系求购者</a>{% endif %}
+            {% if user.is_authenticated and demand.requester_id != user.id and demand.status == 'active' %}<a class="btn btn-primary" href="{% url 'send_message' demand.requester.id %}"><i class="bi bi-chat-dots me-2" aria-hidden="true"></i>联系求购者</a>{% endif %}
             {% if user.is_authenticated and demand.requester_id == user.id %}
             <div class="d-flex gap-2 flex-wrap mt-3">
-                {% if demand.status == 'active' or demand.status == 'expired' %}<a class="btn btn-outline-primary" href="{% url 'edit_demand' demand.id %}"><i class="bi bi-pencil me-1"></i>{% if demand.status == 'expired' %}更新并重新上架{% else %}编辑{% endif %}</a>{% endif %}
+                {% if demand.status == 'active' or demand.status == 'expired' %}<a class="btn btn-outline-primary" href="{% url 'edit_demand' demand.id %}"><i class="bi bi-pencil me-1" aria-hidden="true"></i>{% if demand.status == 'expired' %}更新并重新上架{% else %}编辑{% endif %}</a>{% endif %}
                 {% if demand.status == 'active' %}
-                <form method="post" action="{% url 'close_demand' demand.id %}" class="d-inline">{% csrf_token %}<input type="hidden" name="status" value="fulfilled"><button class="btn btn-success" type="submit"><i class="bi bi-check2-circle me-1"></i>标记已找到</button></form>
+                <form method="post" action="{% url 'close_demand' demand.id %}" class="d-inline">{% csrf_token %}<input type="hidden" name="status" value="fulfilled"><button class="btn btn-success" type="submit"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>标记已找到</button></form>
                 <form method="post" action="{% url 'close_demand' demand.id %}" class="d-inline">{% csrf_token %}<input type="hidden" name="status" value="closed"><button class="btn btn-light" type="submit">关闭求购</button></form>
                 {% endif %}
             </div>
@@ -36,7 +36,7 @@
         <aside class="content-card demand-side-card">
             <div class="seller-profile"><img class="avatar-lg" src="{{ demand.requester.profile.avatar.url }}" alt="{{ demand.requester.username }}" width="64" height="64" decoding="async"><div><h2><a href="{% url 'public_profile' demand.requester.id %}" class="text-decoration-none text-reset">{{ demand.requester.username }}</a></h2><small>求购发布者</small></div></div>
             <p class="seller-bio">如果你有符合条件的商品，可以直接响应求购，发布者确认后再进入商品页面完成预约。</p>
-            <div class="d-flex gap-2 mt-3"><a class="btn btn-light flex-grow-1" href="{% url 'public_profile' demand.requester.id %}"><i class="bi bi-person-lines-fill me-1"></i>交易档案</a>{% if user.is_authenticated and demand.requester_id != user.id and demand.status == 'active' %}<a class="btn btn-outline-primary flex-grow-1" href="{% url 'send_message' demand.requester.id %}">发起私信</a>{% endif %}</div>
+            <div class="d-flex gap-2 mt-3"><a class="btn btn-light flex-grow-1" href="{% url 'public_profile' demand.requester.id %}"><i class="bi bi-person-lines-fill me-1" aria-hidden="true"></i>交易档案</a>{% if user.is_authenticated and demand.requester_id != user.id and demand.status == 'active' %}<a class="btn btn-outline-primary flex-grow-1" href="{% url 'send_message' demand.requester.id %}">发起私信</a>{% endif %}</div>
         </aside>
     </div>
 </div>
@@ -57,49 +57,49 @@
             {% if response.message %}<p class="mb-2 mt-2">{{ response.message|linebreaksbr }}</p>{% endif %}
             {% if response.status == 'pending' and demand.status == 'active' %}
             <div class="d-flex gap-2 mt-2">
-                <form method="post" action="{% url 'review_demand_response' response.id 'accept' %}">{% csrf_token %}<button class="btn btn-sm btn-primary" type="submit"><i class="bi bi-check2 me-1"></i>确认匹配</button></form>
+                <form method="post" action="{% url 'review_demand_response' response.id 'accept' %}">{% csrf_token %}<button class="btn btn-sm btn-primary" type="submit"><i class="bi bi-check2 me-1" aria-hidden="true"></i>确认匹配</button></form>
                 <form method="post" action="{% url 'review_demand_response' response.id 'reject' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary" type="submit">暂不采纳</button></form>
             </div>
             {% elif response.status == 'accepted' %}
             <div class="d-flex align-items-center gap-2 flex-wrap mt-2">
                 {% if response.order %}
-                <span class="small text-success"><i class="bi bi-check2-circle me-1"></i>这次匹配已创建交易预约</span>
+                <span class="small text-success"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>这次匹配已创建交易预约</span>
                 <a class="btn btn-sm btn-outline-success" href="{% url 'order_detail' response.order.id %}">查看交易</a>
                 {% elif response.gift_application %}
                     {% if response.gift_application.order %}
-                    <span class="small text-success"><i class="bi bi-check2-circle me-1"></i>这次匹配已创建交易预约</span>
+                    <span class="small text-success"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>这次匹配已创建交易预约</span>
                     <a class="btn btn-sm btn-outline-success" href="{% url 'order_detail' response.gift_application.order.id %}">查看交易</a>
                     {% else %}
-                    <span class="small text-success"><i class="bi bi-inbox me-1"></i>领取申请已提交，等待发布者选择</span>
+                    <span class="small text-success"><i class="bi bi-inbox me-1" aria-hidden="true"></i>领取申请已提交，等待发布者选择</span>
                     <a class="btn btn-sm btn-outline-success" href="{% url 'my_gift_applications' %}">查看领取申请</a>
                     {% endif %}
                 {% elif not response.item.is_available_now %}
-                <span class="small text-muted"><i class="bi bi-slash-circle me-1"></i>响应商品当前不可预约</span>
+                <span class="small text-muted"><i class="bi bi-slash-circle me-1" aria-hidden="true"></i>响应商品当前不可预约</span>
                 {% if can_reopen_demand_response %}
                 <form method="post" action="{% url 'reopen_demand_response' demand.id response.id %}">
                     {% csrf_token %}
-                    <button class="btn btn-sm btn-outline-primary" type="submit"><i class="bi bi-arrow-repeat me-1"></i>重新选择响应</button>
+                    <button class="btn btn-sm btn-outline-primary" type="submit"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>重新选择响应</button>
                 </form>
                 {% elif demand_deadline_passed %}
                 <span class="small text-danger">求购截止时间已过，请重新发布后再选择响应。</span>
                 {% endif %}
                 {% else %}
-                <span class="small text-success"><i class="bi bi-check2-circle me-1"></i>已确认匹配，可以直接继续交易</span>
-                <a class="btn btn-sm btn-success" href="{% url 'create_order' response.item.id %}?demand_response={{ response.id }}">{% if response.item.trade_mode == 'free' %}<i class="bi bi-gift me-1"></i>申请领取{% elif response.item.trade_mode == 'borrow' %}<i class="bi bi-arrow-repeat me-1"></i>继续借用{% else %}<i class="bi bi-calendar2-check me-1"></i>继续预约{% endif %}</a>
+                <span class="small text-success"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>已确认匹配，可以直接继续交易</span>
+                <a class="btn btn-sm btn-success" href="{% url 'create_order' response.item.id %}?demand_response={{ response.id }}">{% if response.item.trade_mode == 'free' %}<i class="bi bi-gift me-1" aria-hidden="true"></i>申请领取{% elif response.item.trade_mode == 'borrow' %}<i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>继续借用{% else %}<i class="bi bi-calendar2-check me-1" aria-hidden="true"></i>继续预约{% endif %}</a>
                 {% endif %}
             </div>
-            {% if response.feedback %}<div class="mutual-aid-feedback-summary mt-3"><strong><i class="bi bi-check2-all me-1"></i>互助结果：{{ response.feedback.get_outcome_display }}</strong>{% if response.feedback.tags %}<div class="small text-muted mt-1">{% for tag in response.feedback.tags %}{% for value, label in response.feedback.TAG_CHOICES %}{% if tag == value %}<span class="badge rounded-pill text-bg-light me-1">{{ label }}</span>{% endif %}{% endfor %}{% endfor %}</div>{% endif %}</div>{% elif is_demand_owner and demand_feedback_form %}<div class="content-card mt-3 p-3 bg-light-subtle"><div class="small fw-semibold mb-2">这次互助后来怎么样了？</div><form method="post" action="{% url 'submit_demand_feedback' response.id %}">{% csrf_token %}{% include "listings/_mutual_aid_feedback_fields.html" with form=demand_feedback_form %}<button class="btn btn-sm btn-success" type="submit">记录互助结果</button></form></div>{% endif %}
+            {% if response.feedback %}<div class="mutual-aid-feedback-summary mt-3"><strong><i class="bi bi-check2-all me-1" aria-hidden="true"></i>互助结果：{{ response.feedback.get_outcome_display }}</strong>{% if response.feedback.tags %}<div class="small text-muted mt-1">{% for tag in response.feedback.tags %}{% for value, label in response.feedback.TAG_CHOICES %}{% if tag == value %}<span class="badge rounded-pill text-bg-light me-1">{{ label }}</span>{% endif %}{% endfor %}{% endfor %}</div>{% endif %}</div>{% elif is_demand_owner and demand_feedback_form %}<div class="content-card mt-3 p-3 bg-light-subtle"><div class="small fw-semibold mb-2">这次互助后来怎么样了？</div><form method="post" action="{% url 'submit_demand_feedback' response.id %}">{% csrf_token %}{% include "listings/_mutual_aid_feedback_fields.html" with form=demand_feedback_form %}<button class="btn btn-sm btn-success" type="submit">记录互助结果</button></form></div>{% endif %}
             {% endif %}
         </article>
         {% endfor %}
     </div>
 </section>
 {% endif %}
-{% if not is_demand_owner and demand_feedback %}<section class="mt-5"><div class="content-card mutual-aid-feedback-banner"><div class="small text-muted">互助结果反馈</div><strong><i class="bi bi-check2-all me-1"></i>{{ demand_feedback.get_outcome_display }}</strong>{% if demand_feedback.tags %}<div class="small mt-2">{% for tag in demand_feedback.tags %}{% for value, label in demand_feedback.TAG_CHOICES %}{% if tag == value %}<span class="badge rounded-pill text-bg-light me-1">{{ label }}</span>{% endif %}{% endfor %}{% endfor %}</div>{% endif %}</div></section>{% endif %}
+{% if not is_demand_owner and demand_feedback %}<section class="mt-5"><div class="content-card mutual-aid-feedback-banner"><div class="small text-muted">互助结果反馈</div><strong><i class="bi bi-check2-all me-1" aria-hidden="true"></i>{{ demand_feedback.get_outcome_display }}</strong>{% if demand_feedback.tags %}<div class="small mt-2">{% for tag in demand_feedback.tags %}{% for value, label in demand_feedback.TAG_CHOICES %}{% if tag == value %}<span class="badge rounded-pill text-bg-light me-1">{{ label }}</span>{% endif %}{% endfor %}{% endfor %}</div>{% endif %}</div></section>{% endif %}
 
 {% if recommended_items %}
 <section class="mt-5">
-    <div class="section-heading mb-3"><div><span class="eyebrow">MATCHED LISTINGS</span><h2>可能符合需求的商品</h2></div><a href="{% url 'item_list' %}?category={{ demand.category_id }}{% if demand.location_id %}&location={{ demand.location_id }}{% endif %}">查看更多 <i class="bi bi-arrow-right"></i></a></div>
+    <div class="section-heading mb-3"><div><span class="eyebrow">MATCHED LISTINGS</span><h2>可能符合需求的商品</h2></div><a href="{% url 'item_list' %}?category={{ demand.category_id }}{% if demand.location_id %}&location={{ demand.location_id }}{% endif %}">查看更多 <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
     <div class="row g-4">
         {% for item in recommended_items %}
         <div class="col-sm-6 col-xl-4">
@@ -107,13 +107,13 @@
             {% if user.is_authenticated and demand.status == 'active' and item.seller_id == user.id and demand.requester_id != user.id %}
             <div class="content-card mt-2 p-3">
                 {% if item.id in responded_item_ids %}
-                <span class="small text-success"><i class="bi bi-check2-circle me-1"></i>你已经响应过这件商品</span>
+                <span class="small text-success"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>你已经响应过这件商品</span>
                 {% else %}
                 <form method="post" action="{% url 'respond_to_demand' demand.id item.id %}">
                     {% csrf_token %}
                     <label for="id_message" class="form-label small mb-1">告诉求购者为什么适合</label>
                     {{ demand_response_form.message }}
-                    <button class="btn btn-sm btn-primary mt-2 w-100" type="submit"><i class="bi bi-send me-1"></i>用这件商品响应</button>
+                    <button class="btn btn-sm btn-primary mt-2 w-100" type="submit"><i class="bi bi-send me-1" aria-hidden="true"></i>用这件商品响应</button>
                 </form>
                 {% endif %}
             </div>

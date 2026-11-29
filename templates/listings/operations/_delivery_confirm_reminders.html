@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Order deadline</span><h2>承诺的截止时间，和催过之后</h2></div>
         <span class="ops-panel-hint">确认要多久、催了有没有用，第一次被运营读到</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-alarm me-1"></i>每一笔预约订单都带着两个承诺：<strong>下单后 {{ order_deadline_reminders.confirmation_timeout_hours }} 小时内卖家要确认</strong>，截止前 {{ order_deadline_reminders.reminder_hours_default }} 小时系统会先催一次；借用订单另有一个<strong>预计归还时间</strong>，归还日前 6 小时催一次，逾期之后再催一次。四个时间字段的写入路径是完整的——发前判空、发后落库、幂等，超时未确认的订单会被自动释放。而读取路径只有订单详情页和后台。<strong>催过之后到底有没有用，上线到现在没有任何读者。</strong></p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-alarm me-1" aria-hidden="true"></i>每一笔预约订单都带着两个承诺：<strong>下单后 {{ order_deadline_reminders.confirmation_timeout_hours }} 小时内卖家要确认</strong>，截止前 {{ order_deadline_reminders.reminder_hours_default }} 小时系统会先催一次；借用订单另有一个<strong>预计归还时间</strong>，归还日前 6 小时催一次，逾期之后再催一次。四个时间字段的写入路径是完整的——发前判空、发后落库、幂等，超时未确认的订单会被自动释放。而读取路径只有订单详情页和后台。<strong>催过之后到底有没有用，上线到现在没有任何读者。</strong></p>
     {% if not order_deadline_reminders.has_data %}
     <div class="empty-inline">{{ order_deadline_reminders.summary }}</div>
     {% else %}
@@ -106,7 +106,7 @@
         </table>
     </div>
     {% if order_deadline_reminders.release_rows|length > order_deadline_reminders.release_row_limit %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>清单最多列 {{ order_deadline_reminders.release_row_limit }} 条，完整的在导出里。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>清单最多列 {{ order_deadline_reminders.release_row_limit }} 条，完整的在导出里。</p>
     {% endif %}
     <h3 class="h6 mb-3 mt-4">已过截止时间，还挂在「待卖家确认」</h3>
     <div class="table-responsive">
@@ -128,9 +128,9 @@
         </table>
     </div>
     {% if order_deadline_reminders.pending_rows|length > order_deadline_reminders.pending_row_limit %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>清单最多列 {{ order_deadline_reminders.pending_row_limit }} 条，完整的在导出里。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>清单最多列 {{ order_deadline_reminders.pending_row_limit }} 条，完整的在导出里。</p>
     {% endif %}
     <p class="small text-muted mt-2 mb-0">超时时长从截止时刻算到现在，<strong>不按统计周期切</strong>：「现在」不属于任何统计周期，一笔跨越边界的等待按周期切开会被算成两段短的，而那正是最不该被切开的样本。周期只用来筛「哪些订单进入统计」，不用来切等待本身。清单只列订单号、商品、超时时长和催没催过，<strong>不列用户名</strong>：那是一份考勤表，不是一份看板。</p>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>本模块只报告承诺与催收的账，<strong>不调整 6 小时和 24 小时这两个默认值、不自动推进任何一笔订单</strong>：不改 <code>process_order_timeouts</code> 的触发条件、不改催收阶梯的触发条件、不改 <code>close_escalation</code> 的调用点、不新增提醒类型。催过之后订单还是被自动释放，可能因为发布者真的不上了，可能因为提醒发出去没人看见，可能因为这单本来就不该成——平台没有能力区分这三者，也就不该据此把提醒提前、把截止缩短。一个把 6 小时改成 1 小时的看板，会让每一次超时都变成一次打扰，那是比这个缺口严重得多的错。也不把统计写回任何记录。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>本模块只报告承诺与催收的账，<strong>不调整 6 小时和 24 小时这两个默认值、不自动推进任何一笔订单</strong>：不改 <code>process_order_timeouts</code> 的触发条件、不改催收阶梯的触发条件、不改 <code>close_escalation</code> 的调用点、不新增提醒类型。催过之后订单还是被自动释放，可能因为发布者真的不上了，可能因为提醒发出去没人看见，可能因为这单本来就不该成——平台没有能力区分这三者，也就不该据此把提醒提前、把截止缩短。一个把 6 小时改成 1 小时的看板，会让每一次超时都变成一次打扰，那是比这个缺口严重得多的错。也不把统计写回任何记录。</div>
     {% endif %}
 </section>

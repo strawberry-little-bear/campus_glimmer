@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Price change quality</span><h2>出售价格轨迹质量</h2></div>
         <span class="ops-panel-hint">卖家改价的方向、幅度、重复调价与当前分类视图</span>
     </div>
-    <p class="small text-muted mb-3"><i class="bi bi-graph-down-arrow me-1"></i>收藏商品降价提醒让普通出售商品的每次成功改价都进入 <code>ItemPriceChange</code>。对买家这是一条提醒；对运营，它同时说明供给侧在什么时候真的动了价格。本面板只读聚合，<strong>不读商品标题、卖家用户名、通知原文或收藏人名单</strong>。</p>
+    <p class="small text-muted mb-3"><i class="bi bi-graph-down-arrow me-1" aria-hidden="true"></i>收藏商品降价提醒让普通出售商品的每次成功改价都进入 <code>ItemPriceChange</code>。对买家这是一条提醒；对运营，它同时说明供给侧在什么时候真的动了价格。本面板只读聚合，<strong>不读商品标题、卖家用户名、通知原文或收藏人名单</strong>。</p>
     {% if not price_change_quality.has_data %}
     <div class="empty-inline">{{ price_change_quality.summary }}</div>
     {% else %}
@@ -19,7 +19,7 @@
         <div class="col-md-4 col-xl-2"><div class="ops-mini-stat"><span>零元基线</span><strong>{{ price_change_quality.totals.zero_base_count }}</strong><small>从 0 元调到正价，不进幅度</small></div></div>
     </div>
     {% if price_change_quality.is_small_sample %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>有效轨迹少于 {{ price_change_quality.min_sample }} 条，本面板只报数字，不给方向结论、占比或分档解读。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>有效轨迹少于 {{ price_change_quality.min_sample }} 条，本面板只报数字，不给方向结论、占比或分档解读。</p>
     {% endif %}
 
     <div class="ops-panel-block">
@@ -104,7 +104,7 @@
             <p class="small text-muted mt-2 mb-0">分类读商品<strong>当前分类</strong>；商品后来改分类时，旧轨迹无法还原当时的分类，所以这是当前视图，不伪装成历史分类。分类行不足 {{ price_change_quality.min_sample }} 条时只报数字。</p>
         </div>
     </div>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>本面板只报告：<strong>不回填历史轨迹、不把降价率解释成成交率或卖家意愿、不给卖家打分、不自动改价、不把统计写回任何记录</strong>。商品详情页仍不展示价格历史，这一产品口径等轨迹积累后再单独评估。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>本面板只报告：<strong>不回填历史轨迹、不把降价率解释成成交率或卖家意愿、不给卖家打分、不自动改价、不把统计写回任何记录</strong>。商品详情页仍不展示价格历史，这一产品口径等轨迹积累后再单独评估。</div>
     {% endif %}
 </section>
 
@@ -113,7 +113,7 @@
         <div><span class="eyebrow eyebrow-soft">Relist freshness</span><h2>重新上架的那件商品，为什么一回来就沉底</h2></div>
         <span class="ops-panel-hint">编辑延长截止时间重新上架，没有重置新鲜度</span>
     </div>
-    <p class="relist-freshness-note mb-3"><i class="bi bi-arrow-counterclockwise me-1"></i><code>freshness_age_days</code> 读的是 <code>last_refreshed_at or created_at</code>，而 <code>last_refreshed_at</code> 只在 <code>refresh_item</code> 里被写入。<code>edit_item</code> 的重新上架分支只改 <code>status</code>，<strong>不碰新鲜度、不碰刷新次数</strong>。所以重新上架这个动作在系统里没有留下任何时间戳，一件上学期发布、这学期重新上架的商品，一回到在售列表就带着整个假期的欠账，<code>_level_for</code> 直接判「沉底较久」。</p>
+    <p class="relist-freshness-note mb-3"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i><code>freshness_age_days</code> 读的是 <code>last_refreshed_at or created_at</code>，而 <code>last_refreshed_at</code> 只在 <code>refresh_item</code> 里被写入。<code>edit_item</code> 的重新上架分支只改 <code>status</code>，<strong>不碰新鲜度、不碰刷新次数</strong>。所以重新上架这个动作在系统里没有留下任何时间戳，一件上学期发布、这学期重新上架的商品，一回到在售列表就带着整个假期的欠账，<code>_level_for</code> 直接判「沉底较久」。</p>
     {% if not relist_freshness.has_data %}
     <div class="empty-inline">{{ relist_freshness.summary }}</div>
     {% else %}
@@ -124,7 +124,7 @@
         <div class="col-md-3"><div class="ops-mini-stat"><span>彻底没有互动</span><strong>{{ relist_freshness.engagement.silent_count }}</strong><small>无浏览无收藏无成交，刷新救不回来</small></div></div>
     </div>
     {% if relist_freshness.arrears.is_small_sample %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>在售商品不足 {{ relist_freshness.min_measured_items }} 件，占比只报数字不给方向。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>在售商品不足 {{ relist_freshness.min_measured_items }} 件，占比只报数字不给方向。</p>
     {% endif %}
 
     <div class="row g-4">
@@ -213,7 +213,7 @@
         </table>
     </div>
     {% if relist_freshness.drift_list.truncated %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>带着新鲜度欠账的商品共 {{ relist_freshness.drift_list.total_count }} 件，以上只列 {{ relist_freshness.drift_list.limit }} 件。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>带着新鲜度欠账的商品共 {{ relist_freshness.drift_list.total_count }} 件，以上只列 {{ relist_freshness.drift_list.limit }} 件。</p>
     {% endif %}
 
     <div class="row g-4 mt-1">
@@ -223,6 +223,6 @@
         </div>
     </div>
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>本模块只报告，<strong>不在重新上架时重置 <code>last_refreshed_at</code>、不给重新上架记时间戳、不加字段、不改 <code>_level_for</code> 的等级判据、不自动帮卖家刷新</strong>。刻意没有推断「它是否重新上架过」——重新上架不留时间戳，而 <code>expires_at</code> 在未来这个信号新发布的商品也会有。这里报的是<strong>新鲜度欠账</strong>这个可观测量，不是重新上架这个不可观测量。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>本模块只报告，<strong>不在重新上架时重置 <code>last_refreshed_at</code>、不给重新上架记时间戳、不加字段、不改 <code>_level_for</code> 的等级判据、不自动帮卖家刷新</strong>。刻意没有推断「它是否重新上架过」——重新上架不留时间戳，而 <code>expires_at</code> 在未来这个信号新发布的商品也会有。这里报的是<strong>新鲜度欠账</strong>这个可观测量，不是重新上架这个不可观测量。</div>
     {% endif %}
 </section>

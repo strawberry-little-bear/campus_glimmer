@@ -39,7 +39,7 @@
         {% else %}<div class="empty-inline">当前没有需要催收的借用逾期。</div>{% endif %}
     </div>
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>{{ borrow_escalation.summary_text }}三级阶梯各有不同受众：一级只告诉借用方，二级同时告知双方平台已开始记录，三级上报治理队列并离开双方私域；跨级追上来时会补发二级那一声，但不会补播被跳过的一级。平台只记录和通知，不取消订单、不代扣押金。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ borrow_escalation.summary_text }}三级阶梯各有不同受众：一级只告诉借用方，二级同时告知双方平台已开始记录，三级上报治理队列并离开双方私域；跨级追上来时会补发二级那一声，但不会补播被跳过的一级。平台只记录和通知，不取消订单、不代扣押金。</div>
 </section>
 
 <section class="content-card ops-panel mb-4 borrow-escalation-trend-panel">
@@ -76,7 +76,7 @@
         {% else %}<div class="empty-inline">两个周期内都没有借用订单，暂时没有可对比的催收时效。</div>{% endif %}
     </div>
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>{{ borrow_escalation_trend.summary }}口径：周期按本地午夜切分，与搜索趋势一致；闭环时长从真正发生的那一级催收起算，不从到期日起算。未闭环订单的逾期天数属于快照，不参与对比——那只会随时间变老，与队列好坏无关。本面板只报告，不提前催收、不改动催收阶梯。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ borrow_escalation_trend.summary }}口径：周期按本地午夜切分，与搜索趋势一致；闭环时长从真正发生的那一级催收起算，不从到期日起算。未闭环订单的逾期天数属于快照，不参与对比——那只会随时间变老，与队列好坏无关。本面板只报告，不提前催收、不改动催收阶梯。</div>
 </section>
 
 
@@ -145,7 +145,7 @@
     </div>
     {% else %}<div class="empty-inline">周期内还没有借用订单，风险分层需要先有借用发生。</div>{% endif %}
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>{{ borrow_risk.summary }}分母包含从未升级过的借用，只看升级过的订单会让每一组的升级率都变成 100%。这里只做统计聚合：不会因为某个分类看起来更容易拖就提前催收它的借用方，也不会据此调整押金或给任何人打标记——催收时机是「同学的东西最多能丢多久」的策略，不该被一个统计数字推着走。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ borrow_risk.summary }}分母包含从未升级过的借用，只看升级过的订单会让每一组的升级率都变成 100%。这里只做统计聚合：不会因为某个分类看起来更容易拖就提前催收它的借用方，也不会据此调整押金或给任何人打标记——催收时机是「同学的东西最多能丢多久」的策略，不该被一个统计数字推着走。</div>
 </section>
 
 <section class="content-card ops-panel mb-4 borrow-rhythm-panel">
@@ -220,5 +220,5 @@
     </div>
     {% else %}<div class="empty-inline">周期内还没有借用订单，节律交叉需要先有借用发生。</div>{% endif %}
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>{{ borrow_rhythm.summary }}两个合成桶描述的是日历覆盖率而不是节律：没有学期日历时发生的借用、落在阶段空隙里的借用，都单独计数并说出来，不摊进任何阶段——静默丢掉会缩小分母，把每个阶段的占比悄悄放大。这里只做统计聚合：考试周看起来集中借出，是给人判断的事实，不是提前催收的许可；催收时机是「同学的东西最多能丢多久」的策略，不该被一个统计数字推着走。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ borrow_rhythm.summary }}两个合成桶描述的是日历覆盖率而不是节律：没有学期日历时发生的借用、落在阶段空隙里的借用，都单独计数并说出来，不摊进任何阶段——静默丢掉会缩小分母，把每个阶段的占比悄悄放大。这里只做统计聚合：考试周看起来集中借出，是给人判断的事实，不是提前催收的许可；催收时机是「同学的东西最多能丢多久」的策略，不该被一个统计数字推着走。</div>
 </section>

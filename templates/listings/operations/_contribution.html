@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Contribution tier shape</span><h2>积分等级与徽章的门槛形状</h2></div>
         <span class="ops-panel-hint">五级等级各自有多少人、七枚徽章各自有多少人拿到，以及哪一类行为在发分</span>
     </div>
-    <p class="mb-3"><i class="bi bi-trophy me-1"></i><code>CommunityContribution</code> 是站内唯一一套完整的游戏化体系：六种贡献类型、一份积分权重表、五级积分门槛（<code>CONTRIBUTION_LEVELS</code>）、七枚徽章（<code>CONTRIBUTION_BADGE_RULES</code>），加一条幂等写入（<code>source_key</code> 唯一约束 + <code>get_or_create</code>）。运营侧原本唯一的读者 <code>analytics._build_contribution_insights</code> 只报周期内的积分总量、事件数、人数、按类型分布、每日趋势和前 8 名——<strong>全是流量口径，那三张规则表从来没有被任何一个数字碰过。</strong>于是一套上线运行的等级体系，运营看不到它的形状。</p>
+    <p class="mb-3"><i class="bi bi-trophy me-1" aria-hidden="true"></i><code>CommunityContribution</code> 是站内唯一一套完整的游戏化体系：六种贡献类型、一份积分权重表、五级积分门槛（<code>CONTRIBUTION_LEVELS</code>）、七枚徽章（<code>CONTRIBUTION_BADGE_RULES</code>），加一条幂等写入（<code>source_key</code> 唯一约束 + <code>get_or_create</code>）。运营侧原本唯一的读者 <code>analytics._build_contribution_insights</code> 只报周期内的积分总量、事件数、人数、按类型分布、每日趋势和前 8 名——<strong>全是流量口径，那三张规则表从来没有被任何一个数字碰过。</strong>于是一套上线运行的等级体系，运营看不到它的形状。</p>
     {% if not contribution_tier_shape.has_data %}
     <div class="empty-inline">{{ contribution_tier_shape.summary }}</div>
     {% endif %}
@@ -17,7 +17,7 @@
         <div class="col-md-3"><div class="ops-mini-stat"><span>停在最低一级</span><strong>{% for row in contribution_tier_shape.level_rows %}{% if forloop.counter0 == 0 %}{{ row.user_count }}{% endif %}{% endfor %}</strong><small>门槛 {{ contribution_tier_shape.level_zero }} 分，占比 {% for row in contribution_tier_shape.level_rows %}{% if forloop.counter0 == 0 %}{% if row.share is None %}—{% else %}{{ row.share }}%{% endif %}{% endif %}{% endfor %}</small></div></div>
         <div class="col-md-3"><div class="ops-mini-stat"><span>到达最高一级</span><strong>{% for row in contribution_tier_shape.level_rows %}{% if row.is_top %}{{ row.user_count }}{% endif %}{% endfor %}</strong><small>{% for row in contribution_tier_shape.level_rows %}{% if row.is_top %}门槛 {{ row.threshold }} 分{% endif %}{% endfor %}</small></div></div>
     </div>
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i><strong>按全量算，不按周期切。</strong>等级是累计量，<code>_level_for_points</code> 吃的是一个人的总积分。按周期切会让一个三个月前就升到第三级的人在这个月「消失」——他这个月没有新贡献，于是从等级分布里掉出去，而他的等级并没有掉。本模块和 <code>analytics</code> 的周期口径明确分工：<strong>它报流量，本模块报结构。</strong>统计周期选择器对本面板无效。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i><strong>按全量算，不按周期切。</strong>等级是累计量，<code>_level_for_points</code> 吃的是一个人的总积分。按周期切会让一个三个月前就升到第三级的人在这个月「消失」——他这个月没有新贡献，于是从等级分布里掉出去，而他的等级并没有掉。本模块和 <code>analytics</code> 的周期口径明确分工：<strong>它报流量，本模块报结构。</strong>统计周期选择器对本面板无效。</p>
 
     <div class="ops-panel-block">
         <h3>五级等级各自有多少人</h3>
@@ -159,7 +159,7 @@
         </div>
     </div>
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i><strong>本模块只报告，不改写任何东西。</strong>不加迁移、不加字段、不改 <code>CONTRIBUTION_LEVELS</code>、不改 <code>CONTRIBUTION_BADGE_RULES</code>、不改任何分值，不自动调整任何人的等级、不发任何积分、不补发漏记的分。<strong>不报「升级用了多久」</strong>——库里只有 <code>occurred_at</code>（业务时刻）和 <code>created_at</code>（落库时刻），没有「何时跨过某一级」，两个字段的差本身就是补记噪声。<strong>不把「停在低级」读成「不活跃」</strong>——积分是特定行为的加权和，一个人完全可能交易频繁但不碰免费赠送和失物招领。不按用户排名、不输出用户名、不读 <code>description</code>（它是商品标题拼出来的自由文本）、不重复 <code>analytics</code> 的周期口径。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i><strong>本模块只报告，不改写任何东西。</strong>不加迁移、不加字段、不改 <code>CONTRIBUTION_LEVELS</code>、不改 <code>CONTRIBUTION_BADGE_RULES</code>、不改任何分值，不自动调整任何人的等级、不发任何积分、不补发漏记的分。<strong>不报「升级用了多久」</strong>——库里只有 <code>occurred_at</code>（业务时刻）和 <code>created_at</code>（落库时刻），没有「何时跨过某一级」，两个字段的差本身就是补记噪声。<strong>不把「停在低级」读成「不活跃」</strong>——积分是特定行为的加权和，一个人完全可能交易频繁但不碰免费赠送和失物招领。不按用户排名、不输出用户名、不读 <code>description</code>（它是商品标题拼出来的自由文本）、不重复 <code>analytics</code> 的周期口径。</div>
     {% endif %}
 </section>
 
@@ -245,7 +245,7 @@
         </div>
     </div>
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i><strong>本面板只读，不自动修复。</strong>不补事件、不删事件、不重跑迁移、不改贡献流水，也不触发通知、庆祝或额外积分。缺失、多余与不一致只聚合到类型或代码，不输出用户、贡献标题、描述或幂等键。统计周期选择器对本面板无效：台账覆盖是全量事实；相邻的阶段节奏面板会先读取这里的审计门槛。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i><strong>本面板只读，不自动修复。</strong>不补事件、不删事件、不重跑迁移、不改贡献流水，也不触发通知、庆祝或额外积分。缺失、多余与不一致只聚合到类型或代码，不输出用户、贡献标题、描述或幂等键。统计周期选择器对本面板无效：台账覆盖是全量事实；相邻的阶段节奏面板会先读取这里的审计门槛。</div>
     {% endif %}
 </section>
 
@@ -309,5 +309,5 @@
     </div>
     {% endif %}
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i><strong>本面板只报告节奏，不改变任何规则。</strong>方向只按每百天事件强度判断，不用裸事件数；两侧都达到 {{ contribution_milestone_phase_rhythm.min_events_per_cell }} 条才输出方向。无学期、未划分阶段、进行中和对照外事件单独计数，不摊派。不输出用户、贡献标题、描述、幂等键或触发贡献明细，不发通知、不改等级、不改徽章、不调整积分规则。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i><strong>本面板只报告节奏，不改变任何规则。</strong>方向只按每百天事件强度判断，不用裸事件数；两侧都达到 {{ contribution_milestone_phase_rhythm.min_events_per_cell }} 条才输出方向。无学期、未划分阶段、进行中和对照外事件单独计数，不摊派。不输出用户、贡献标题、描述、幂等键或触发贡献明细，不发通知、不改等级、不改徽章、不调整积分规则。</div>
 </section>

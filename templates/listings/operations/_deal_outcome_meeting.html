@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Meeting reschedule</span><h2>一次交付安排被改了几次才定下来</h2></div>
         <span class="ops-panel-hint">新事件链精确统计，旧快照单独披露</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-arrow-repeat me-1"></i><code>MeetingAppointment</code> 仍保存当前安排；上线后的首次提议、每次改期和接受/拒绝会写入不可变事件链。只有从首次「提出安排」开始记录的订单才进入精确统计。上线前的预约没有可靠历史，继续用 <code>OrderEvent</code> 备注按兼容口径报下界。两类样本分开计数，不合成一个看似精确的总数。</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i><code>MeetingAppointment</code> 仍保存当前安排；上线后的首次提议、每次改期和接受/拒绝会写入不可变事件链。只有从首次「提出安排」开始记录的订单才进入精确统计。上线前的预约没有可靠历史，继续用 <code>OrderEvent</code> 备注按兼容口径报下界。两类样本分开计数，不合成一个看似精确的总数。</p>
     {% if not meeting_reschedule.has_data %}
     <div class="empty-inline">{{ meeting_reschedule.summary }}</div>
     {% else %}
@@ -17,7 +17,7 @@
         <div class="col-md-3"><div class="ops-mini-stat"><span>旧快照无可靠历史</span><strong>{{ meeting_reschedule.reschedule_stats.legacy_missing_count }}</strong><small>另有 {{ meeting_reschedule.reschedule_stats.legacy_note_backed_count }} 笔可由备注确认改过</small></div></div>
     </div>
     {% if meeting_reschedule.reschedule_stats.is_small_sample %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>完整事件链不足 {{ meeting_reschedule.reschedule_stats.min_measured_orders }} 笔，占比只报数字，不给方向。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>完整事件链不足 {{ meeting_reschedule.reschedule_stats.min_measured_orders }} 笔，占比只报数字，不给方向。</p>
     {% endif %}
     <div class="row g-4">
         <div class="col-lg-6">
@@ -148,6 +148,6 @@
         <p class="small text-muted mt-2 mb-0"><strong>清单不带用户名。</strong>完整事件链的次数是精确值；旧备注下界会明确写「至少」。{% if meeting_reschedule.reschedule_rows|length > meeting_reschedule.reschedule_row_limit %}清单最多列 {{ meeting_reschedule.reschedule_row_limit }} 条。{% endif %}</p>
     </div>
     {% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>本模块只报告：不回填上线前的预约，不从 <code>OrderEvent</code> 自由文本伪造完整提议，不自动改任何一条交付安排、不自动重发通知、不按用户做聚合或排名，也不把统计写回任何记录。旧样本沿用的备注口径只作为已标记的下界。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>本模块只报告：不回填上线前的预约，不从 <code>OrderEvent</code> 自由文本伪造完整提议，不自动改任何一条交付安排、不自动重发通知、不按用户做聚合或排名，也不把统计写回任何记录。旧样本沿用的备注口径只作为已标记的下界。</div>
     {% endif %}
 </section>

@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Demand response conversion</span><h2>确认了求购响应之后，交易真的发生了吗</h2></div>
         <span class="ops-panel-hint">确认之后接出了订单，还是进入领取、等待或停止</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-person-check me-1"></i><code>DemandResponse</code> 是站内唯一一条「卖家拿在售商品去接一个学生写的需求」的记录。<code>accept</code> 会写入 <code>accepted_at</code>、给响应人记一次贡献、<strong>把求购改成 <code>fulfilled</code></strong>，并把同条求购下其余 <code>pending</code> 响应改成 <code>deferred</code> 后通知响应人。之后发布者从这条响应继续预约或领取申请时，<code>Order.demand_response</code> / <code>GiftApplication.demand_response</code> 会保留来源；历史统计按 <code>accepted_at</code> 切窗口，<code>accepted</code> 与 <code>superseded</code> 都算一次确认；新领取申请只按 <code>GiftApplication.demand_response</code> 归属，旧记录才做兼容推断。</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-person-check me-1" aria-hidden="true"></i><code>DemandResponse</code> 是站内唯一一条「卖家拿在售商品去接一个学生写的需求」的记录。<code>accept</code> 会写入 <code>accepted_at</code>、给响应人记一次贡献、<strong>把求购改成 <code>fulfilled</code></strong>，并把同条求购下其余 <code>pending</code> 响应改成 <code>deferred</code> 后通知响应人。之后发布者从这条响应继续预约或领取申请时，<code>Order.demand_response</code> / <code>GiftApplication.demand_response</code> 会保留来源；历史统计按 <code>accepted_at</code> 切窗口，<code>accepted</code> 与 <code>superseded</code> 都算一次确认；新领取申请只按 <code>GiftApplication.demand_response</code> 归属，旧记录才做兼容推断。</p>
     {% if not demand_response_conversion.has_data %}
     <div class="empty-inline">{{ demand_response_conversion.summary }}</div>
     {% else %}
@@ -17,7 +17,7 @@
         <div class="col-md-3"><div class="ops-mini-stat"><span>从确认到下单（中位）</span><strong>{{ demand_response_conversion.latency.median_label }}</strong><small>P90 {{ demand_response_conversion.latency.p90_label }}</small></div></div>
     </div>
     {% if demand_response_conversion.conversion.is_small_sample %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>确认响应不足 {{ demand_response_conversion.conversion.min_measured_responses }} 条，转化率只报数字不给方向。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>确认响应不足 {{ demand_response_conversion.conversion.min_measured_responses }} 条，转化率只报数字不给方向。</p>
     {% endif %}
     {% if demand_response_conversion.blocked.total %}
     <div class="row g-3 mb-4">
@@ -227,7 +227,7 @@
                     {% endfor %}
                 </tbody>
             </table>
-            <p class="small text-muted mb-0"><i class="bi bi-info-circle me-1"></i>三个周期严格衔接，只比较 <code>source=runtime</code> 的事件；回填事件仅披露。再次确认率每个周期至少 {{ demand_response_conversion.reopen_funnel.trend.min_measured_responses }} 次事件，订单转化率每个周期至少 {{ demand_response_conversion.reopen_funnel.trend.min_measured_responses }} 次再次确认；三周期中同一比例连续两次各下降至少 {{ demand_response_conversion.reopen_funnel.trend.noise_points }} 个百分点，才进入运营提醒。判断使用未取整比例，当前恢复或只下降一次都不告警。</p>
+            <p class="small text-muted mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>三个周期严格衔接，只比较 <code>source=runtime</code> 的事件；回填事件仅披露。再次确认率每个周期至少 {{ demand_response_conversion.reopen_funnel.trend.min_measured_responses }} 次事件，订单转化率每个周期至少 {{ demand_response_conversion.reopen_funnel.trend.min_measured_responses }} 次再次确认；三周期中同一比例连续两次各下降至少 {{ demand_response_conversion.reopen_funnel.trend.noise_points }} 个百分点，才进入运营提醒。判断使用未取整比例，当前恢复或只下降一次都不告警。</p>
         </div>
         {% if demand_response_conversion.reopen_funnel.event_count %}
         <div class="row g-3 mb-3">
@@ -237,7 +237,7 @@
             <div class="col-md-3"><div class="ops-mini-stat"><span>选择到再次确认（中位）</span><strong>{{ demand_response_conversion.reopen_funnel.reopen_to_reconfirmation.median_label }}</strong><small>P90 {{ demand_response_conversion.reopen_funnel.reopen_to_reconfirmation.p90_label }}</small></div></div>
         </div>
         {% if demand_response_conversion.reopen_funnel.is_small_sample %}
-        <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>精确事件不足 {{ demand_response_conversion.reopen_funnel.min_measured_responses }} 次，比例只报数字不给方向。</p>
+        <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>精确事件不足 {{ demand_response_conversion.reopen_funnel.min_measured_responses }} 次，比例只报数字不给方向。</p>
         {% endif %}
         <div class="row g-4">
             <div class="col-lg-6">
@@ -306,7 +306,7 @@
         <div class="empty-inline">当前周期只有历史兼容回填的重新选择事件，暂时没有可进入精确漏斗的运行时事件。</div>
         {% endif %}
         {% if demand_response_conversion.reopen_funnel.backfill_event_count %}
-        <p class="small text-muted mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>另有 <strong>{{ demand_response_conversion.reopen_funnel.backfill_event_count }}</strong> 条历史兼容回填事件。它们由迁移依据旧 <code>superseded_at</code> 重建，只用于披露历史轨迹，<strong>不计入上面的精确事件、再次确认、订单和时延口径</strong>。</p>
+        <p class="small text-muted mt-3 mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>另有 <strong>{{ demand_response_conversion.reopen_funnel.backfill_event_count }}</strong> 条历史兼容回填事件。它们由迁移依据旧 <code>superseded_at</code> 重建，只用于披露历史轨迹，<strong>不计入上面的精确事件、再次确认、订单和时延口径</strong>。</p>
         {% endif %}
         <p class="small text-muted mt-2 mb-0">这个漏斗不推荐响应人、不自动催办、也不替求购发布者选择领取人。没有再次确认或没有交易入口只说明当前链路停在哪里，不构成对任何用户的评价。</p>
     </div>
@@ -334,7 +334,7 @@
         <p class="small text-muted mt-2 mb-0"><strong>清单只带商品标题、求购标题、确认时刻和阶段，不带任何用户名。</strong>这份清单用于定位下一步，不是用户榜单。其中 {{ demand_response_conversion.stuck_rows.gift_application_row_total }} 条已有领取申请，{{ demand_response_conversion.stuck_rows.still_walking_row_total }} 条仍可推进但尚未发起交易。{% if demand_response_conversion.stuck_rows.row_total > demand_response_conversion.stuck_rows.row_limit %}清单最多列 {{ demand_response_conversion.stuck_rows.row_limit }} 条，完整的在导出里。{% endif %}</p>
     </div>
     {% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>本模块只报告，<strong>不自动建订单、不改 <code>accept</code> 之后的任何通知文案、不把 <code>fulfilled</code> 的写入时机推到订单完成之后、不按用户做任何聚合或排名、不做「置疑似放鸽子」检测</strong>。<code>fulfilled</code> 这个词现在描述的是「有人点了确认」，不是「有人买到了」——把写入时机改到订单完成之后会让求购列表永远显示「寻找中」，而那些其实已经触达的需求会一次次被推给新的卖家。这个口径只让两个分居两处的数字第一次落到同一张表上。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>本模块只报告，<strong>不自动建订单、不改 <code>accept</code> 之后的任何通知文案、不把 <code>fulfilled</code> 的写入时机推到订单完成之后、不按用户做任何聚合或排名、不做「置疑似放鸽子」检测</strong>。<code>fulfilled</code> 这个词现在描述的是「有人点了确认」，不是「有人买到了」——把写入时机改到订单完成之后会让求购列表永远显示「寻找中」，而那些其实已经触达的需求会一次次被推给新的卖家。这个口径只让两个分居两处的数字第一次落到同一张表上。</div>
     {% endif %}
 </section>
 

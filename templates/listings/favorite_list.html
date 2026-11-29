@@ -9,7 +9,7 @@
         <h1>我的心愿单</h1>
         <p>把想再看看、准备比较或等待补货的校园好物分组管理，回访时不用重新搜索。</p>
     </div>
-    <a href="{% url 'item_list' %}" class="btn btn-outline-primary"><i class="bi bi-compass me-2"></i>继续发现</a>
+    <a href="{% url 'item_list' %}" class="btn btn-outline-primary"><i class="bi bi-compass me-2" aria-hidden="true"></i>继续发现</a>
 </div>
 
 <div class="row g-4">
@@ -20,9 +20,9 @@
                 <span class="badge text-bg-light">{{ favorite_total_count }}</span>
             </div>
             <div class="filter-stack mb-4">
-                <a class="filter-link {% if not selected_collection %}active{% endif %}" href="{% url 'favorite_list' %}"><span><i class="bi bi-grid me-1"></i>全部收藏</span><span>{{ favorite_total_count }}</span></a>
+                <a class="filter-link {% if not selected_collection %}active{% endif %}" href="{% url 'favorite_list' %}"><span><i class="bi bi-grid me-1" aria-hidden="true"></i>全部收藏</span><span>{{ favorite_total_count }}</span></a>
                 {% for collection in collections %}
-                <a class="filter-link {% if selected_collection and selected_collection.id == collection.id %}active{% endif %}" href="{% url 'favorite_list' %}?collection={{ collection.id }}"><span><i class="bi bi-folder2 me-1"></i>{{ collection.name }}</span><span>{{ collection.favorite_count }}</span></a>
+                <a class="filter-link {% if selected_collection and selected_collection.id == collection.id %}active{% endif %}" href="{% url 'favorite_list' %}?collection={{ collection.id }}"><span><i class="bi bi-folder2 me-1" aria-hidden="true"></i>{{ collection.name }}</span><span>{{ collection.favorite_count }}</span></a>
                 {% empty %}
                 <p class="text-muted small mb-0">还没有自定义分组，先在下面创建一个吧。</p>
                 {% endfor %}
@@ -32,7 +32,7 @@
                 <label class="form-label" for="id_name">新建分组</label>
                 <div class="input-group">
                     {{ collection_form.name }}
-                    <button class="btn btn-primary" type="submit" aria-label="创建分组"><i class="bi bi-plus-lg"></i></button>
+                    <button class="btn btn-primary" type="submit" aria-label="创建分组"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
                 </div>
                 <div class="form-text">例如：教材、宿舍、想买</div>
             </form>
@@ -57,7 +57,7 @@
                     {% csrf_token %}
                     <input type="hidden" name="next" value="{{ request.get_full_path }}">
                     <div class="input-group input-group-sm">
-                        <span class="input-group-text"><i class="bi bi-folder2"></i></span>
+                        <span class="input-group-text"><i class="bi bi-folder2" aria-hidden="true"></i></span>
                         <select name="collection_id" class="form-select" aria-label="选择心愿单分组">
                             <option value="">未分组</option>
                             {% for collection in collections %}
@@ -74,7 +74,7 @@
             {% empty %}
             <div class="col-12">
                 <div class="empty-state py-5">
-                    <i class="bi bi-heart display-6 d-block mb-3"></i>
+                    <i class="bi bi-heart display-6 d-block mb-3" aria-hidden="true"></i>
                     {% if selected_collection %}
                     <h3>这个分组还没有收藏</h3>
                     <p>可以从其他分组移入商品，也可以继续发现新的校园好物。</p>
@@ -93,9 +93,9 @@
         <nav class="favorite-pagination" aria-label="心愿单分页">
             <ul class="pagination justify-content-center mb-0">
                 {% if page_obj.has_previous %}
-                <li class="page-item"><a class="page-link" href="{% if selected_collection %}?collection={{ selected_collection.id }}&amp;{% else %}?{% endif %}page={{ page_obj.previous_page_number }}" aria-label="上一页"><i class="bi bi-chevron-left"></i></a></li>
+                <li class="page-item"><a class="page-link" href="{% if selected_collection %}?collection={{ selected_collection.id }}&amp;{% else %}?{% endif %}page={{ page_obj.previous_page_number }}" aria-label="上一页"><i class="bi bi-chevron-left" aria-hidden="true"></i></a></li>
                 {% else %}
-                <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-left"></i></span></li>
+                <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-left" aria-hidden="true"></i></span></li>
                 {% endif %}
                 {% for num in page_numbers %}
                     {% if num %}
@@ -111,9 +111,9 @@
                     {% endif %}
                 {% endfor %}
                 {% if page_obj.has_next %}
-                <li class="page-item"><a class="page-link" href="{% if selected_collection %}?collection={{ selected_collection.id }}&amp;{% else %}?{% endif %}page={{ page_obj.next_page_number }}" aria-label="下一页"><i class="bi bi-chevron-right"></i></a></li>
+                <li class="page-item"><a class="page-link" href="{% if selected_collection %}?collection={{ selected_collection.id }}&amp;{% else %}?{% endif %}page={{ page_obj.next_page_number }}" aria-label="下一页"><i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
                 {% else %}
-                <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-right"></i></span></li>
+                <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-right" aria-hidden="true"></i></span></li>
                 {% endif %}
             </ul>
         </nav>

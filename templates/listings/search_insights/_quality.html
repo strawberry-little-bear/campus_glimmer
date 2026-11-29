@@ -1,6 +1,6 @@
 <section class="content-card search-quality-panel mb-4">
     <div class="search-quality-score search-quality-{{ search_quality.level_key }}">
-        <span class="search-quality-icon"><i class="bi bi-speedometer2"></i></span>
+        <span class="search-quality-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
         <div class="search-quality-score-copy">
             <span class="eyebrow eyebrow-soft">Search quality score</span>
             <div class="search-quality-title"><strong>{{ search_quality.score }}</strong><span>/ 100</span><b>{{ search_quality.level }}</b></div>
@@ -20,7 +20,7 @@
         </div>
     </div>
     <div class="search-quality-actions">
-        <span><i class="bi bi-lightbulb me-1"></i>建议动作</span>
+        <span><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>建议动作</span>
         <ul>{% for recommendation in search_quality.recommendations %}<li>{{ recommendation }}</li>{% endfor %}</ul>
     </div>
 </section>

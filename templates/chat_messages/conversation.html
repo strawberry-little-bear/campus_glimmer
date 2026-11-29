@@ -10,7 +10,7 @@
             <h1>与 {{ other_user.username }} 的会话</h1>
             <p>沟通时注意保护隐私，交易请选择校园内的公共场所。</p>
         </div>
-        <a href="{% url 'inbox' %}" class="btn btn-outline-primary"><i class="bi bi-arrow-left me-2"></i>返回消息中心</a>
+        <a href="{% url 'inbox' %}" class="btn btn-outline-primary"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>返回消息中心</a>
     </div>
 
     <div class="thread-layout">
@@ -29,8 +29,8 @@
             {% if other_user.profile.wechat or other_user.profile.phone %}
             <div class="thread-side-block">
                 <span class="thread-side-label">联系方式</span>
-                {% if other_user.profile.wechat %}<p><i class="bi bi-wechat me-2"></i>{{ other_user.profile.wechat }}</p>{% endif %}
-                {% if other_user.profile.phone %}<p><i class="bi bi-telephone me-2"></i>{{ other_user.profile.phone }}</p>{% endif %}
+                {% if other_user.profile.wechat %}<p><i class="bi bi-wechat me-2" aria-hidden="true"></i>{{ other_user.profile.wechat }}</p>{% endif %}
+                {% if other_user.profile.phone %}<p><i class="bi bi-telephone me-2" aria-hidden="true"></i>{{ other_user.profile.phone }}</p>{% endif %}
             </div>
             {% endif %}
         </aside>
@@ -65,7 +65,7 @@
                 </div>
                 {% empty %}
                 <div class="empty-state thread-empty">
-                    <i class="bi bi-chat-square-dots display-6 d-block mb-3"></i>
+                    <i class="bi bi-chat-square-dots display-6 d-block mb-3" aria-hidden="true"></i>
                     <strong>还没有消息记录</strong>
                     <p>开始和 {{ other_user.username }} 聊一聊吧，问清楚成色和交易方式再下单。</p>
                 </div>
@@ -94,7 +94,7 @@
                     {{ form.content }}
                     {% if form.content.errors %}<div class="thread-compose-errors" id="{{ form.content.id_for_label }}_error">{{ form.content.errors|striptags }}</div>{% endif %}
                 </div>
-                <button type="submit" class="btn btn-primary px-4"><i class="bi bi-send me-2"></i>发送消息</button>
+                <button type="submit" class="btn btn-primary px-4"><i class="bi bi-send me-2" aria-hidden="true"></i>发送消息</button>
             </form>
         </section>
     </div>

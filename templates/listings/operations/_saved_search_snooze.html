@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Saved search quiet window</span><h2>关注搜索的临时静默：被用户主动推迟的那批命中</h2></div>
         <span class="ops-panel-hint">静默是用户自己按下的暂停键，第一次被运营读到</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-moon-stars-fill me-1"></i><code>quiet_until</code> 是站内唯一一个「用户亲手给一条自动通知按下暂停键」的字段：考试周不想被刷屏、假期不想被提醒，填一个时间，这条关注的提醒就停到那个时刻为止。写入路径有三处老老实实读它——汇总发送在 <code>is_quiet</code> 为真时把这条关注整个跳过、即时节奏在静默期内一次都不发、设置页让用户随时改也随时清空。<strong>三处都在显示它，没有一处统计过它。</strong>静默是用户对这条通知流的一次主动评价，而关掉它的代价又极低——取消关注要点删除，静默只是填一个时间。一个低成本的暂停键，恰好是最该被看见的反馈信号。
+    <p class="search-rhythm-note mb-3"><i class="bi bi-moon-stars-fill me-1" aria-hidden="true"></i><code>quiet_until</code> 是站内唯一一个「用户亲手给一条自动通知按下暂停键」的字段：考试周不想被刷屏、假期不想被提醒，填一个时间，这条关注的提醒就停到那个时刻为止。写入路径有三处老老实实读它——汇总发送在 <code>is_quiet</code> 为真时把这条关注整个跳过、即时节奏在静默期内一次都不发、设置页让用户随时改也随时清空。<strong>三处都在显示它，没有一处统计过它。</strong>静默是用户对这条通知流的一次主动评价，而关掉它的代价又极低——取消关注要点删除，静默只是填一个时间。一个低成本的暂停键，恰好是最该被看见的反馈信号。
     {% if not saved_search_quiet_window.has_data %}
     <div class="empty-inline">{{ saved_search_quiet_window.summary }}</div>
     {% endif %}
@@ -84,7 +84,7 @@
             </tbody>
         </table>
         {% if saved_search_quiet_window.delivered.row_total > saved_search_quiet_window.delivered.row_limit %}
-        <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>清单最多列 {{ saved_search_quiet_window.delivered.row_limit }} 条，完整的在导出里。</p>
+        <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>清单最多列 {{ saved_search_quiet_window.delivered.row_limit }} 条，完整的在导出里。</p>
         {% endif %}
         <p class="small text-muted mt-2 mb-0"><strong>不报取消率，也不把这一节读成因果。</strong>一个人暂停了关注、之后不再回来看，可能只是他已经找到了想找的东西。<strong>不按用户排名，不报任何用户名、不列任何商品名</strong>——谁在什么时候暂停了哪条关注是用户的私事，做成一份清单，设置页就变成了公开表态。关注名称可以报，那是用户给自己条件起的名字，不是身份。</p>
     </div>
@@ -114,7 +114,7 @@
         <p class="small text-muted mt-2 mb-0">这一节只对<strong>「正在静默」和「早已过期」</strong>两档有意义：「从没静默过」的关注压在缓冲区里的命中，成因是汇总节奏，那是 <code>saved_search_latency</code> 的题目。两档的阈值不合成一个平均数。</p>
     </div>
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-moon-stars me-1"></i><strong>静默时长这一项报不了，如实不报。</strong><code>quiet_until</code> 只存结束时刻，站内没有任何字段记下用户是什么时候按下暂停键的——<code>updated_at</code> 每次保存都被覆盖，而节奏表单每次都写这个字段，改频率、改条数、清空静默都会刷新它，所以它连「最后一次改动」都不是一个可靠的信号。为「正在静默」和「早已过期」两档反推一个时长，等于编一个数据出来。本模块也不改 <code>send_saved_search_digest</code> 的跳过逻辑、不自动替任何人结束静默。
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-moon-stars me-1" aria-hidden="true"></i><strong>静默时长这一项报不了，如实不报。</strong><code>quiet_until</code> 只存结束时刻，站内没有任何字段记下用户是什么时候按下暂停键的——<code>updated_at</code> 每次保存都被覆盖，而节奏表单每次都写这个字段，改频率、改条数、清空静默都会刷新它，所以它连「最后一次改动」都不是一个可靠的信号。为「正在静默」和「早已过期」两档反推一个时长，等于编一个数据出来。本模块也不改 <code>send_saved_search_digest</code> 的跳过逻辑、不自动替任何人结束静默。
     {% endif %}
 </section>
 

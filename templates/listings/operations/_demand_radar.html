@@ -36,7 +36,7 @@
         {% else %}<div class="empty-inline">两个周期内都没有创建跟进任务，命中率趋势需要先有任务发生。</div>{% endif %}
     </div>
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>{{ demand_radar_hit_trend.summary }}任务按创建时间归期：一个任务在创建那一刻的证据就固定了，把它算进结果落地的那个周期，等于让一个安静月继承忙碌月的成绩。每个任务按自己的观察期结束时刻判定，所以上一周期里最早创建的任务不会被误判成"还没到判定时刻"而丢出分母。这里只报告，不把命中率回流到机会分——雷达学会掩盖自己的误报，比误报本身更糟。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ demand_radar_hit_trend.summary }}任务按创建时间归期：一个任务在创建那一刻的证据就固定了，把它算进结果落地的那个周期，等于让一个安静月继承忙碌月的成绩。每个任务按自己的观察期结束时刻判定，所以上一周期里最早创建的任务不会被误判成"还没到判定时刻"而丢出分母。这里只报告，不把命中率回流到机会分——雷达学会掩盖自己的误报，比误报本身更糟。</div>
 </section>
 
 <section class="content-card ops-panel mb-4 demand-hit-layers-panel">
@@ -77,7 +77,7 @@
     </div>
     {% endfor %}
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>{{ demand_radar_hit_layers.summary }}命中率只跟层内的命中率比，不跟该层占全部任务的比例比；任务数只说明证据厚度，不归一到占比。每层各自要过 {{ demand_radar_hit_layers.min_judged_tasks }} 个有证据任务的门槛，门槛不会为了让表格好看而放开。分层上的差值只说明走向，任务数少的分层上的差值不算结论；这里也不排序、不改机会分。没有分类或地点的任务落在“{{ demand_radar_hit_layers.unassigned_label }}”层，不会被丢掉——丢了分层就加不回整体。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ demand_radar_hit_layers.summary }}命中率只跟层内的命中率比，不跟该层占全部任务的比例比；任务数只说明证据厚度，不归一到占比。每层各自要过 {{ demand_radar_hit_layers.min_judged_tasks }} 个有证据任务的门槛，门槛不会为了让表格好看而放开。分层上的差值只说明走向，任务数少的分层上的差值不算结论；这里也不排序、不改机会分。没有分类或地点的任务落在“{{ demand_radar_hit_layers.unassigned_label }}”层，不会被丢掉——丢了分层就加不回整体。</div>
 </section>
 
 <section class="content-card ops-panel mb-4 demand-phase-trend-panel">
@@ -137,5 +137,5 @@
     </div>
     {% else %}<div class="empty-inline">这个回看期内还没有创建跟进任务，学期纵向对比需要先有任务发生。</div>{% endif %}
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>{{ demand_radar_phase_trend.summary }}每个阶段按任务自己的创建日归期，用的是学期历自己的区间，因此一个任务在这里所属的阶段与其余面板所说的一致。比较只取相邻两个学期的同一个阶段：逆季节的需求本就不同，把上个月当成上个学期比，会把季节性读成雷达在漂移。只在一个学期出现过的阶段不给方向。任务按自己的观察期结束时刻判定，不按 now。每个阶段格子各自要过 {{ demand_radar_phase_trend.min_judged_tasks }} 个有证据任务的门槛，门槛不会为了让表格好看而放开。阶段上的差值只说明走向，任务数少的阶段上的差值不算结论；这里也不排序、不改机会分。早于第一个学期开始配置或落在未划分阶段的任务分别落在“{{ demand_radar_phase_trend.no_term_label }}”和“{{ demand_radar_phase_trend.unassigned_phase_label }}”，不会被丢掉。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ demand_radar_phase_trend.summary }}每个阶段按任务自己的创建日归期，用的是学期历自己的区间，因此一个任务在这里所属的阶段与其余面板所说的一致。比较只取相邻两个学期的同一个阶段：逆季节的需求本就不同，把上个月当成上个学期比，会把季节性读成雷达在漂移。只在一个学期出现过的阶段不给方向。任务按自己的观察期结束时刻判定，不按 now。每个阶段格子各自要过 {{ demand_radar_phase_trend.min_judged_tasks }} 个有证据任务的门槛，门槛不会为了让表格好看而放开。阶段上的差值只说明走向，任务数少的阶段上的差值不算结论；这里也不排序、不改机会分。早于第一个学期开始配置或落在未划分阶段的任务分别落在“{{ demand_radar_phase_trend.no_term_label }}”和“{{ demand_radar_phase_trend.unassigned_phase_label }}”，不会被丢掉。</div>
 </section>

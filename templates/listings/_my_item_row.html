@@ -17,10 +17,10 @@
             <div class="seller-item-copy">
                 <a class="seller-item-title" href="{% url 'item_detail' item.id %}">{{ item.title }}</a>
                 <div class="seller-item-meta">
-                    <span><i class="bi bi-grid"></i>{{ item.category.name }}</span>
-                    <span><i class="bi bi-stars"></i>{{ item.condition }}</span>
-                    {% if item.location %}<span><i class="bi bi-geo-alt"></i>{{ item.location.name }}</span>{% endif %}
-                    {% if item.campaign %}<span class="seller-item-campaign"><i class="bi bi-collection"></i>{{ item.campaign.title }}</span>{% endif %}
+                    <span><i class="bi bi-grid" aria-hidden="true"></i>{{ item.category.name }}</span>
+                    <span><i class="bi bi-stars" aria-hidden="true"></i>{{ item.condition }}</span>
+                    {% if item.location %}<span><i class="bi bi-geo-alt" aria-hidden="true"></i>{{ item.location.name }}</span>{% endif %}
+                    {% if item.campaign %}<span class="seller-item-campaign"><i class="bi bi-collection" aria-hidden="true"></i>{{ item.campaign.title }}</span>{% endif %}
                 </div>
             </div>
         </div>
@@ -51,9 +51,9 @@
                     {% for reason in row.reasons %}<li>{{ reason }}</li>{% endfor %}
                 </ul>
                 <div class="lifecycle-signal">
-                    <span><i class="bi bi-eye"></i>{{ row.signals.views }} 浏览</span>
-                    <span><i class="bi bi-heart"></i>{{ row.signals.favorites }} 收藏</span>
-                    <span><i class="bi bi-calendar-check"></i>{{ row.signals.orders }} 预约</span>
+                    <span><i class="bi bi-eye" aria-hidden="true"></i>{{ row.signals.views }} 浏览</span>
+                    <span><i class="bi bi-heart" aria-hidden="true"></i>{{ row.signals.favorites }} 收藏</span>
+                    <span><i class="bi bi-calendar-check" aria-hidden="true"></i>{{ row.signals.orders }} 预约</span>
                 </div>
             </div>
         </details>
@@ -82,7 +82,7 @@
         <form method="post" action="{% url 'refresh_item' item.id %}" class="seller-refresh-form">
             {% csrf_token %}
             <input type="hidden" name="next" value="{{ return_url }}">
-            <button type="submit" class="btn btn-outline-success btn-sm"><i class="bi bi-arrow-clockwise me-1"></i>刷新到前排</button>
+            <button type="submit" class="btn btn-outline-success btn-sm"><i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>刷新到前排</button>
         </form>
         {% elif row.refresh_block_reason %}
         <small class="seller-item-note seller-refresh-note">{{ row.refresh_block_reason }}</small>

@@ -9,13 +9,13 @@
         <h1 class="mt-2">关注的搜索</h1>
         <p class="text-muted mb-0">保存常用条件，新商品出现时收到提醒。可以选择即时提醒，也可以合并成每日或每周一条。</p>
     </div>
-    <a class="btn btn-outline-primary" href="{% url 'item_list' %}"><i class="bi bi-search me-1"></i>继续找商品</a>
+    <a class="btn btn-outline-primary" href="{% url 'item_list' %}"><i class="bi bi-search me-1" aria-hidden="true"></i>继续找商品</a>
 </div>
 
 {% if page_obj.paginator.count %}
 <div class="saved-search-result-bar">
     <p>第 {{ page_obj.start_index }}–{{ page_obj.end_index }} 条 · 共 {{ page_obj.paginator.count }} 条</p>
-    <span><i class="bi bi-layers"></i>每页 8 条</span>
+    <span><i class="bi bi-layers" aria-hidden="true"></i>每页 8 条</span>
 </div>
 {% endif %}
 
@@ -24,29 +24,29 @@
     <article class="content-card saved-search-card {% if not saved_search.is_active %}is-paused{% endif %}">
         <div class="saved-search-card-head">
             <div>
-                <span class="saved-search-status"><i class="bi {% if saved_search.is_active %}bi-bell-fill{% else %}bi-bell-slash{% endif %}"></i>{% if saved_search.is_active %}提醒中{% else %}已暂停{% endif %}</span>
+                <span class="saved-search-status"><i class="bi {% if saved_search.is_active %}bi-bell-fill{% else %}bi-bell-slash{% endif %}" aria-hidden="true"></i>{% if saved_search.is_active %}提醒中{% else %}已暂停{% endif %}</span>
                 <h2>{{ saved_search.name }}</h2>
             </div>
             <span class="saved-search-date">{{ saved_search.created_at|date:'Y-m-d' }} 创建</span>
         </div>
         <div class="saved-search-criteria">
-            {% if saved_search.query %}<span><i class="bi bi-search"></i>{{ saved_search.query }}</span>{% endif %}
-            {% if saved_search.category %}<span><i class="bi bi-tag"></i>{{ saved_search.category.name }}</span>{% endif %}
-            {% if saved_search.location %}<span><i class="bi bi-geo-alt"></i>{{ saved_search.location.name }}</span>{% endif %}
-            {% if saved_search.condition %}<span><i class="bi bi-stars"></i>{{ saved_search.condition }}</span>{% endif %}
-            {% if saved_search.min_price or saved_search.max_price %}<span><i class="bi bi-cash-coin"></i>{% if saved_search.min_price %}¥{{ saved_search.min_price }}{% else %}不限{% endif %} — {% if saved_search.max_price %}¥{{ saved_search.max_price }}{% else %}不限{% endif %}</span>{% endif %}
+            {% if saved_search.query %}<span><i class="bi bi-search" aria-hidden="true"></i>{{ saved_search.query }}</span>{% endif %}
+            {% if saved_search.category %}<span><i class="bi bi-tag" aria-hidden="true"></i>{{ saved_search.category.name }}</span>{% endif %}
+            {% if saved_search.location %}<span><i class="bi bi-geo-alt" aria-hidden="true"></i>{{ saved_search.location.name }}</span>{% endif %}
+            {% if saved_search.condition %}<span><i class="bi bi-stars" aria-hidden="true"></i>{{ saved_search.condition }}</span>{% endif %}
+            {% if saved_search.min_price or saved_search.max_price %}<span><i class="bi bi-cash-coin" aria-hidden="true"></i>{% if saved_search.min_price %}¥{{ saved_search.min_price }}{% else %}不限{% endif %} — {% if saved_search.max_price %}¥{{ saved_search.max_price }}{% else %}不限{% endif %}</span>{% endif %}
         </div>
 
         <div class="saved-search-metrics">
-            <span class="saved-search-metric"><i class="bi bi-lightning-charge-fill"></i>{{ saved_search.frequency_label }}</span>
-            <span class="saved-search-metric"><i class="bi bi-collection"></i>待提醒 {{ saved_search.pending_match_count }} 条</span>
-            <a class="saved-search-metric saved-search-metric-link" href="{{ saved_search.live_match_url }}" title="按这组条件重新在售商品里找一遍"><i class="bi bi-bullseye"></i>当前命中 {{ saved_search.live_match_count }} 来源</a>
-            {% if saved_search.is_quiet %}<span class="saved-search-metric is-quiet"><i class="bi bi-moon-stars-fill"></i>静默至 {{ saved_search.quiet_until|date:'m-d H:i' }}</span>{% endif %}
+            <span class="saved-search-metric"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>{{ saved_search.frequency_label }}</span>
+            <span class="saved-search-metric"><i class="bi bi-collection" aria-hidden="true"></i>待提醒 {{ saved_search.pending_match_count }} 条</span>
+            <a class="saved-search-metric saved-search-metric-link" href="{{ saved_search.live_match_url }}" title="按这组条件重新在售商品里找一遍"><i class="bi bi-bullseye" aria-hidden="true"></i>当前命中 {{ saved_search.live_match_count }} 来源</a>
+            {% if saved_search.is_quiet %}<span class="saved-search-metric is-quiet"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i>静默至 {{ saved_search.quiet_until|date:'m-d H:i' }}</span>{% endif %}
         </div>
 
         <section class="saved-search-preview" aria-labelledby="saved-search-preview-{{ saved_search.id }}">
             <div class="saved-search-preview-head">
-                <h3 id="saved-search-preview-{{ saved_search.id }}"><i class="bi bi-inbox"></i>最近命中</h3>
+                <h3 id="saved-search-preview-{{ saved_search.id }}"><i class="bi bi-inbox" aria-hidden="true"></i>最近命中</h3>
                 <span>通知最多列出 {{ saved_search.max_matches_per_notice }} 条</span>
             </div>
             {% if saved_search.pending_preview_matches %}
@@ -65,7 +65,7 @@
             <p class="saved-search-preview-more">另有 {{ saved_search.remaining_pending_match_count }} 条仍可查看的命中，将在提醒中合并处理。</p>
             {% endif %}
             {% else %}
-            <p class="saved-search-preview-empty"><i class="bi bi-check2-circle"></i>{% if saved_search.pending_match_count %}待提醒里暂时没有仍可查看的商品；已下架或售出的命中不会提供失效链接。{% else %}暂无待提醒命中，新商品出现后会在这里预览。{% endif %}</p>
+            <p class="saved-search-preview-empty"><i class="bi bi-check2-circle" aria-hidden="true"></i>{% if saved_search.pending_match_count %}待提醒里暂时没有仍可查看的商品；已下架或售出的命中不会提供失效链接。{% else %}暂无待提醒命中，新商品出现后会在这里预览。{% endif %}</p>
             {% endif %}
         </section>
 
@@ -91,25 +91,25 @@
                 </label>
             </div>
             <p class="saved-search-cadence-hint">切回“即时提醒”时，等待中的命中会立即补送一条。</p>
-            <button class="btn btn-sm btn-outline-primary" type="submit"><i class="bi bi-save me-1"></i>保存节奏</button>
+            <button class="btn btn-sm btn-outline-primary" type="submit"><i class="bi bi-save me-1" aria-hidden="true"></i>保存节奏</button>
         </form>
 
         <div class="saved-search-actions">
             <form method="post" action="{% url 'toggle_saved_search' saved_search.id %}">
                 {% csrf_token %}
                 <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                <button class="btn btn-sm {% if saved_search.is_active %}btn-outline-secondary{% else %}btn-outline-primary{% endif %}" type="submit">{% if saved_search.is_active %}<i class="bi bi-pause me-1"></i>暂停提醒{% else %}<i class="bi bi-play me-1"></i>恢复提醒{% endif %}</button>
+                <button class="btn btn-sm {% if saved_search.is_active %}btn-outline-secondary{% else %}btn-outline-primary{% endif %}" type="submit">{% if saved_search.is_active %}<i class="bi bi-pause me-1" aria-hidden="true"></i>暂停提醒{% else %}<i class="bi bi-play me-1" aria-hidden="true"></i>恢复提醒{% endif %}</button>
             </form>
             <form method="post" action="{% url 'delete_saved_search' saved_search.id %}" data-confirm="确定删除这条关注搜索吗？">
                 {% csrf_token %}
                 <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                <button class="btn btn-sm btn-link text-danger" type="submit"><i class="bi bi-trash3 me-1"></i>删除</button>
+                <button class="btn btn-sm btn-link text-danger" type="submit"><i class="bi bi-trash3 me-1" aria-hidden="true"></i>删除</button>
             </form>
         </div>
     </article>
     {% empty %}
     <div class="content-card empty-state saved-search-empty">
-        <i class="bi bi-radar"></i>
+        <i class="bi bi-radar" aria-hidden="true"></i>
         <h2>还没有关注的搜索</h2>
         <p>在商品发现页设置关键词、地点或价格后，就可以保存这组条件。</p>
         <a class="btn btn-primary" href="{% url 'item_list' %}">去发现商品</a>
@@ -121,9 +121,9 @@
 <nav class="saved-search-pagination" aria-label="关注的搜索分页">
     <ul class="pagination justify-content-center mb-0">
         {% if page_obj.has_previous %}
-        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="上一页"><i class="bi bi-chevron-left"></i></a></li>
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="上一页"><i class="bi bi-chevron-left" aria-hidden="true"></i></a></li>
         {% else %}
-        <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-left"></i></span></li>
+        <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-left" aria-hidden="true"></i></span></li>
         {% endif %}
         {% for num in page_numbers %}
             {% if num %}
@@ -139,9 +139,9 @@
             {% endif %}
         {% endfor %}
         {% if page_obj.has_next %}
-        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="下一页"><i class="bi bi-chevron-right"></i></a></li>
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="下一页"><i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
         {% else %}
-        <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-right"></i></span></li>
+        <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-right" aria-hidden="true"></i></span></li>
         {% endif %}
     </ul>
 </nav>

@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Follow-up tasks</span><h2>跟进任务的接手等待与停留</h2></div>
         <span class="ops-panel-hint">一条状态机跑了这么久，「动作是什么时候发生的」第一次被读</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-hourglass-split me-1"></i>表上有四个时间列，<code>due_at</code> 是运营自己填的期限，<code>note</code> 是自由文本，<code>created_at</code> 是建任务的时刻，<code>updated_at</code> 是最后一次写任何字段的时刻——<strong>没有一个记的是「什么时候变成跟进中」或「什么时候变成已完成」</strong>。所以接手时长只报上界：每一次改备注、改期限都会把它往后推，而等待在第一次点「开始跟进」那一刻就已经结束了。</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>表上有四个时间列，<code>due_at</code> 是运营自己填的期限，<code>note</code> 是自由文本，<code>created_at</code> 是建任务的时刻，<code>updated_at</code> 是最后一次写任何字段的时刻——<strong>没有一个记的是「什么时候变成跟进中」或「什么时候变成已完成」</strong>。所以接手时长只报上界：每一次改备注、改期限都会把它往后推，而等待在第一次点「开始跟进」那一刻就已经结束了。</p>
     {% if not demand_task_aging.has_data %}
     <div class="empty-inline">{{ demand_task_aging.summary }}</div>
     {% else %}
@@ -76,7 +76,7 @@
                 </table>
             </div>
             {% if demand_task_aging.stale_rows.row_total > demand_task_aging.stale_rows.row_limit %}
-            <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>这里列了 {{ demand_task_aging.stale_rows.row_limit }} 条，一共 {{ demand_task_aging.stale_rows.row_total }} 条，完整的在导出里。</p>
+            <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>这里列了 {{ demand_task_aging.stale_rows.row_limit }} 条，一共 {{ demand_task_aging.stale_rows.row_total }} 条，完整的在导出里。</p>
             {% endif %}
             {% else %}
             <div class="empty-inline">没有未闭环的跟进任务。</div>
@@ -84,6 +84,6 @@
             <div class="empty-inline mt-3">清单只按「未闭环」筛：已接手但停住的任务同样在列——「接手之后 40 天没有任何写入」正是最该被点开看看的一件。负责人只作为一列出现，用来找到人，不用来比较人。</div>
         </div>
     </div>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>待处理清单不按统计周期过滤：周期开始之前就没人管的那个任务，恰恰是最不该被藏起来的一件。这里只报告，不自动派单、不改任务状态、不改截止时间、不新增任何提醒；两个口径不能相加或相减，一个是上界、一个是快照；空平台报「&mdash;」不报 0 天——0 天会被读成「建了当天就有人接手」。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>待处理清单不按统计周期过滤：周期开始之前就没人管的那个任务，恰恰是最不该被藏起来的一件。这里只报告，不自动派单、不改任务状态、不改截止时间、不新增任何提醒；两个口径不能相加或相减，一个是上界、一个是快照；空平台报「&mdash;」不报 0 天——0 天会被读成「建了当天就有人接手」。</div>
     {% endif %}
 </section>

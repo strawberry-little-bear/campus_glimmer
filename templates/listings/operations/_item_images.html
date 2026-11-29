@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Item image coverage</span><h2>商品图片配了多少张，第一次被运营读到</h2></div>
         <span class="ops-panel-hint">在架商品的图片覆盖度，以及无图商品的交易表现</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-images me-1"></i><code>ItemImage</code> 是全站唯一一个「产品侧已经用上、运营侧却从未量化」的字段。交易安全卡早就在判 <code>if not item.images.exists()</code> 挂警告，各个建议模块也在不做依据地喂「引导卖家补充图片」，但没有任何地方数过商品到底配了几张图。这个面板把它数出来，但<strong>只报告，不改写</strong>。</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-images me-1" aria-hidden="true"></i><code>ItemImage</code> 是全站唯一一个「产品侧已经用上、运营侧却从未量化」的字段。交易安全卡早就在判 <code>if not item.images.exists()</code> 挂警告，各个建议模块也在不做依据地喂「引导卖家补充图片」，但没有任何地方数过商品到底配了几张图。这个面板把它数出来，但<strong>只报告，不改写</strong>。</p>
 
     {% if item_image_coverage.has_data %}
     <div class="row g-3 mb-3">
@@ -15,7 +15,7 @@
         <div class="col-md-3"><div class="ops-mini-stat"><span>无图占比</span><strong>{{ item_image_coverage.coverage.no_image_rate }}%</strong><small>无图数 / 在架总数</small></div></div>
         <div class="col-md-3"><div class="ops-mini-stat"><span>无图且被举报</span><strong>{{ item_image_coverage.coverage.no_image_reported_count }}</strong><small>只统计更新前已存在的举报</small></div></div>
     </div>
-    <p class="small text-muted mb-3"><i class="bi bi-info-circle me-1"></i>{{ item_image_coverage.summary }}</p>
+    <p class="small text-muted mb-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ item_image_coverage.summary }}</p>
 
     <div class="row g-3">
         <div class="col-lg-6">
@@ -46,11 +46,11 @@
                 </table>
             </div>
             {% if not item_image_coverage.contrast.is_measurable %}
-            <p class="rewrite-candidate-footnote"><i class="bi bi-exclamation-triangle me-1"></i>两组商品数均小于 {{ item_image_coverage.min_measured_items }}，不展示差距结论。</p>
+            <p class="rewrite-candidate-footnote"><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>两组商品数均小于 {{ item_image_coverage.min_measured_items }}，不展示差距结论。</p>
             {% elif item_image_coverage.contrast.gap_is_meaningful %}
-            <p class="rewrite-candidate-footnote"><i class="bi bi-arrow-left-right me-1"></i>差距 {{ item_image_coverage.contrast.gap_points }} 个百分点，超过 {{ item_image_coverage.noise_points }} 个百分点的噪声线。<strong>但这只是对照，不是因果</strong>。</p>
+            <p class="rewrite-candidate-footnote"><i class="bi bi-arrow-left-right me-1" aria-hidden="true"></i>差距 {{ item_image_coverage.contrast.gap_points }} 个百分点，超过 {{ item_image_coverage.noise_points }} 个百分点的噪声线。<strong>但这只是对照，不是因果</strong>。</p>
             {% else %}
-            <p class="rewrite-candidate-footnote"><i class="bi bi-dash-circle me-1"></i>差距 {{ item_image_coverage.contrast.gap_points }} 个百分点，未超过 {{ item_image_coverage.noise_points }} 个百分点的噪声线，不视为真实差异。</p>
+            <p class="rewrite-candidate-footnote"><i class="bi bi-dash-circle me-1" aria-hidden="true"></i>差距 {{ item_image_coverage.contrast.gap_points }} 个百分点，未超过 {{ item_image_coverage.noise_points }} 个百分点的噪声线，不视为真实差异。</p>
             {% endif %}
         </div>
         <div class="col-lg-6">
@@ -146,14 +146,14 @@
         </table>
     </div>
     {% if item_image_coverage.no_image_rows.row_total > item_image_coverage.no_image_rows.row_limit %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>无图商品共 {{ item_image_coverage.no_image_rows.row_total }} 件，以上只列 {{ item_image_coverage.no_image_rows.row_limit }} 件。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>无图商品共 {{ item_image_coverage.no_image_rows.row_total }} 件，以上只列 {{ item_image_coverage.no_image_rows.row_limit }} 件。</p>
     {% endif %}
 
     {% if item_image_coverage.coverage.is_small_sample %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-exclamation-triangle me-1"></i>当前在架商品只有 {{ item_image_coverage.coverage.total }} 件，低于 {{ item_image_coverage.coverage.min_measured_items }} 的视测门槛，占比仅供参考。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>当前在架商品只有 {{ item_image_coverage.coverage.total }} 件，低于 {{ item_image_coverage.coverage.min_measured_items }} 的视测门槛，占比仅供参考。</p>
     {% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-images me-1"></i>本面板只报告，<strong>不改写商品、不要求卖家补图、不按卖家联系</strong>。上传后又删图不留历史，这里只能读到剩下几张；<code>ItemImage</code> 没有 <code>is_primary</code>、没有 <code>order</code>、没有 <code>created_at</code>，所以“哪张是封面”、“先传了哪张”这两件事都答不了，本面板也就不装作能答。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-images me-1" aria-hidden="true"></i>本面板只报告，<strong>不改写商品、不要求卖家补图、不按卖家联系</strong>。上传后又删图不留历史，这里只能读到剩下几张；<code>ItemImage</code> 没有 <code>is_primary</code>、没有 <code>order</code>、没有 <code>created_at</code>，所以“哪张是封面”、“先传了哪张”这两件事都答不了，本面板也就不装作能答。</div>
     {% else %}
-    <p class="text-muted mb-0"><i class="bi bi-inbox me-1"></i>当前没有在架商品，图片覆盖度也就无从谈起。</p>
+    <p class="text-muted mb-0"><i class="bi bi-inbox me-1" aria-hidden="true"></i>当前没有在架商品，图片覆盖度也就无从谈起。</p>
     {% endif %}
 </section>

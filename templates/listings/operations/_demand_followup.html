@@ -39,7 +39,7 @@
         {% endfor %}
     </tbody></table></div>
     {% else %}<div class="empty-inline mt-3">当前周期还没有建立需求跟进任务，可先从上方需求雷达创建。</div>{% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>以任务创建时间为分界，对比同一主题在前后两个窗口的无结果搜索率；搜索量不足或观察期未结束的任务单独标注，不计入命中率，避免用偶然数据评价供给动作。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>以任务创建时间为分界，对比同一主题在前后两个窗口的无结果搜索率；搜索量不足或观察期未结束的任务单独标注，不计入命中率，避免用偶然数据评价供给动作。</div>
 </section>
 
 <section class="content-card ops-panel mb-4 demand-followup-panel">
@@ -47,7 +47,7 @@
         <div><span class="eyebrow eyebrow-soft">Follow-up tasks</span><h2>跟进任务的截止时间与备注</h2></div>
         <span class="ops-panel-hint">雷达旁边那三个按钮从来不碰的两个字段，第一次被读</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-calendar-check me-1"></i>建立跟进任务、开始跟进、标记完成这三个动作只改状态和负责人，从不写 <code>due_at</code> 和 <code>note</code>。先报填写率再报逾期：一个没人填的字段不该被分析，该被撤掉。</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-calendar-check me-1" aria-hidden="true"></i>建立跟进任务、开始跟进、标记完成这三个动作只改状态和负责人，从不写 <code>due_at</code> 和 <code>note</code>。先报填写率再报逾期：一个没人填的字段不该被分析，该被撤掉。</p>
     {% if not demand_opportunity_followups.has_data %}
     <div class="empty-inline">{{ demand_opportunity_followups.summary }}</div>
     {% else %}
@@ -117,7 +117,7 @@
                 </table>
             </div>
             {% if demand_opportunity_followups.overdue_stats.overdue_rows|length > demand_opportunity_followups.overdue_stats.open_task_limit %}
-            <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>清单最多列 {{ demand_opportunity_followups.overdue_stats.open_task_limit }} 条，完整的在导出里。</p>
+            <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>清单最多列 {{ demand_opportunity_followups.overdue_stats.open_task_limit }} 条，完整的在导出里。</p>
             {% endif %}
             {% else %}
             <div class="empty-inline">{% if demand_opportunity_followups.overdue_stats.with_due_open_count %}未闭环且设了期限的任务都还在期限内。{% else %}未闭环的任务都没有设期限，逾期也就无从谈起。{% endif %}</div>
@@ -136,7 +136,7 @@
             </div>
         </div>
     </div>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>待处理清单不按统计周期过滤：周期开始之前就超期的那个任务，恰恰是最不该被藏起来的一件。这里只报告，不自动派单、不改任务状态、不改截止时间、不新增任何提醒；备注是跟进人写给自己的内部备忘，只数字数，不做切词、不聚类、不推断语义，也不公开任何一条原文。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>待处理清单不按统计周期过滤：周期开始之前就超期的那个任务，恰恰是最不该被藏起来的一件。这里只报告，不自动派单、不改任务状态、不改截止时间、不新增任何提醒；备注是跟进人写给自己的内部备忘，只数字数，不做切词、不聚类、不推断语义，也不公开任何一条原文。</div>
     {% endif %}
 </section>
 

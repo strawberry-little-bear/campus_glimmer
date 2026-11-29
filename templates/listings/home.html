@@ -8,16 +8,16 @@
     <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
     <div class="row align-items-center position-relative">
         <div class="col-lg-7">
-            <span class="eyebrow"><i class="bi bi-stars me-2"></i>校园里的轻盈交易站</span>
+            <span class="eyebrow"><i class="bi bi-stars me-2" aria-hidden="true"></i>校园里的轻盈交易站</span>
             <h1 class="hero-title">把用不上的，<br><span>交给刚好需要的人。</span></h1>
             <p class="hero-copy">书籍、数码、宿舍好物和毕业闲置，在熟悉的校园里安心流转。少一点浪费，多一点惊喜。</p>
             <div class="d-flex flex-wrap gap-3 mt-4">
-                <a href="{% url 'item_list' %}" class="btn btn-light btn-lg px-4"><i class="bi bi-compass me-2"></i>开始逛逛</a>
-                {% if user.is_authenticated %}<a href="{% url 'new_item' %}" class="btn btn-hero-outline btn-lg px-4"><i class="bi bi-plus-lg me-2"></i>发布闲置</a>{% else %}<a href="{% url 'register' %}" class="btn btn-hero-outline btn-lg px-4">加入拾光社区</a>{% endif %}
+                <a href="{% url 'item_list' %}" class="btn btn-light btn-lg px-4"><i class="bi bi-compass me-2" aria-hidden="true"></i>开始逛逛</a>
+                {% if user.is_authenticated %}<a href="{% url 'new_item' %}" class="btn btn-hero-outline btn-lg px-4"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>发布闲置</a>{% else %}<a href="{% url 'register' %}" class="btn btn-hero-outline btn-lg px-4">加入拾光社区</a>{% endif %}
             </div>
-            <div class="hero-trust mt-4"><span><i class="bi bi-shield-check"></i> 校园同学优先</span><span><i class="bi bi-arrow-repeat"></i> 让物品继续被使用</span></div>
+            <div class="hero-trust mt-4"><span><i class="bi bi-shield-check" aria-hidden="true"></i> 校园同学优先</span><span><i class="bi bi-arrow-repeat" aria-hidden="true"></i> 让物品继续被使用</span></div>
         </div>
-        <div class="col-lg-5 d-none d-lg-block"><div class="hero-illustration"><div class="float-card card-main"><i class="bi bi-headphones"></i><div><strong>耳机</strong><small>9成新 · ¥68</small></div><span class="mini-heart">♥</span></div><div class="float-card card-top"><i class="bi bi-book"></i><span>考研资料</span></div><div class="float-card card-bottom"><i class="bi bi-cup-hot"></i><span>宿舍好物</span></div><div class="sun-shape"><i class="bi bi-stars"></i></div></div></div>
+        <div class="col-lg-5 d-none d-lg-block"><div class="hero-illustration"><div class="float-card card-main"><i class="bi bi-headphones" aria-hidden="true"></i><div><strong>耳机</strong><small>9成新 · ¥68</small></div><span class="mini-heart">♥</span></div><div class="float-card card-top"><i class="bi bi-book" aria-hidden="true"></i><span>考研资料</span></div><div class="float-card card-bottom"><i class="bi bi-cup-hot" aria-hidden="true"></i><span>宿舍好物</span></div><div class="sun-shape"><i class="bi bi-stars" aria-hidden="true"></i></div></div></div>
     </div>
 </section>
 
@@ -25,37 +25,37 @@
     <div class="stat-item"><strong>{{ stats.items }}</strong><span>件在售好物</span></div>
     <div class="stat-item"><strong>{{ stats.categories }}</strong><span>个生活分类</span></div>
     <div class="stat-item"><strong>{{ stats.members }}</strong><span>位校园卖家</span></div>
-    <div class="stat-item stat-note"><i class="bi bi-tree"></i><span>每一次转手<br>都是一次环保选择</span></div>
+    <div class="stat-item stat-note"><i class="bi bi-tree" aria-hidden="true"></i><span>每一次转手<br>都是一次环保选择</span></div>
 </section>
 
-<section class="section-heading mb-3"><div><span class="eyebrow eyebrow-soft">按兴趣逛</span><h2>今天想发现什么？</h2></div><a href="{% url 'item_list' %}" class="text-link">查看全部 <i class="bi bi-arrow-up-right"></i></a></section>
+<section class="section-heading mb-3"><div><span class="eyebrow eyebrow-soft">按兴趣逛</span><h2>今天想发现什么？</h2></div><a href="{% url 'item_list' %}" class="text-link">查看全部 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></section>
 <div class="category-grid mb-5">
     {% for category in categories %}
     <a href="{% url 'item_list_by_category' category.id %}" class="category-tile category-{{ forloop.counter|divisibleby:2|yesno:'warm,cool' }}">
-        <span class="category-icon"><i class="bi {% cycle 'bi-book' 'bi-laptop' 'bi-house-heart' 'bi-bicycle' 'bi-controller' 'bi-three-dots' %}"></i></span>
+        <span class="category-icon"><i class="bi {% cycle 'bi-book' 'bi-laptop' 'bi-house-heart' 'bi-bicycle' 'bi-controller' 'bi-three-dots' %}" aria-hidden="true"></i></span>
         <span class="category-content"><strong>{{ category.name }}</strong><small>{{ category.description|default:'校园精选好物'|truncatechars:26 }}</small></span>
-        <span class="category-count">{{ category.available_count }} 件 <i class="bi bi-arrow-up-right"></i></span>
+        <span class="category-count">{{ category.available_count }} 件 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
     </a>
     {% empty %}<div class="empty-state">还没有商品分类，先去管理后台添加吧。</div>{% endfor %}
 </div>
 
-<section class="section-heading mb-3"><div><span class="eyebrow eyebrow-soft">就近交易</span><h2>校园里的热门地点</h2></div><a href="{% url 'item_list' %}" class="text-link">按地点浏览 <i class="bi bi-arrow-right"></i></a></section>
+<section class="section-heading mb-3"><div><span class="eyebrow eyebrow-soft">就近交易</span><h2>校园里的热门地点</h2></div><a href="{% url 'item_list' %}" class="text-link">按地点浏览 <i class="bi bi-arrow-right" aria-hidden="true"></i></a></section>
 <div class="location-strip mb-5">
     {% for location in locations|slice:':6' %}
-    <a href="{% url 'item_list' %}?location={{ location.id }}" class="location-chip"><span class="location-chip-icon"><i class="bi bi-geo-alt"></i></span><span><strong>{{ location.name }}</strong><small>{{ location.available_count }} 件在售{% if location.building %} · {{ location.building }}{% endif %}</small></span><i class="bi bi-arrow-up-right ms-auto"></i></a>
+    <a href="{% url 'item_list' %}?location={{ location.id }}" class="location-chip"><span class="location-chip-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span><span><strong>{{ location.name }}</strong><small>{{ location.available_count }} 件在售{% if location.building %} · {{ location.building }}{% endif %}</small></span><i class="bi bi-arrow-up-right ms-auto" aria-hidden="true"></i></a>
     {% empty %}<div class="empty-state w-100">还没有配置校园地点，管理员可以在后台添加交易点。</div>
     {% endfor %}
 </div>
 
-<section class="section-heading mb-3"><div><span class="eyebrow eyebrow-soft">为你挑选</span><h2>{% if user.is_authenticated %}可能会喜欢这些{% else %}校园里正在被关注{% endif %}</h2></div><a href="{% url 'item_list' %}" class="text-link">发现更多 <i class="bi bi-arrow-right"></i></a></section>
+<section class="section-heading mb-3"><div><span class="eyebrow eyebrow-soft">为你挑选</span><h2>{% if user.is_authenticated %}可能会喜欢这些{% else %}校园里正在被关注{% endif %}</h2></div><a href="{% url 'item_list' %}" class="text-link">发现更多 <i class="bi bi-arrow-right" aria-hidden="true"></i></a></section>
 <div class="row g-4 mb-5">
     {% for recommendation in recommendations %}
-    <div class="col-sm-6 col-xl-3"><div class="recommendation-wrap"><span class="recommendation-reason"><i class="bi bi-stars me-1"></i>{{ recommendation.reason }}</span>{% include 'listings/_item_card.html' with item=recommendation.item %}{% if user.is_authenticated %}<form method="post" action="{% url 'recommendation_feedback' recommendation.item.id %}" class="recommendation-feedback">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit" name="action" value="interested" title="优先保留这类推荐"><i class="bi bi-hand-thumbs-up"></i>想看看</button><button type="submit" name="action" value="dismiss" title="减少这类推荐"><i class="bi bi-eye-slash"></i>不感兴趣</button></form>{% endif %}</div></div>
+    <div class="col-sm-6 col-xl-3"><div class="recommendation-wrap"><span class="recommendation-reason"><i class="bi bi-stars me-1" aria-hidden="true"></i>{{ recommendation.reason }}</span>{% include 'listings/_item_card.html' with item=recommendation.item %}{% if user.is_authenticated %}<form method="post" action="{% url 'recommendation_feedback' recommendation.item.id %}" class="recommendation-feedback">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit" name="action" value="interested" title="优先保留这类推荐"><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>想看看</button><button type="submit" name="action" value="dismiss" title="减少这类推荐"><i class="bi bi-eye-slash" aria-hidden="true"></i>不感兴趣</button></form>{% endif %}</div></div>
     {% empty %}<div class="col-12"><div class="empty-state">还没有足够的浏览数据，先去发布或收藏一些商品吧。</div></div>
     {% endfor %}
 </div>
 
-<section class="section-heading mb-3"><div><span class="eyebrow eyebrow-soft">刚刚上新</span><h2>新鲜好物，先到先得</h2></div><a href="{% url 'item_list' %}" class="text-link">浏览更多 <i class="bi bi-arrow-right"></i></a></section>
+<section class="section-heading mb-3"><div><span class="eyebrow eyebrow-soft">刚刚上新</span><h2>新鲜好物，先到先得</h2></div><a href="{% url 'item_list' %}" class="text-link">浏览更多 <i class="bi bi-arrow-right" aria-hidden="true"></i></a></section>
 <div class="row g-4">
     {% for item in recent_items %}
     <div class="col-sm-6 col-xl-3">{% include 'listings/_item_card.html' with item=item %}</div>

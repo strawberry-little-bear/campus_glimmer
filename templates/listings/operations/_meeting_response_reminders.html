@@ -7,7 +7,7 @@ meeting_response_reminder_effect，模板不另算分母，也不按用户展示
         <div><span class="eyebrow eyebrow-soft">Response observation</span><h2>交付安排提醒触达与回应</h2></div>
         <span class="ops-panel-hint">每一条发送台账一个样本 · 固定观察 {{ meeting_response_reminder_effect.window_hours }} 小时</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-envelope-check me-1"></i>{{ meeting_response_reminder_effect.sample_note }}这里同时观察通知阅读和同一提议回合里的后续动作，<strong>等待中的样本不会被当成提醒失败</strong>。</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-envelope-check me-1" aria-hidden="true"></i>{{ meeting_response_reminder_effect.sample_note }}这里同时观察通知阅读和同一提议回合里的后续动作，<strong>等待中的样本不会被当成提醒失败</strong>。</p>
 
     {% if not meeting_response_reminder_effect.has_data %}
     <div class="empty-inline">{{ meeting_response_reminder_effect.summary }}</div>
@@ -28,7 +28,7 @@ meeting_response_reminder_effect，模板不另算分母，也不按用户展示
         {% for option in meeting_response_reminder_effect.review_filter_options %}
         <a href="{% url 'operations_dashboard' %}?days={{ meeting_response_reminder_effect.period_days }}&amp;review_status={{ option.key }}#ops-meeting-reminders" class="btn btn-sm {% if option.selected %}btn-dark{% else %}btn-outline-secondary{% endif %}"{% if option.selected %} aria-current="page"{% endif %}>{{ option.label }} <span class="badge {% if option.selected %}text-bg-light{% else %}text-bg-secondary{% endif %}">{{ option.count }}</span></a>
         {% endfor %}
-        <a href="{% url 'operations_dashboard_export' %}?days={{ meeting_response_reminder_effect.period_days }}&amp;review_status={{ meeting_response_reminder_effect.review_status }}" class="btn btn-sm btn-outline-primary ms-sm-auto"><i class="bi bi-download me-1"></i>导出当前筛选完整 CSV</a>
+        <a href="{% url 'operations_dashboard_export' %}?days={{ meeting_response_reminder_effect.period_days }}&amp;review_status={{ meeting_response_reminder_effect.review_status }}" class="btn btn-sm btn-outline-primary ms-sm-auto"><i class="bi bi-download me-1" aria-hidden="true"></i>导出当前筛选完整 CSV</a>
     </div>
     <p class="small text-muted mb-3">未核对 {{ meeting_response_reminder_effect.pending_review_unreviewed_count }} · 已核对 {{ meeting_response_reminder_effect.pending_review_reviewed_count }} · 继续等待 {{ meeting_response_reminder_effect.pending_review_waiting_count }} · 已处理 {{ meeting_response_reminder_effect.pending_review_resolved_count }} · 数据异常 {{ meeting_response_reminder_effect.pending_review_data_issue_count }} · 无需跟进 {{ meeting_response_reminder_effect.pending_review_no_followup_count }}<br>到期复查 {{ meeting_response_reminder_effect.pending_review_due_count }} · 历史未排期 {{ meeting_response_reminder_effect.pending_review_unscheduled_follow_up_count }} · 已安排复查 {{ meeting_response_reminder_effect.pending_review_scheduled_follow_up_count }} · 复查已关闭 {{ meeting_response_reminder_effect.pending_review_closed_follow_up_count }}</p>
     {% if meeting_response_reminder_effect.pending_review_due_count %}
@@ -270,8 +270,8 @@ meeting_response_reminder_effect，模板不另算分母，也不按用户展示
     {% endif %}
 
     <div class="ops-footer-note text-start mt-3">
-        <p class="mb-1"><i class="bi bi-info-circle me-1"></i>{{ meeting_response_reminder_effect.summary }}</p>
-        <p class="mb-1"><i class="bi bi-database me-1"></i>{{ meeting_response_reminder_effect.source_note }}</p>
-        <p class="mb-0"><i class="bi bi-shield-check me-1"></i>{{ meeting_response_reminder_effect.causality_note }}</p>
+        <p class="mb-1"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ meeting_response_reminder_effect.summary }}</p>
+        <p class="mb-1"><i class="bi bi-database me-1" aria-hidden="true"></i>{{ meeting_response_reminder_effect.source_note }}</p>
+        <p class="mb-0"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>{{ meeting_response_reminder_effect.causality_note }}</p>
     </div>
 </section>

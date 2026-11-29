@@ -10,27 +10,27 @@
         <p class="text-muted mb-0">先处理超时、高风险和待申诉记录，再回看已处置内容。分级只决定复核节奏，不替代人工结论。</p>
     </div>
     <div class="moderation-header-actions">
-        <a class="btn btn-outline-primary" href="{% url 'governance_workbench' %}"><i class="bi bi-shield-check me-1"></i>治理工作台</a>
-        <a class="btn btn-outline-secondary" href="{% url 'operations_dashboard' %}"><i class="bi bi-bar-chart-line me-1"></i>运营看板</a>
+        <a class="btn btn-outline-primary" href="{% url 'governance_workbench' %}"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>治理工作台</a>
+        <a class="btn btn-outline-secondary" href="{% url 'operations_dashboard' %}"><i class="bi bi-bar-chart-line me-1" aria-hidden="true"></i>运营看板</a>
     </div>
 </div>
 
 <section class="moderation-command" aria-label="审核概况">
     <div class="moderation-priority-grid">
         <a class="moderation-priority-card is-primary" href="?status=pending" aria-label="查看全部待复核记录">
-            <span class="moderation-priority-icon"><i class="bi bi-shield-exclamation"></i></span>
+            <span class="moderation-priority-icon"><i class="bi bi-shield-exclamation" aria-hidden="true"></i></span>
             <span class="moderation-priority-copy"><small>待复核</small><strong>{{ moderation_pending_count }}</strong><span>按申诉、分级与风险分排序</span></span>
         </a>
         <a class="moderation-priority-card is-danger" href="?status=pending&amp;risk=high" aria-label="查看高风险待复核记录">
-            <span class="moderation-priority-icon"><i class="bi bi-fire"></i></span>
+            <span class="moderation-priority-icon"><i class="bi bi-fire" aria-hidden="true"></i></span>
             <span class="moderation-priority-copy"><small>高风险待复核</small><strong>{{ moderation_pending_high_count }}</strong><span>优先核对交易与联系方式线索</span></span>
         </a>
         <a class="moderation-priority-card is-warm" href="?status=all&amp;appeal=pending" aria-label="查看待处理申诉">
-            <span class="moderation-priority-icon"><i class="bi bi-chat-square-text"></i></span>
+            <span class="moderation-priority-icon"><i class="bi bi-chat-square-text" aria-hidden="true"></i></span>
             <span class="moderation-priority-copy"><small>待处理申诉</small><strong>{{ moderation_appeal_pending_count }}</strong><span>{{ moderation_appeal_resolved_count }} 条已完成复核</span></span>
         </a>
         <a class="moderation-priority-card is-muted" href="?status=pending&amp;release=missing_material" aria-label="查看缺少恢复材料的待复核记录">
-            <span class="moderation-priority-icon"><i class="bi bi-link-45deg"></i></span>
+            <span class="moderation-priority-icon"><i class="bi bi-link-45deg" aria-hidden="true"></i></span>
             <span class="moderation-priority-copy"><small>待复核缺材料</small><strong>{{ moderation_missing_material_count }}</strong><span>放行前需要补齐作者或接收方</span></span>
         </a>
     </div>
@@ -38,7 +38,7 @@
     <aside class="moderation-sla-board" aria-labelledby="moderation-sla-title">
         <div class="moderation-sla-heading">
             <div><span>复核时限</span><small id="moderation-sla-title">超时记录优先显示</small></div>
-            <i class="bi bi-stopwatch"></i>
+            <i class="bi bi-stopwatch" aria-hidden="true"></i>
         </div>
         <div class="moderation-sla-list">
             <div class="moderation-sla-row is-critical">
@@ -61,16 +61,16 @@
 </section>
 
 <div class="moderation-secondary-strip" aria-label="历史审核概况">
-    <span class="moderation-secondary-item"><i class="bi bi-inbox"></i>累计拦截 <strong>{{ moderation_total_count }}</strong></span>
-    <span class="moderation-secondary-item is-good"><i class="bi bi-arrow-counterclockwise"></i>误判已恢复 <strong>{{ moderation_released_count }}</strong></span>
-    <span class="moderation-secondary-item is-warning"><i class="bi bi-exclamation-triangle"></i>误判未恢复 <strong>{{ moderation_unreleased_count }}</strong></span>
-    <span class="moderation-secondary-item"><i class="bi bi-check2-circle"></i>申诉已处理 <strong>{{ moderation_appeal_resolved_count }}</strong></span>
+    <span class="moderation-secondary-item"><i class="bi bi-inbox" aria-hidden="true"></i>累计拦截 <strong>{{ moderation_total_count }}</strong></span>
+    <span class="moderation-secondary-item is-good"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>误判已恢复 <strong>{{ moderation_released_count }}</strong></span>
+    <span class="moderation-secondary-item is-warning"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>误判未恢复 <strong>{{ moderation_unreleased_count }}</strong></span>
+    <span class="moderation-secondary-item"><i class="bi bi-check2-circle" aria-hidden="true"></i>申诉已处理 <strong>{{ moderation_appeal_resolved_count }}</strong></span>
 </div>
 
 <section class="content-card moderation-filter-card" aria-labelledby="moderation-filter-title">
     <div class="moderation-filter-heading">
         <div><strong id="moderation-filter-title">筛选审核记录</strong><span>当前显示 {{ moderation_filtered_count }} 条{% if moderation_active_filter_count %} · 已启用 {{ moderation_active_filter_count }} 个条件{% endif %}</span></div>
-        {% if moderation_active_filter_count %}<a class="moderation-filter-reset" href="{% url 'moderation_queue' %}"><i class="bi bi-arrow-counterclockwise me-1"></i>清除筛选</a>{% endif %}
+        {% if moderation_active_filter_count %}<a class="moderation-filter-reset" href="{% url 'moderation_queue' %}"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>清除筛选</a>{% endif %}
     </div>
     <form method="get" class="moderation-filter-form" role="search">
         <div class="moderation-filter-primary">
@@ -87,7 +87,7 @@
                 <span>内容渠道</span>
                 <select name="channel" class="form-select form-select-sm">{% for value, label in moderation_channel_options %}<option value="{{ value }}" {% if moderation_channel_filter == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
             </label>
-            <button class="btn btn-primary moderation-filter-submit" type="submit"><i class="bi bi-funnel me-1"></i>应用筛选</button>
+            <button class="btn btn-primary moderation-filter-submit" type="submit"><i class="bi bi-funnel me-1" aria-hidden="true"></i>应用筛选</button>
         </div>
         <div class="moderation-filter-grid">
             <label class="moderation-filter-field">
@@ -147,7 +147,7 @@
                 <span class="mod-event-head-time">{{ event.created_at|date:'Y-m-d H:i' }}</span>
             </div>
             <div class="mod-event-body">
-                <div class="mod-event-content">{{ event.content }}<span class="mod-event-rule"><i class="bi bi-fingerprint me-1"></i>命中规则：{{ event.matched_terms }}</span></div>
+                <div class="mod-event-content">{{ event.content }}<span class="mod-event-rule"><i class="bi bi-fingerprint me-1" aria-hidden="true"></i>命中规则：{{ event.matched_terms }}</span></div>
                 {% if event.item %}<div class="mod-event-item-link small text-muted">关联商品：<a href="{% url 'item_detail' event.item.id %}">{{ event.item.title }}</a></div>{% endif %}
                 {% if event.appeal %}
                 <div class="mod-event-appeal">
@@ -168,13 +168,13 @@
             </div>
             {% if event.status == 'pending' %}
             <div class="mod-event-actions">
-                <form method="post" action="{% url 'review_moderation_event' event.id %}">{% csrf_token %}<input type="hidden" name="decision" value="confirmed"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-x-octagon me-1"></i>确认违规</button></form>
-                <form method="post" action="{% url 'review_moderation_event' event.id %}">{% csrf_token %}<input type="hidden" name="decision" value="dismissed"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-sm btn-outline-success" type="submit"><i class="bi bi-check2-circle me-1"></i>误判放行</button></form>
+                <form method="post" action="{% url 'review_moderation_event' event.id %}">{% csrf_token %}<input type="hidden" name="decision" value="confirmed"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-x-octagon me-1" aria-hidden="true"></i>确认违规</button></form>
+                <form method="post" action="{% url 'review_moderation_event' event.id %}">{% csrf_token %}<input type="hidden" name="decision" value="dismissed"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-sm btn-outline-success" type="submit"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>误判放行</button></form>
             </div>
             {% else %}<div class="mod-event-reviewed">复核人：{{ event.reviewed_by.username|default:'—' }} · {{ event.reviewed_at|date:'Y-m-d H:i' }}</div>{% endif %}
         </article>
         {% empty %}
-        <div class="empty-state py-5"><i class="bi bi-shield-check display-6 d-block mb-3"></i><h2 class="h3">当前筛选下没有审核记录</h2><p>换个筛选条件，或者去运营看板看看整体拦截趋势。</p></div>
+        <div class="empty-state py-5"><i class="bi bi-shield-check display-6 d-block mb-3" aria-hidden="true"></i><h2 class="h3">当前筛选下没有审核记录</h2><p>换个筛选条件，或者去运营看板看看整体拦截趋势。</p></div>
         {% endfor %}
     </div>
     {% if page_obj.paginator.num_pages > 1 %}
@@ -183,7 +183,7 @@
             {% if page_obj.has_previous %}
             <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if moderation_filter_query %}&amp;{{ moderation_filter_query }}{% endif %}" aria-label="上一页"><i class="bi bi-chevron-left" aria-hidden="true"></i></a></li>
             {% else %}
-            <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-left"></i></span></li>
+            <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-left" aria-hidden="true"></i></span></li>
             {% endif %}
             {% for num in page_numbers %}
                 {% if num %}
@@ -201,7 +201,7 @@
             {% if page_obj.has_next %}
             <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}{% if moderation_filter_query %}&amp;{{ moderation_filter_query }}{% endif %}" aria-label="下一页"><i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
             {% else %}
-            <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-right"></i></span></li>
+            <li class="page-item disabled"><span class="page-link" aria-hidden="true"><i class="bi bi-chevron-right" aria-hidden="true"></i></span></li>
             {% endif %}
         </ul>
     </nav>

@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Lost &amp; found matched outcome</span><h2>失物招领确认匹配之后，记录停在哪一种终局里</h2></div>
         <span class="ops-panel-hint">成功结局自己的收尾路径，第一次被运营读到</span>
     </div>
-    <p class="lost-found-outcome-note mb-3"><i class="bi bi-archive me-1"></i>失物招领的成功结局是「确认匹配」。<code>review_lost_found_lead</code> 的 <code>accept</code> 分支一次做四件事：把线索置为 <code>accepted</code>、把记录置为 <code>matched</code>、把关联的那条记录也置为 <code>matched</code> 并互填 <code>matched_post</code>、把同一条记录下其余 <code>pending</code> 的线索批量清成 <code>rejected</code>。做完这四件事，<strong>这条记录的状态就再也没有被任何一行代码读过</strong>——而 <code>matched</code> 在站内是一个单向门：关闭要求 <code>active</code>，过期任务只扫 <code>active</code>，编辑只把 <code>expired</code> 救回 <code>active</code>。一条截止时间早就过了的记录，会一直挂在 <code>matched</code> 上：公开列表看不见它，发布者的「我的失物招领」看得见它，却关不掉。<code>lost_found_lead_quality</code> 报的是「有多少条记录走到了这里」，本模块报的是「走到这里之后，这些记录现在是什么样子」。</p>
+    <p class="lost-found-outcome-note mb-3"><i class="bi bi-archive me-1" aria-hidden="true"></i>失物招领的成功结局是「确认匹配」。<code>review_lost_found_lead</code> 的 <code>accept</code> 分支一次做四件事：把线索置为 <code>accepted</code>、把记录置为 <code>matched</code>、把关联的那条记录也置为 <code>matched</code> 并互填 <code>matched_post</code>、把同一条记录下其余 <code>pending</code> 的线索批量清成 <code>rejected</code>。做完这四件事，<strong>这条记录的状态就再也没有被任何一行代码读过</strong>——而 <code>matched</code> 在站内是一个单向门：关闭要求 <code>active</code>，过期任务只扫 <code>active</code>，编辑只把 <code>expired</code> 救回 <code>active</code>。一条截止时间早就过了的记录，会一直挂在 <code>matched</code> 上：公开列表看不见它，发布者的「我的失物招领」看得见它，却关不掉。<code>lost_found_lead_quality</code> 报的是「有多少条记录走到了这里」，本模块报的是「走到这里之后，这些记录现在是什么样子」。</p>
     {% if not lost_found_matched_outcome.has_data %}
     <div class="empty-inline">{{ lost_found_matched_outcome.summary }}</div>
     {% else %}
@@ -106,12 +106,12 @@
             </tbody>
         </table>
         {% if lost_found_matched_outcome.list.row_total > lost_found_matched_outcome.list.row_limit %}
-        <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>清单最多列 {{ lost_found_matched_outcome.list.row_limit }} 条，当前共 {{ lost_found_matched_outcome.list.row_total }} 条，完整的在导出里。</p>
+        <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>清单最多列 {{ lost_found_matched_outcome.list.row_limit }} 条，当前共 {{ lost_found_matched_outcome.list.row_total }} 条，完整的在导出里。</p>
         {% endif %}
         <p class="small text-muted mt-2 mb-0">按过期多久降序，<strong>最该核实的排最前</strong>。清单是给「现在去核实」用的，不是给归档用的。<strong>记录编号可以报，它是数字不是身份</strong>；标题和发布者都不报——谁在什么时候确认了哪条失物招领是用户的私事，做成一份清单，失物招领就变成了公开表态。</p>
     </div>
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-archive me-1"></i>本模块只报告，<strong>不改写任何一条记录、任何一条线索、任何一份反馈</strong>：不替任何人关闭一条 <code>matched</code> 记录、不清空 <code>matched_post</code>、不重发通知、不把统计写回任何记录。真正该改的是收尾路径本身——而那是需求，不是统计。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-archive me-1" aria-hidden="true"></i>本模块只报告，<strong>不改写任何一条记录、任何一条线索、任何一份反馈</strong>：不替任何人关闭一条 <code>matched</code> 记录、不清空 <code>matched_post</code>、不重发通知、不把统计写回任何记录。真正该改的是收尾路径本身——而那是需求，不是统计。</div>
     {% endif %}
 </section>
 <section class="content-card ops-panel mb-4 lost-found-report-quality-panel">
@@ -119,7 +119,7 @@
         <div><span class="eyebrow eyebrow-soft">Lost &amp; found report quality</span><h2>失物招领举报处理质量，第一次被运营读到</h2></div>
         <span class="ops-panel-hint">提交、处理与当前积压分成三条时间线</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-shield-exclamation me-1"></i>失物招领是站内唯一一个要求陌生人凭一段描述交出物品的地方，所以它有自己独立的举报目标 <code>LostFoundReport</code>——不是商品举报加一个可空外键。提交按 <code>created_at</code> 归期，处理按 <code>reviewed_at</code> 归期，待处理举报没有处理时刻，按当前时刻单独报等待年龄，不混进任何处理时长分布。</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-shield-exclamation me-1" aria-hidden="true"></i>失物招领是站内唯一一个要求陌生人凭一段描述交出物品的地方，所以它有自己独立的举报目标 <code>LostFoundReport</code>——不是商品举报加一个可空外键。提交按 <code>created_at</code> 归期，处理按 <code>reviewed_at</code> 归期，待处理举报没有处理时刻，按当前时刻单独报等待年龄，不混进任何处理时长分布。</p>
     {% if not lost_found_report_quality.has_data %}
     <div class="empty-inline">{{ lost_found_report_quality.summary }}</div>
     {% else %}
@@ -234,11 +234,11 @@
                 </table>
             </div>
             {% if lost_found_report_quality.pending.row_total > lost_found_report_quality.pending.row_limit %}
-            <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>待处理举报共 {{ lost_found_report_quality.pending.row_total }} 条，以上只列最久的 {{ lost_found_report_quality.pending.row_limit }} 条，完整的在导出里。</p>
+            <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>待处理举报共 {{ lost_found_report_quality.pending.row_total }} 条，以上只列最久的 {{ lost_found_report_quality.pending.row_limit }} 条，完整的在导出里。</p>
             {% endif %}
             <p class="small text-muted mt-2 mb-0">按等待时长降序，<strong>最该核实的排最前</strong>。<strong>举报编号可以报，它是数字不是身份</strong>；举报人和被举报记录的标题都不报——谁在什么时候举报了哪条失物招领是用户的私事。</p>
         </div>
     </div>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-lock me-2"></i>本面板只报告：不改状态、不发通知、不关记录、不读补充说明和审核备注的任何一个字符，只数长度；不展示用户名和被举报记录的标题。<strong>「只有一条写入路径」是后台用 readonly_fields 守下来的</strong>——后台改不了状态，只有运营页面的表单能写，哪天「处理完了却没收到通知」出现非 0，先查有没有人为脚本放开过字段。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-lock me-2" aria-hidden="true"></i>本面板只报告：不改状态、不发通知、不关记录、不读补充说明和审核备注的任何一个字符，只数长度；不展示用户名和被举报记录的标题。<strong>「只有一条写入路径」是后台用 readonly_fields 守下来的</strong>——后台改不了状态，只有运营页面的表单能写，哪天「处理完了却没收到通知」出现非 0，先查有没有人为脚本放开过字段。</div>
     {% endif %}
 </section>

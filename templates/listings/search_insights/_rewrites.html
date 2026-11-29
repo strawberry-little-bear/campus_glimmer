@@ -1,6 +1,6 @@
 <section class="content-card ops-panel mb-4 rewrite-candidate-panel">
     <div class="ops-panel-heading"><div><span class="eyebrow eyebrow-soft">Query rewrites</span><h2>搜索同义词候选</h2></div><span class="ops-panel-hint">来自同一用户 30 分钟内的相邻搜索</span></div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-arrow-left-right me-1"></i>学生在搜不到结果后会本能地换个说法再试一次。把同一用户"先搜 A 无结果、紧接着搜 B 有结果"的相邻记录聚合起来，就能看出大家默认把哪些词当成一回事——这些候选需要人工确认后才会成为同义词。</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-arrow-left-right me-1" aria-hidden="true"></i>学生在搜不到结果后会本能地换个说法再试一次。把同一用户"先搜 A 无结果、紧接着搜 B 有结果"的相邻记录聚合起来，就能看出大家默认把哪些词当成一回事——这些候选需要人工确认后才会成为同义词。</p>
     <div class="rewrite-candidate-summary">
         <div><span>候选词对</span><strong>{{ rewrite_candidates.summary.candidate_count }}</strong><small>出现次数达到阈值</small></div>
         <div class="rewrite-candidate-warning"><span>较强证据</span><strong>{{ rewrite_candidates.summary.strong_count }}</strong><small>出现 3 次以上</small></div>
@@ -18,18 +18,18 @@
             <td>{{ row.user_count }}<small class="d-block text-muted">人</small></td>
             <td><span class="rewrite-candidate-confidence" data-level="{% if row.occurrences >= 3 %}strong{% else %}weak{% endif %}">{{ row.confidence }}</span></td>
             <td>{{ row.last_seen|date:"Y-m-d H:i" }}</td>
-            <td class="rewrite-candidate-actions"><a class="btn btn-outline-success btn-sm" href="{% url 'admin:listings_searchsynonym_add' %}?keyword={{ row.source|urlencode }}&amp;synonym={{ row.target|urlencode }}"><i class="bi bi-check2 me-1"></i>确认并启用</a>
+            <td class="rewrite-candidate-actions"><a class="btn btn-outline-success btn-sm" href="{% url 'admin:listings_searchsynonym_add' %}?keyword={{ row.source|urlencode }}&amp;synonym={{ row.target|urlencode }}"><i class="bi bi-check2 me-1" aria-hidden="true"></i>确认并启用</a>
                 <form method="post" action="{% url 'reject_rewrite_candidate' %}" class="rewrite-reject-form">{% csrf_token %}
                     <input type="hidden" name="source" value="{{ row.source }}">
                     <input type="hidden" name="target" value="{{ row.target }}">
                     <select name="reason" class="form-select form-select-sm" aria-label="否决原因">
                         {% for code, label in rejection_reasons %}<option value="{{ code }}">{{ label }}</option>{% endfor %}
                     </select>
-                    <button class="btn btn-outline-secondary btn-sm" type="submit"><i class="bi bi-x-lg me-1"></i>否决</button>
+                    <button class="btn btn-outline-secondary btn-sm" type="submit"><i class="bi bi-x-lg me-1" aria-hidden="true"></i>否决</button>
                 </form></td>
         </tr>
         {% endfor %}</tbody></table></div>
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>候选只提议、不自动生效：同义词会改变此后每一次搜索的结果范围，配错会让搜索悄悄变差，所以每一条都由运营在后台确认后写入。</p>
-    <p class="rewrite-candidate-footnote"><i class="bi bi-x-circle me-1"></i>不认同的候选也可以直接否决：否决会连同出现次数一起记下来，进入下面的「候选否决分析」，但不会扩大任何搜索的结果范围。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>候选只提议、不自动生效：同义词会改变此后每一次搜索的结果范围，配错会让搜索悄悄变差，所以每一条都由运营在后台确认后写入。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-x-circle me-1" aria-hidden="true"></i>不认同的候选也可以直接否决：否决会连同出现次数一起记下来，进入下面的「候选否决分析」，但不会扩大任何搜索的结果范围。</p>
     {% else %}<div class="empty-inline">当前周期内没有出现重复的改口行为。等更多学生用起来，或把统计周期放长一些再看看。</div>{% endif %}
 </section>

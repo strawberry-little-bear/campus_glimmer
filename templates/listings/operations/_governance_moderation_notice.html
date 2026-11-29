@@ -6,7 +6,7 @@
             <div><span class="eyebrow eyebrow-soft">Moderation notice preference</span><h2>内容审核结果通知：开关、触达与沉默</h2></div>
             <span class="ops-panel-hint">按复核结论拆触达与已读率，偏好只报四格人数</span>
         </div>
-        <p class="search-rhythm-note mb-3"><i class="bi bi-bell-slash me-1"></i><code>moderation_update</code>（内容审核结果）是站内 24 种通知里<strong>唯一一条平台自己说话</strong>的通知：其余 23 种讲的都是人和人之间的事——有人预约了你的商品、有人申请了你的免费商品、有人给你发了私信，只有这一种，判你违规、然后通知你的，是平台自己。它走 <code>chat_messages/views.py:442</code> 的 <code>create_notification</code>，站内信之外<strong>没有第二条路径</strong>。而这个开关的读取路径此前只有两处：<code>forms.py:40</code> 的表单字段和 <code>notifications.py:66</code> 的 <code>getattr(preference, kind, True)</code>。<strong>一个开关被表单收集、被写入路径读取，从来没被统计过。</strong>四个通知模块都在读 <code>Notification</code> 表，没有一个读过 <code>NotificationPreference</code> 的一行值；<code>moderation_rule_quality</code> 的终点是 <code>ModerationEvent.status</code>。<strong>复核结论发出去之后，接收端发生了什么，五个模块一处都没接上。</strong></p>
+        <p class="search-rhythm-note mb-3"><i class="bi bi-bell-slash me-1" aria-hidden="true"></i><code>moderation_update</code>（内容审核结果）是站内 24 种通知里<strong>唯一一条平台自己说话</strong>的通知：其余 23 种讲的都是人和人之间的事——有人预约了你的商品、有人申请了你的免费商品、有人给你发了私信，只有这一种，判你违规、然后通知你的，是平台自己。它走 <code>chat_messages/views.py:442</code> 的 <code>create_notification</code>，站内信之外<strong>没有第二条路径</strong>。而这个开关的读取路径此前只有两处：<code>forms.py:40</code> 的表单字段和 <code>notifications.py:66</code> 的 <code>getattr(preference, kind, True)</code>。<strong>一个开关被表单收集、被写入路径读取，从来没被统计过。</strong>四个通知模块都在读 <code>Notification</code> 表，没有一个读过 <code>NotificationPreference</code> 的一行值；<code>moderation_rule_quality</code> 的终点是 <code>ModerationEvent.status</code>。<strong>复核结论发出去之后，接收端发生了什么，五个模块一处都没接上。</strong></p>
         {% if not moderation_notice_preference.has_data %}
         <div class="empty-inline">当前周期没有被复核完的内容审核记录。复核还没发生，谈不上通知发没发——这些数都不存在，不是零。</div>
         {% else %}
@@ -102,7 +102,7 @@
             </div>
         </div>
         {% endif %}
-        <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-lock me-1"></i>这里只报告：不加迁移、不加字段、不改 <code>create_notification</code>、不改复核写入路径、不给任何人自动打开开关。<code>create_notification</code> 那句静默的 <code>return None</code> 正是本模块要观测的对象，改掉它，观测对象就没了。一个字符的自由文本都不读：<code>ModerationEvent.content</code> 是被拦截的原文，<code>Notification.title</code> / <code>message</code> 是发给用户的话，三处都可能写着电话、微信、楼栋号。不重复 <code>notification_kind_coverage</code> 的版图（那个报选择项与表单字段的差集，这个报值本身）、不重复 <code>notification_response</code> 的时效（只报已读率这一项）、不重复 <code>moderation_rule_quality</code> 的规则质量（那个的终点是 <code>status</code>，这个从 <code>status</code> 往后接一步）。</div>
+        <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i>这里只报告：不加迁移、不加字段、不改 <code>create_notification</code>、不改复核写入路径、不给任何人自动打开开关。<code>create_notification</code> 那句静默的 <code>return None</code> 正是本模块要观测的对象，改掉它，观测对象就没了。一个字符的自由文本都不读：<code>ModerationEvent.content</code> 是被拦截的原文，<code>Notification.title</code> / <code>message</code> 是发给用户的话，三处都可能写着电话、微信、楼栋号。不重复 <code>notification_kind_coverage</code> 的版图（那个报选择项与表单字段的差集，这个报值本身）、不重复 <code>notification_response</code> 的时效（只报已读率这一项）、不重复 <code>moderation_rule_quality</code> 的规则质量（那个的终点是 <code>status</code>，这个从 <code>status</code> 往后接一步）。</div>
         {% if not moderation_notice_preference.outcome.reviewed_count %}
         <div class="empty-inline mt-2">{{ moderation_notice_preference.summary }}</div>
         {% endif %}

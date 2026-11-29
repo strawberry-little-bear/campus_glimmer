@@ -17,7 +17,7 @@
     {% if order_stage_flow.bottleneck %}
     <div class="order-stage-bottleneck mt-3">
         <div class="order-stage-bottleneck-heading">
-            <i class="bi bi-signpost-split me-1"></i>
+            <i class="bi bi-signpost-split me-1" aria-hidden="true"></i>
             <strong>当前瓶颈：{{ order_stage_flow.bottleneck.label }}</strong>
             <span>中位耗时 {{ order_stage_flow.bottleneck.median_label }} · 样本 {{ order_stage_flow.bottleneck.sample_size }} 笔</span>
         </div>
@@ -80,12 +80,12 @@
         <div class="order-stage-block-heading"><strong>运营建议</strong><span>基于本周期实测阶段耗时生成</span></div>
         <ul>
             {% for recommendation in order_stage_flow.recommendations %}
-            <li><i class="bi bi-lightbulb me-1"></i>{{ recommendation }}</li>
+            <li><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>{{ recommendation }}</li>
             {% endfor %}
         </ul>
     </div>
     {% else %}<div class="empty-inline mt-3">当前周期还没有交易订单，产生第一笔预约后这里会开始拆分阶段耗时。</div>{% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>阶段耗时按相邻两个状态流转时间相减得到；周期结束时仍未走完所属流程的订单不计入耗时，只计入「进行中」，避免把在途订单误判为超时。若某条流转记录的时间早于上一阶段，会按异常数据剔除并在建议中提示。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>阶段耗时按相邻两个状态流转时间相减得到；周期结束时仍未走完所属流程的订单不计入耗时，只计入「进行中」，避免把在途订单误判为超时。若某条流转记录的时间早于上一阶段，会按异常数据剔除并在建议中提示。</div>
 </section>
 <section class="content-card ops-panel mb-4">
     <div class="ops-panel-heading">
@@ -150,11 +150,11 @@
         <div class="supply-lifecycle-block-heading"><strong>运营建议</strong><span>仅在越过阈值时给出</span></div>
         <ul>
             {% for recommendation in supply_lifecycle.recommendations %}
-            <li><i class="bi bi-lightbulb me-1"></i>{{ recommendation }}</li>
+            <li><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>{{ recommendation }}</li>
             {% endfor %}
         </ul>
     </div>
     {% endif %}
     {% else %}<div class="empty-inline mt-3">当前没有在售商品，产生第一条上架后这里会开始统计供给侧健康度。</div>{% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>等级划分与卖家端完全一致：7 天内为新鲜期、21 天后关注放缓、45 天后视为沉底，展示截止前 3 天提醒延期。「无互动」指近 14 天没有浏览、收藏或预约记录；覆盖率只统计有在售商品的卖家，未发布过的用户不计入。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>等级划分与卖家端完全一致：7 天内为新鲜期、21 天后关注放缓、45 天后视为沉底，展示截止前 3 天提醒延期。「无互动」指近 14 天没有浏览、收藏或预约记录；覆盖率只统计有在售商品的卖家，未发布过的用户不计入。</div>
 </section>

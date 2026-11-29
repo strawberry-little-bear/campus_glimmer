@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block title %}处理交付预约异常 - 拾光校园{% endblock %}
 {% block content %}
-<div class="form-page-heading"><a href="{% url 'governance_workbench' %}" class="back-link"><i class="bi bi-arrow-left me-2"></i>返回治理工作台</a><span class="eyebrow eyebrow-soft">Trust &amp; safety</span><h1>处理交付预约异常</h1><p>{{ incident.appointment.order.item.title }} · {{ incident.get_reason_display }} · {{ incident.reported_by.username }} 提交</p></div>
+<div class="form-page-heading"><a href="{% url 'governance_workbench' %}" class="back-link"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>返回治理工作台</a><span class="eyebrow eyebrow-soft">Trust &amp; safety</span><h1>处理交付预约异常</h1><p>{{ incident.appointment.order.item.title }} · {{ incident.get_reason_display }} · {{ incident.reported_by.username }} 提交</p></div>
 <div class="row g-4">
     <div class="col-lg-7">
         <section class="content-card dispute-review-card">
@@ -14,7 +14,7 @@
             </div>
 
             <section class="meeting-negotiation-history mt-4" aria-labelledby="incident-history-heading">
-                <div class="meeting-negotiation-heading"><strong id="incident-history-heading"><i class="bi bi-clock-history me-1"></i>处理记录</strong><span>{{ incident_events|length }} 次动作</span></div>
+                <div class="meeting-negotiation-heading"><strong id="incident-history-heading"><i class="bi bi-clock-history me-1" aria-hidden="true"></i>处理记录</strong><span>{{ incident_events|length }} 次动作</span></div>
                 {% if incident_events %}
                 <ol class="meeting-event-list">
                     {% for event in incident_events %}
@@ -37,11 +37,11 @@
             <form method="post" class="mt-4 border-top pt-4">
                 {% csrf_token %}
                 <input type="hidden" name="action" value="start">
-                <button class="btn btn-outline-primary" type="submit"><i class="bi bi-play-circle me-2"></i>开始处理并通知双方</button>
+                <button class="btn btn-outline-primary" type="submit"><i class="bi bi-play-circle me-2" aria-hidden="true"></i>开始处理并通知双方</button>
                 <p class="form-text mb-0">开始处理后，双方会看到平台已经接手；你仍可继续核对材料，再给出最终结论。</p>
             </form>
             {% elif incident.status == 'reviewing' %}
-            <div class="alert alert-light border mt-4 mb-0"><i class="bi bi-hourglass-split me-2"></i>这条异常正在由{% if incident.reviewer %} {{ incident.reviewer.username }} {% else %}平台{% endif %}核实。最终结论写入后不可在前台重复处理。</div>
+            <div class="alert alert-light border mt-4 mb-0"><i class="bi bi-hourglass-split me-2" aria-hidden="true"></i>这条异常正在由{% if incident.reviewer %} {{ incident.reviewer.username }} {% else %}平台{% endif %}核实。最终结论写入后不可在前台重复处理。</div>
             {% endif %}
 
             <form method="post" class="mt-4 border-top pt-4">
@@ -49,7 +49,7 @@
                 <h2 class="h6 mb-3">处理结论</h2>
                 {% include 'includes/form_error_summary.html' %}
                 {% for field in form %}<div class="mb-3"><label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="text-danger small mt-1" id="{{ field.id_for_label }}_error">{{ field.errors|striptags }}</div>{% endif %}</div>{% endfor %}
-                <div class="form-actions"><a href="{% url 'governance_workbench' %}" class="btn btn-light">取消</a><button class="btn btn-primary" type="submit"><i class="bi bi-check2-circle me-2"></i>保存处理结果</button></div>
+                <div class="form-actions"><a href="{% url 'governance_workbench' %}" class="btn btn-light">取消</a><button class="btn btn-primary" type="submit"><i class="bi bi-check2-circle me-2" aria-hidden="true"></i>保存处理结果</button></div>
             </form>
         </section>
     </div>
@@ -62,7 +62,7 @@
                 <li>结论只依据平台已有的结构化记录，不引入线下沟通内容；</li>
                 <li>开始处理和最终结论都会保留经办动作，最终结论会同时通知提交人与涉及对方。</li>
             </ul>
-            <p class="small text-muted mb-0"><i class="bi bi-info-circle me-1"></i>该队列的处理时限为 1 天：预约异常会阻塞一次线下交付，拖延的代价比另外两类队列更高。</p>
+            <p class="small text-muted mb-0"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>该队列的处理时限为 1 天：预约异常会阻塞一次线下交付，拖延的代价比另外两类队列更高。</p>
         </section>
     </div>
 </div>

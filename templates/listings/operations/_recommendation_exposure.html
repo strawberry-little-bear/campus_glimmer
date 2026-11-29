@@ -65,10 +65,10 @@
                 </tbody>
             </table>
         </div>
-        <p class="recommendation-impression-quality-note mb-0 mt-3"><i class="bi bi-info-circle me-1"></i>{{ recommendation_impression_quality.note }}</p>
+        <p class="recommendation-impression-quality-note mb-0 mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ recommendation_impression_quality.note }}</p>
     </div>
     {% else %}<div class="empty-inline mt-3">当前周期还没有首页推荐曝光行。首页推荐卡第一次被渲染并成功写入后，这里会开始读它的落库形状。</div>{% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>本面板只读 <code>RecommendationImpression</code>：不新增渲染批次，不修改首页推荐和写入路径，不把结构形状读成推荐效果，不按用户、商品或卖家排名。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>本面板只读 <code>RecommendationImpression</code>：不新增渲染批次，不修改首页推荐和写入路径，不把结构形状读成推荐效果，不按用户、商品或卖家排名。</div>
 </section>
 
 <section class="content-card ops-panel mb-4 opportunity-impression-quality-panel">
@@ -159,11 +159,11 @@
             </table>
         </div>
         {% if opportunity_impression_quality.daily_rows_truncated %}
-        <p class="opportunity-impression-quality-note mb-0 mt-3"><i class="bi bi-info-circle me-1"></i>本窗口逐日明细超过 {{ opportunity_impression_quality.daily_row_limit }} 天，页面与 CSV 同步截断为最近 {{ opportunity_impression_quality.daily_row_limit }} 天；汇总指标仍覆盖完整回看周期。</p>
+        <p class="opportunity-impression-quality-note mb-0 mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>本窗口逐日明细超过 {{ opportunity_impression_quality.daily_row_limit }} 天，页面与 CSV 同步截断为最近 {{ opportunity_impression_quality.daily_row_limit }} 天；汇总指标仍覆盖完整回看周期。</p>
         {% endif %}
-        <p class="opportunity-impression-quality-note mb-0 mt-3"><i class="bi bi-info-circle me-1"></i>{{ opportunity_impression_quality.note }}</p>
+        <p class="opportunity-impression-quality-note mb-0 mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ opportunity_impression_quality.note }}</p>
     </div>
     {% else %}<div class="empty-inline mt-3">当前周期还没有机会流曝光行。机会流第一次渲染机会并成功写入后，这里会开始读它的落库形状。</div>{% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>本面板只读 <code>OpportunityImpression</code>：不修改机会流和写入失败策略，不输出用户名、标题、内容或目标链接，不按用户、目标或类型排名。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>本面板只读 <code>OpportunityImpression</code>：不修改机会流和写入失败策略，不输出用户名、标题、内容或目标链接，不按用户、目标或类型排名。</div>
 </section>
 

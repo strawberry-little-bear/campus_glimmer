@@ -7,7 +7,7 @@
         <h1 class="mt-2">我的内容申诉</h1>
         <p class="text-muted mb-0">这里显示被确认违规的留言和私信。每条内容只能提交一次申诉，处理后会在这里看到说明。</p>
     </div>
-    <a class="btn btn-outline-primary" href="{% url 'notification_list' %}"><i class="bi bi-bell me-1"></i>查看通知</a>
+    <a class="btn btn-outline-primary" href="{% url 'notification_list' %}"><i class="bi bi-bell me-1" aria-hidden="true"></i>查看通知</a>
 </div>
 
 <section class="content-card">
@@ -21,7 +21,7 @@
                 <span class="mod-event-head-time">{{ event.reviewed_at|date:'Y-m-d H:i' }} 复核</span>
             </div>
             <div class="mod-event-body">
-                <div class="mod-event-content">{{ event.content }}<span class="mod-event-rule"><i class="bi bi-fingerprint me-1"></i>命中规则：{{ event.matched_terms }}</span></div>
+                <div class="mod-event-content">{{ event.content }}<span class="mod-event-rule"><i class="bi bi-fingerprint me-1" aria-hidden="true"></i>命中规则：{{ event.matched_terms }}</span></div>
                 {% if event.item %}<div class="mod-event-item-link small text-muted">关联商品：<a href="{% url 'item_detail' event.item.id %}">{{ event.item.title }}</a></div>{% endif %}
 
                 {% if event.appeal %}
@@ -34,7 +34,7 @@
                     </div>
                     <p class="mod-event-appeal-statement">{{ event.appeal.statement }}</p>
                     {% if event.appeal.status == 'pending' %}
-                    <p class="small text-muted mb-0 mt-2"><i class="bi bi-hourglass-split me-1"></i>管理员会结合原始内容、命中规则和你的说明再次复核。</p>
+                    <p class="small text-muted mb-0 mt-2"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>管理员会结合原始内容、命中规则和你的说明再次复核。</p>
                     {% else %}
                     <div class="small text-muted mt-2"><strong>处理说明</strong><br>{{ event.appeal.resolution_note|linebreaksbr }}</div>
                     {% endif %}
@@ -50,14 +50,14 @@
                         </select>
                     <label for="appeal-statement-{{ event.id }}">申诉说明</label>
                         <textarea id="appeal-statement-{{ event.id }}" name="statement" rows="3" maxlength="1000" class="form-control form-control-sm mt-1" required placeholder="请补充当时的语境或你认为需要复核的原因。"></textarea>
-                    <button class="btn btn-sm btn-primary" type="submit"><i class="bi bi-send me-1"></i>提交申诉</button>
+                    <button class="btn btn-sm btn-primary" type="submit"><i class="bi bi-send me-1" aria-hidden="true"></i>提交申诉</button>
                 </form>
                 {% endif %}
             </div>
         </article>
         {% empty %}
         <div class="empty-state py-5">
-            <i class="bi bi-shield-check display-6 d-block mb-3"></i>
+            <i class="bi bi-shield-check display-6 d-block mb-3" aria-hidden="true"></i>
             <h2 class="h3">当前没有确认违规的内容记录</h2>
             <p>被确认违规的留言和私信会出现在这里，每条可以提交一次申诉。</p>
         </div>

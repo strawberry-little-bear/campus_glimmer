@@ -103,7 +103,7 @@
                 </tbody>
             </table>
         </div>
-        <p class="opportunity-dismissal-note mb-0 mt-2"><i class="bi bi-info-circle me-1"></i>忽略率的分母从这一轮起真正落库：<code>OpportunityImpression</code> 在 <code>views.opportunity_feed</code> 每次渲染时写一行，一次 <code>bulk_create</code>。它刻意<b>不设</b>（用户, 目标）唯一约束——忽略该折叠，展示不该，折叠会让分母变小、忽略率虚高。分母只数窗口内第一次被看见的（用户, 机会），分子要求该机会在窗口内至少被展示过一次；这个数仍然是<b>下界</b>，只低不高（窗口外看到、窗口内才按按钮的忽略进不了分子）。空分母报 <code>None</code> 不报 0；分母不足 {{ opportunity_dismissal_quality.metrics.min_impressions }} 条只报数字、不给方向。历史数据不回填，曝光表自上线起才开始积累。</p>
+        <p class="opportunity-dismissal-note mb-0 mt-2"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>忽略率的分母从这一轮起真正落库：<code>OpportunityImpression</code> 在 <code>views.opportunity_feed</code> 每次渲染时写一行，一次 <code>bulk_create</code>。它刻意<b>不设</b>（用户, 目标）唯一约束——忽略该折叠，展示不该，折叠会让分母变小、忽略率虚高。分母只数窗口内第一次被看见的（用户, 机会），分子要求该机会在窗口内至少被展示过一次；这个数仍然是<b>下界</b>，只低不高（窗口外看到、窗口内才按按钮的忽略进不了分子）。空分母报 <code>None</code> 不报 0；分母不足 {{ opportunity_dismissal_quality.metrics.min_impressions }} 条只报数字、不给方向。历史数据不回填，曝光表自上线起才开始积累。</p>
 
         <div class="opportunity-dismissal-block-heading mt-3"><strong>忽略率</strong><span>分母来自 <code>OpportunityImpression</code>，被看见过才进分母</span></div>
         <div class="opportunity-dismissal-summary">
@@ -130,9 +130,9 @@
                 </tbody>
             </table>
         </div>
-        <p class="opportunity-dismissal-note mb-0 mt-2"><i class="bi bi-info-circle me-1"></i>忽略率的分母从这一轮起真正落库：<code>OpportunityImpression</code> 在 <code>views.opportunity_feed</code> 每次渲染时写一行，一次 <code>bulk_create</code>。它刻意<b>不设</b>（用户, 目标）唯一约束——忽略该折叠，展示不该，折叠会让分母变小、忽略率虚高。分母只数窗口内第一次被看见的（用户, 机会），分子要求该机会在窗口内至少被展示过一次；这个数仍然是<b>下界</b>，只低不高（窗口外看到、窗口内才按按钮的忽略进不了分子）。空分母报 <code>None</code> 不报 0；分母不足 {{ opportunity_dismissal_quality.metrics.min_impressions }} 条只报数字、不给方向。历史数据不回填，曝光表自上线起才开始积累。</p>
+        <p class="opportunity-dismissal-note mb-0 mt-2"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>忽略率的分母从这一轮起真正落库：<code>OpportunityImpression</code> 在 <code>views.opportunity_feed</code> 每次渲染时写一行，一次 <code>bulk_create</code>。它刻意<b>不设</b>（用户, 目标）唯一约束——忽略该折叠，展示不该，折叠会让分母变小、忽略率虚高。分母只数窗口内第一次被看见的（用户, 机会），分子要求该机会在窗口内至少被展示过一次；这个数仍然是<b>下界</b>，只低不高（窗口外看到、窗口内才按按钮的忽略进不了分子）。空分母报 <code>None</code> 不报 0；分母不足 {{ opportunity_dismissal_quality.metrics.min_impressions }} 条只报数字、不给方向。历史数据不回填，曝光表自上线起才开始积累。</p>
 
-        <p class="opportunity-dismissal-note mb-0 mt-3"><i class="bi bi-info-circle me-1"></i>{{ opportunity_dismissal_quality.summary }}</p>
+        <p class="opportunity-dismissal-note mb-0 mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ opportunity_dismissal_quality.summary }}</p>
         {% for note in opportunity_dismissal_quality.recommendations %}
         <p class="opportunity-dismissal-note mb-0">{{ note }}</p>
         {% endfor %}
@@ -146,5 +146,5 @@
         <p class="opportunity-dismissal-note mb-0">分数在忽略时刻重算，走 <code>demand_matching._match_demand</code> 和 <code>lost_found_matching.score_lost_found_posts</code> 自己，不在运营模块里另写一套。复算取这个用户名下<b>当前在售</b>的商品或<b>活跃</b>的失物记录里分数最高的那一次匹配，还原的是「如果今天再进池，这条机会是多少分」，不是忽略那一刻的分数——用户之后可能把商品下架、降价、改了分类。</p>
     </div>
     {% else %}<div class="empty-inline mt-3">当前周期还没有人在机会流上按过「暂不展示」，机会流也没有产生过展示。用户第一次按下、或第一次看到机会流之后，这里会开始统计。</div>{% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>按理由聚合，不按用户、不按商品：按用户是排名（隐私，也不是运营射程），按商品让被忽略一万次和一次不可比。理由是打分的可解释输出，也是运营唯一能动手改的东西。两条占比相差不满 {{ opportunity_dismissal_quality.metrics.noise_points }} 个百分点视为噪声。本模块只报告，不改任何一行的 <code>expires_at</code>、不改 {{ opportunity_dismissal_quality.metrics.silence_days }} 天静默期、不动两个匹配器的任何常数、不给任何人排名。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>按理由聚合，不按用户、不按商品：按用户是排名（隐私，也不是运营射程），按商品让被忽略一万次和一次不可比。理由是打分的可解释输出，也是运营唯一能动手改的东西。两条占比相差不满 {{ opportunity_dismissal_quality.metrics.noise_points }} 个百分点视为噪声。本模块只报告，不改任何一行的 <code>expires_at</code>、不改 {{ opportunity_dismissal_quality.metrics.silence_days }} 天静默期、不动两个匹配器的任何常数、不给任何人排名。</div>
 </section>

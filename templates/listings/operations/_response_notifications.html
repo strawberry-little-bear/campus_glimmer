@@ -93,11 +93,11 @@
         <div class="notification-response-block-heading"><strong>运营建议</strong><span>基于本周期实测数据生成</span></div>
         <ul>
             {% for recommendation in notification_response.recommendations %}
-            <li><i class="bi bi-lightbulb me-1"></i>{{ recommendation }}</li>
+            <li><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>{{ recommendation }}</li>
             {% endfor %}
         </ul>
     </div>
     {% else %}<div class="empty-inline mt-3">当前周期还没有通知数据，发送第一条提醒后这里会开始统计处理时效。</div>{% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>处理时长按「标记已读时间 − 通知创建时间」计算，反映的是用户查看并处理提醒的快慢，不代表交易本身是否完成；超一周未处理视为已忽略。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>处理时长按「标记已读时间 − 通知创建时间」计算，反映的是用户查看并处理提醒的快慢，不代表交易本身是否完成；超一周未处理视为已忽略。</div>
 </section>
 

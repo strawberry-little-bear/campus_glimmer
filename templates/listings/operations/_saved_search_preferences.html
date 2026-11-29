@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Saved search limit shape</span><h2>用户自己配的「一条通知里列几件商品」</h2></div>
         <span class="ops-panel-hint">配了几条、被自己配的数字挡住多少，第一次被运营读到</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-ui-checks me-1"></i><code>max_matches_per_notice</code> 是站内唯一一个由用户亲手决定「一条通知里列几条命中商品」的字段，1 到 9，默认 3。日度和周度汇总把一个周期的命中并成一条通知，条数列得太多会刷屏，列得太少又会漏——这个字段就是用户在这个权衡里给自己选的位置。写入路径只有 <code>update_saved_search_cadence</code> 里 <code>1 &lt;= limit &lt;= 9</code> 的校验，读取路径只有 <code>saved_search_digest._clamp_limit</code>。<strong>十五处引用，全是写入、校验和展示，没有一处统计过它的形状。</strong>而 <code>hidden</code>（<code>len(matches) - len(shown)</code>）是这十五处里最该被看见的一个量：一个把条数配成 3 的用户，每周都在收到「另有 7 条未展示」——这是他知道自己配小了，还是根本没意识到这个数字可以调？</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-ui-checks me-1" aria-hidden="true"></i><code>max_matches_per_notice</code> 是站内唯一一个由用户亲手决定「一条通知里列几条命中商品」的字段，1 到 9，默认 3。日度和周度汇总把一个周期的命中并成一条通知，条数列得太多会刷屏，列得太少又会漏——这个字段就是用户在这个权衡里给自己选的位置。写入路径只有 <code>update_saved_search_cadence</code> 里 <code>1 &lt;= limit &lt;= 9</code> 的校验，读取路径只有 <code>saved_search_digest._clamp_limit</code>。<strong>十五处引用，全是写入、校验和展示，没有一处统计过它的形状。</strong>而 <code>hidden</code>（<code>len(matches) - len(shown)</code>）是这十五处里最该被看见的一个量：一个把条数配成 3 的用户，每周都在收到「另有 7 条未展示」——这是他知道自己配小了，还是根本没意识到这个数字可以调？</p>
     {% if not saved_search_limit_shape.has_data %}
     <div class="empty-inline">{{ saved_search_limit_shape.summary }}</div>
     {% endif %}
@@ -68,7 +68,7 @@
             </tbody>
         </table>
         {% if saved_search_limit_shape.truncated_row_total > saved_search_limit_shape.truncated_row_limit %}
-        <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>清单最多列 {{ saved_search_limit_shape.truncated_row_limit }} 条，完整的在导出里。</p>
+        <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>清单最多列 {{ saved_search_limit_shape.truncated_row_limit }} 条，完整的在导出里。</p>
         {% endif %}
         {% if saved_search_limit_shape.truncation.is_small_sample %}<p class="small text-muted mt-2 mb-0">缓冲命中不足 {{ saved_search_limit_shape.min_buffered_matches }} 条，截断规模只报数字、不给方向。</p>{% endif %}
         <p class="small text-muted mt-2 mb-0"><strong>只报此刻缓冲区里正在被截断的规模，不报历史规模。</strong>发送完成之后 <code>notified_at</code> 一写，那批命中是展示的还是截断的就再也分不出来了，没有任何字段留下痕迹。把当前快照当长期趋势读，是本模块最容易被误用的地方。平均被挡掉几条只对被截断过的关注求平均——命中数正好等于条数的关注压根没被截断，把它算进去会把平均值拉低。</p>
@@ -96,6 +96,6 @@
         <p class="small text-muted mt-2 mb-0">一个人选了周度汇总又在条数里填 1，看起来自相矛盾——周度本来就是把一周的命中并成一条。但这同样有合理的解释：他可能只想要一个「有动静了就告诉我一声」的信号，点进去看全部。<strong>平台没有能力区分这两种动机，所以只报形状，不把它读成「用户配错了」，更不自动去改任何人的条数。</strong>中位条数按实际生效的值算，不按库里存的配置值——存 0 的关注生效的是 3。</p>
     </div>
 
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-sliders me-1"></i><strong>这个模块只报告</strong>：不加迁移、不加字段、不改模型、不改 <code>_clamp_limit</code>、不改 <code>MAX_LISTED_MATCHES</code>（9 是发送侧的硬天花板，改它会让通知文案的长度假设失效）、不改 <code>update_saved_search_cadence</code> 的校验和保存、<strong>不自动调任何人的条数</strong>。<strong>不报条数改过几次，也不报修改时刻</strong>——<code>updated_at</code> 被同一个表单里的 <code>notify_frequency</code> 和 <code>quiet_until</code> 共用，改频率、填静默时间、清空静默都会刷新它，拿它反推「条数是什么时候改的」等于编一个数据出来。<strong>空字符串提交是「不改」而不是「改成默认值」</strong>，所以默认值 3 是一个会合点，不是一个「从没配过」的精确计数。不报取消率，也不把「配得小」读成「用户不满」——配 1 条可能恰恰是因为这个关注很吵。<strong>不按用户排名，不报任何用户名、不列任何商品名</strong>：关注名称可以报，那是用户给自己条件起的名字，不是身份；商品名不报，因为那会牵出「谁在找什么」。也不重复 <code>saved_search_latency</code> 的时延结论和 <code>saved_search_quiet_window</code> 的静默结论——三件事成因相反，不合成任何一个总分。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-sliders me-1" aria-hidden="true"></i><strong>这个模块只报告</strong>：不加迁移、不加字段、不改模型、不改 <code>_clamp_limit</code>、不改 <code>MAX_LISTED_MATCHES</code>（9 是发送侧的硬天花板，改它会让通知文案的长度假设失效）、不改 <code>update_saved_search_cadence</code> 的校验和保存、<strong>不自动调任何人的条数</strong>。<strong>不报条数改过几次，也不报修改时刻</strong>——<code>updated_at</code> 被同一个表单里的 <code>notify_frequency</code> 和 <code>quiet_until</code> 共用，改频率、填静默时间、清空静默都会刷新它，拿它反推「条数是什么时候改的」等于编一个数据出来。<strong>空字符串提交是「不改」而不是「改成默认值」</strong>，所以默认值 3 是一个会合点，不是一个「从没配过」的精确计数。不报取消率，也不把「配得小」读成「用户不满」——配 1 条可能恰恰是因为这个关注很吵。<strong>不按用户排名，不报任何用户名、不列任何商品名</strong>：关注名称可以报，那是用户给自己条件起的名字，不是身份；商品名不报，因为那会牵出「谁在找什么」。也不重复 <code>saved_search_latency</code> 的时延结论和 <code>saved_search_quiet_window</code> 的静默结论——三件事成因相反，不合成任何一个总分。</div>
     {% endif %}
 </section>

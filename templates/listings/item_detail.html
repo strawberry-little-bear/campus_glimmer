@@ -2,7 +2,7 @@
 {% load static %}
 {% block title %}{{ item.title }} · 拾光校园{% endblock %}
 {% block content %}
-<div class="mb-4"><a href="{% url 'item_list' %}" class="back-link"><i class="bi bi-arrow-left me-2"></i>返回商品集</a></div>
+<div class="mb-4"><a href="{% url 'item_list' %}" class="back-link"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>返回商品集</a></div>
 
 <div class="row g-5 detail-layout">
     <div class="col-lg-7">
@@ -25,12 +25,12 @@
             <h1>{{ item.title }}</h1>
             <div class="detail-price">{% if item.trade_mode == 'free' %}<span class="text-success">免费赠送</span>{% elif item.trade_mode == 'borrow' %}<span class="text-primary">免费借用</span>{% if item.deposit_amount %}<small class="d-block fs-6 text-muted mt-2">押金 ¥{{ item.deposit_amount|floatformat:2 }}</small>{% endif %}{% else %}¥{{ item.price|floatformat:2 }}{% endif %}</div>
             <div class="detail-tags">
-                <span><i class="bi bi-stars"></i>{{ item.condition }}</span>
-                {% if item.trade_mode == 'borrow' %}<span><i class="bi bi-calendar2-week"></i>默认借用 {{ item.borrow_days }} 天</span>{% endif %}
-                <span><i class="bi bi-person"></i>{{ item.seller.username }}</span>
-                {% if rating_summary.count %}<span class="rating-inline"><i class="bi bi-star-fill"></i>{{ rating_summary.average|floatformat:1 }}（{{ rating_summary.count }} 条评价）</span>{% endif %}
-                {% if item.location %}<span><i class="bi bi-geo-alt"></i>{{ item.location.name }}{% if item.location.building %} · {{ item.location.building }}{% endif %}</span>{% endif %}
-                {% if item.expires_at %}<span class="{% if item.is_expired %}text-danger{% else %}text-muted{% endif %}"><i class="bi bi-hourglass-split"></i>{% if item.is_expired %}展示已到期{% else %}展示至 {{ item.expires_at|date:'Y年m月d日 H:i' }}{% endif %}</span>{% endif %}
+                <span><i class="bi bi-stars" aria-hidden="true"></i>{{ item.condition }}</span>
+                {% if item.trade_mode == 'borrow' %}<span><i class="bi bi-calendar2-week" aria-hidden="true"></i>默认借用 {{ item.borrow_days }} 天</span>{% endif %}
+                <span><i class="bi bi-person" aria-hidden="true"></i>{{ item.seller.username }}</span>
+                {% if rating_summary.count %}<span class="rating-inline"><i class="bi bi-star-fill" aria-hidden="true"></i>{{ rating_summary.average|floatformat:1 }}（{{ rating_summary.count }} 条评价）</span>{% endif %}
+                {% if item.location %}<span><i class="bi bi-geo-alt" aria-hidden="true"></i>{{ item.location.name }}{% if item.location.building %} · {{ item.location.building }}{% endif %}</span>{% endif %}
+                {% if item.expires_at %}<span class="{% if item.is_expired %}text-danger{% else %}text-muted{% endif %}"><i class="bi bi-hourglass-split" aria-hidden="true"></i>{% if item.is_expired %}展示已到期{% else %}展示至 {{ item.expires_at|date:'Y年m月d日 H:i' }}{% endif %}</span>{% endif %}
             </div>
             <div class="detail-divider"></div>
             <h2 class="section-label">商品描述</h2>
@@ -40,7 +40,7 @@
             <section class="price-insight-card price-insight-{{ price_insight.tone }} mt-4" aria-label="商品价格参考">
                 <div class="price-insight-heading">
                     <div><span class="eyebrow eyebrow-soft">数据化参考</span><h3 class="mt-2 mb-1">{{ price_insight.position_label }}</h3></div>
-                    <span class="price-insight-confidence"><i class="bi bi-bar-chart-line me-1"></i>{{ price_insight.confidence_label }}</span>
+                    <span class="price-insight-confidence"><i class="bi bi-bar-chart-line me-1" aria-hidden="true"></i>{{ price_insight.confidence_label }}</span>
                 </div>
                 <p class="price-insight-detail">{{ price_insight.detail }}</p>
                 <div class="price-insight-metrics">
@@ -48,8 +48,8 @@
                     <div><small>同类中位数</small><strong>¥{{ price_insight.median_price|floatformat:2 }}</strong></div>
                     <div><small>常见区间</small><strong>¥{{ price_insight.lower_price|floatformat:2 }}～{{ price_insight.upper_price|floatformat:2 }}</strong></div>
                 </div>
-                <div class="price-insight-demand"><i class="bi bi-graph-up-arrow"></i><div><strong>{{ price_insight.demand_label }}</strong><span>{{ price_insight.demand_detail }}</span></div></div>
-                <p class="price-insight-action mb-0"><i class="bi bi-lightbulb me-1"></i>{{ price_insight.action }}</p>
+                <div class="price-insight-demand"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><div><strong>{{ price_insight.demand_label }}</strong><span>{{ price_insight.demand_detail }}</span></div></div>
+                <p class="price-insight-action mb-0"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>{{ price_insight.action }}</p>
                 <small class="price-insight-note">参考数据来自站内同类商品和公开互动记录，不代表平台定价或成交保证。</small>
             </section>
             {% endif %}
@@ -61,7 +61,7 @@
                         <span class="eyebrow eyebrow-soft">价格轨迹</span>
                         <h3 id="price-history-title" class="mt-2 mb-1">最近调价记录</h3>
                     </div>
-                    <span class="price-history-scope"><i class="bi bi-clock-history me-1"></i>{{ price_history.scope_label }}</span>
+                    <span class="price-history-scope"><i class="bi bi-clock-history me-1" aria-hidden="true"></i>{{ price_history.scope_label }}</span>
                 </div>
                 <svg class="price-history-chart" viewBox="{{ price_history.chart.view_box }}" role="img" aria-label="{{ price_history.aria_label }}" preserveAspectRatio="xMidYMid meet">
                     <polyline points="{{ price_history.chart.polyline }}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
@@ -81,15 +81,15 @@
             {% endif %}
             <div class="d-flex flex-wrap gap-2 mt-4">
                 {% if user.is_authenticated %}
-                    <form method="post" action="{% url 'toggle_favorite' item.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit" class="btn {% if is_favorite %}btn-primary{% else %}btn-outline-primary{% endif %}"><i class="bi {% if is_favorite %}bi-heart-fill{% else %}bi-heart{% endif %} me-2"></i>{% if is_favorite %}已收藏{% else %}收藏商品{% endif %}</button></form>
+                    <form method="post" action="{% url 'toggle_favorite' item.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit" class="btn {% if is_favorite %}btn-primary{% else %}btn-outline-primary{% endif %}"><i class="bi {% if is_favorite %}bi-heart-fill{% else %}bi-heart{% endif %} me-2" aria-hidden="true"></i>{% if is_favorite %}已收藏{% else %}收藏商品{% endif %}</button></form>
                     {% if user != item.seller and item.is_available_now %}
-                        {% if item.trade_mode == 'free' %}{% if pending_gift_application %}<span class="btn btn-success disabled"><i class="bi bi-check2 me-2"></i>已提交领取申请</span>{% else %}<a href="{% url 'create_order' item.id %}" class="btn btn-primary"><i class="bi bi-gift me-2"></i>申请领取</a>{% endif %}{% elif item.trade_mode == 'borrow' %}<a href="{% url 'create_order' item.id %}" class="btn btn-primary"><i class="bi bi-arrow-repeat me-2"></i>申请借用</a>{% else %}<a href="{% url 'create_order' item.id %}" class="btn btn-primary"><i class="bi bi-calendar2-check me-2"></i>预约交易</a>{% endif %}
-                        <a href="{% url 'send_message_item' item.seller.id item.id %}" class="btn btn-outline-primary"><i class="bi bi-chat-dots me-2"></i>联系卖家</a>
+                        {% if item.trade_mode == 'free' %}{% if pending_gift_application %}<span class="btn btn-success disabled"><i class="bi bi-check2 me-2" aria-hidden="true"></i>已提交领取申请</span>{% else %}<a href="{% url 'create_order' item.id %}" class="btn btn-primary"><i class="bi bi-gift me-2" aria-hidden="true"></i>申请领取</a>{% endif %}{% elif item.trade_mode == 'borrow' %}<a href="{% url 'create_order' item.id %}" class="btn btn-primary"><i class="bi bi-arrow-repeat me-2" aria-hidden="true"></i>申请借用</a>{% else %}<a href="{% url 'create_order' item.id %}" class="btn btn-primary"><i class="bi bi-calendar2-check me-2" aria-hidden="true"></i>预约交易</a>{% endif %}
+                        <a href="{% url 'send_message_item' item.seller.id item.id %}" class="btn btn-outline-primary"><i class="bi bi-chat-dots me-2" aria-hidden="true"></i>联系卖家</a>
                     {% elif user != item.seller and item.status == 'reserved' %}
-                        {% if active_order %}<a href="{% url 'order_detail' active_order.id %}" class="btn btn-outline-primary"><i class="bi bi-receipt me-2"></i>查看交易进度</a>{% endif %}
-                        <form method="post" action="{% url 'toggle_availability_watch' item.id %}"><input type="hidden" name="next" value="{{ request.get_full_path }}">{% csrf_token %}<button type="submit" class="btn {% if availability_watch %}btn-primary{% else %}btn-outline-primary{% endif %}"><i class="bi {% if availability_watch %}bi-bell-fill{% else %}bi-bell{% endif %} me-2"></i>{% if availability_watch %}已设置有货提醒{% else %}有货时提醒我{% endif %}</button></form>
+                        {% if active_order %}<a href="{% url 'order_detail' active_order.id %}" class="btn btn-outline-primary"><i class="bi bi-receipt me-2" aria-hidden="true"></i>查看交易进度</a>{% endif %}
+                        <form method="post" action="{% url 'toggle_availability_watch' item.id %}"><input type="hidden" name="next" value="{{ request.get_full_path }}">{% csrf_token %}<button type="submit" class="btn {% if availability_watch %}btn-primary{% else %}btn-outline-primary{% endif %}"><i class="bi {% if availability_watch %}bi-bell-fill{% else %}bi-bell{% endif %} me-2" aria-hidden="true"></i>{% if availability_watch %}已设置有货提醒{% else %}有货时提醒我{% endif %}</button></form>
                     {% elif user != item.seller and item.status == 'sold' %}
-                        <form method="post" action="{% url 'toggle_availability_watch' item.id %}"><input type="hidden" name="next" value="{{ request.get_full_path }}">{% csrf_token %}<button type="submit" class="btn {% if availability_watch %}btn-primary{% else %}btn-outline-primary{% endif %}"><i class="bi {% if availability_watch %}bi-bell-fill{% else %}bi-bell{% endif %} me-2"></i>{% if availability_watch %}已设置有货提醒{% else %}有货时提醒我{% endif %}</button></form>
+                        <form method="post" action="{% url 'toggle_availability_watch' item.id %}"><input type="hidden" name="next" value="{{ request.get_full_path }}">{% csrf_token %}<button type="submit" class="btn {% if availability_watch %}btn-primary{% else %}btn-outline-primary{% endif %}"><i class="bi {% if availability_watch %}bi-bell-fill{% else %}bi-bell{% endif %} me-2" aria-hidden="true"></i>{% if availability_watch %}已设置有货提醒{% else %}有货时提醒我{% endif %}</button></form>
                     {% endif %}
                 {% else %}
                     <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-primary">登录后收藏或联系卖家</a>
@@ -97,10 +97,10 @@
             </div>
 
             {% if user == item.seller %}
-            <div class="owner-actions mt-4"><span class="small text-muted">这是你发布的商品</span><div class="d-flex gap-2 mt-2"><a href="{% url 'edit_item' item.id %}" class="btn btn-sm btn-outline-secondary">编辑</a><a href="{% url 'mark_sold' item.id %}" class="btn btn-sm btn-outline-secondary">更新状态</a>{% if item.trade_mode == 'free' %}<a href="{% url 'manage_gift_applications' item.id %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-people me-1"></i>领取申请{% if pending_gift_application_count %}（{{ pending_gift_application_count }}）{% endif %}</a>{% endif %}<a href="{% url 'delete_item' item.id %}" class="btn btn-sm btn-outline-danger">删除</a></div></div>
+            <div class="owner-actions mt-4"><span class="small text-muted">这是你发布的商品</span><div class="d-flex gap-2 mt-2"><a href="{% url 'edit_item' item.id %}" class="btn btn-sm btn-outline-secondary">编辑</a><a href="{% url 'mark_sold' item.id %}" class="btn btn-sm btn-outline-secondary">更新状态</a>{% if item.trade_mode == 'free' %}<a href="{% url 'manage_gift_applications' item.id %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-people me-1" aria-hidden="true"></i>领取申请{% if pending_gift_application_count %}（{{ pending_gift_application_count }}）{% endif %}</a>{% endif %}<a href="{% url 'delete_item' item.id %}" class="btn btn-sm btn-outline-danger">删除</a></div></div>
             {% if price_history_maintenance.visible %}
             <div class="price-history-maintenance price-history-maintenance-{{ price_history_maintenance.tone }} mt-3" role="status">
-                <i class="bi bi-activity"></i>
+                <i class="bi bi-activity" aria-hidden="true"></i>
                 <div>
                     <strong>价格轨迹维护 · {{ price_history_maintenance.title }}</strong>
                     <span>{{ price_history_maintenance.summary }}</span>
@@ -108,7 +108,7 @@
             </div>
             {% endif %}
             {% elif user.is_authenticated %}
-            <div class="mt-4">{% if has_reported %}<span class="small text-muted"><i class="bi bi-check2-circle me-1"></i>你已提交过举报</span>{% else %}<a href="{% url 'report_item' item.id %}" class="small text-muted report-link"><i class="bi bi-flag me-1"></i>举报此商品</a>{% endif %}</div>
+            <div class="mt-4">{% if has_reported %}<span class="small text-muted"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>你已提交过举报</span>{% else %}<a href="{% url 'report_item' item.id %}" class="small text-muted report-link"><i class="bi bi-flag me-1" aria-hidden="true"></i>举报此商品</a>{% endif %}</div>
             {% endif %}
         </div>
     </div>
@@ -117,38 +117,38 @@
 <div class="row g-4 mt-4">
     <div class="col-lg-8">
         <section class="content-card">
-            <div class="card-section-heading"><h2><i class="bi bi-chat-square-text me-2"></i>留言讨论</h2><span>{{ item.comments.count }} 条</span></div>
+            <div class="card-section-heading"><h2><i class="bi bi-chat-square-text me-2" aria-hidden="true"></i>留言讨论</h2><span>{{ item.comments.count }} 条</span></div>
             {% for comment in item.comments.all %}
             <div class="comment-row"><img src="{{ comment.author.profile.avatar.url }}" alt="{{ comment.author.username }}" class="avatar-md" data-avatar-role="repeated-row" width="48" height="48" loading="lazy" decoding="async"><div><div class="comment-meta"><strong>{{ comment.author.username }}</strong><span>{{ comment.created_at|date:'Y-m-d H:i' }}</span></div><p>{{ comment.content }}</p></div></div>
-            {% empty %}<div class="empty-inline"><i class="bi bi-chat-square-heart"></i>还没有留言，来做第一个交流的人吧。</div>
+            {% empty %}<div class="empty-inline"><i class="bi bi-chat-square-heart" aria-hidden="true"></i>还没有留言，来做第一个交流的人吧。</div>
             {% endfor %}
             {% if user.is_authenticated %}
             <form method="post" action="{% url 'add_comment' item.id %}" class="comment-form mt-4">{% csrf_token %}<label for="id_content" class="section-label">留下你的想法</label><textarea name="content" id="id_content" class="form-control" rows="3" placeholder="礼貌交流，友好沟通～" required></textarea><button type="submit" class="btn btn-primary mt-3">发布留言</button></form>
-            {% else %}<div class="login-hint mt-4">登录后可以参与留言 <a href="{% url 'login' %}?next={{ request.path }}">去登录 <i class="bi bi-arrow-right"></i></a></div>{% endif %}
+            {% else %}<div class="login-hint mt-4">登录后可以参与留言 <a href="{% url 'login' %}?next={{ request.path }}">去登录 <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>{% endif %}
         </section>
     </div>
 
     <div class="col-lg-4">
         <section class="seller-card content-card mb-4">
             <span class="eyebrow eyebrow-soft">卖家名片</span>
-            <div class="seller-profile mt-3"><img src="{{ item.seller.profile.avatar.url }}" alt="{{ item.seller.username }}" class="avatar-lg" width="64" height="64" decoding="async"><div><h2><a href="{% url 'public_profile' item.seller.id %}" class="text-decoration-none text-reset">{{ item.seller.username }}</a> {% if seller_verification %}<span class="campus-verified-badge" title="已完成校园邮箱认证"><i class="bi bi-patch-check-fill"></i> 校园认证</span>{% endif %}</h2><small>已发布 {{ item.seller.listed_items.count }} 件商品</small></div></div>
-            {% if rating_summary.count %}<div class="seller-rating-summary mt-3"><span class="rating-stars" aria-label="平均 {{ rating_summary.average|floatformat:1 }} 星">{% for star in '12345' %}{% if forloop.counter <= rating_summary.average %}★{% else %}☆{% endif %}{% endfor %}</span><strong>{{ rating_summary.average|floatformat:1 }}</strong><span>来自 {{ rating_summary.count }} 条交易评价</span></div>{% else %}<p class="seller-rating-empty mt-3 mb-0"><i class="bi bi-star me-1"></i>暂时还没有交易评价</p>{% endif %}
+            <div class="seller-profile mt-3"><img src="{{ item.seller.profile.avatar.url }}" alt="{{ item.seller.username }}" class="avatar-lg" width="64" height="64" decoding="async"><div><h2><a href="{% url 'public_profile' item.seller.id %}" class="text-decoration-none text-reset">{{ item.seller.username }}</a> {% if seller_verification %}<span class="campus-verified-badge" title="已完成校园邮箱认证"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> 校园认证</span>{% endif %}</h2><small>已发布 {{ item.seller.listed_items.count }} 件商品</small></div></div>
+            {% if rating_summary.count %}<div class="seller-rating-summary mt-3"><span class="rating-stars" aria-label="平均 {{ rating_summary.average|floatformat:1 }} 星">{% for star in '12345' %}{% if forloop.counter <= rating_summary.average %}★{% else %}☆{% endif %}{% endfor %}</span><strong>{{ rating_summary.average|floatformat:1 }}</strong><span>来自 {{ rating_summary.count }} 条交易评价</span></div>{% else %}<p class="seller-rating-empty mt-3 mb-0"><i class="bi bi-star me-1" aria-hidden="true"></i>暂时还没有交易评价</p>{% endif %}
             <div class="seller-reputation" aria-label="卖家交易概览">
-                <div class="seller-reputation-heading"><span><i class="bi bi-shield-check me-1"></i>交易概览</span><strong>{{ seller_reputation.label }}</strong></div>
+                <div class="seller-reputation-heading"><span><i class="bi bi-shield-check me-1" aria-hidden="true"></i>交易概览</span><strong>{{ seller_reputation.label }}</strong></div>
                 <div class="seller-reputation-metrics">
                     <span><b>{{ seller_reputation.completed_orders }}</b><small>完成交易</small></span>
                     {% if seller_reputation.completion_rate is not None %}<span><b>{{ seller_reputation.completion_rate }}%</b><small>履约率</small></span>{% endif %}
                     <span><b>{{ seller_reputation.active_listings }}</b><small>在售商品</small></span>
                 </div>
-                {% if seller_reputation.badges %}<div class="seller-reputation-badges">{% for badge in seller_reputation.badges %}<span><i class="bi bi-check2-circle me-1"></i>{{ badge }}</span>{% endfor %}</div>{% endif %}
+                {% if seller_reputation.badges %}<div class="seller-reputation-badges">{% for badge in seller_reputation.badges %}<span><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>{{ badge }}</span>{% endfor %}</div>{% endif %}
             </div>
             {% if item.seller.profile.bio %}<p class="seller-bio">{{ item.seller.profile.bio }}</p>{% endif %}
-            <div class="d-flex gap-2 mt-3"><a href="{% url 'public_profile' item.seller.id %}" class="btn btn-light flex-grow-1"><i class="bi bi-person-lines-fill me-1"></i>交易档案</a>{% if user.is_authenticated and user != item.seller %}<a href="{% url 'send_message' item.seller.id %}" class="btn btn-outline-primary flex-grow-1">给卖家发消息</a>{% endif %}</div>
+            <div class="d-flex gap-2 mt-3"><a href="{% url 'public_profile' item.seller.id %}" class="btn btn-light flex-grow-1"><i class="bi bi-person-lines-fill me-1" aria-hidden="true"></i>交易档案</a>{% if user.is_authenticated and user != item.seller %}<a href="{% url 'send_message' item.seller.id %}" class="btn btn-outline-primary flex-grow-1">给卖家发消息</a>{% endif %}</div>
         </section>
 
         {% if seller_ratings %}
         <section class="content-card mb-4">
-            <div class="card-section-heading"><h2><i class="bi bi-chat-square-heart me-2"></i>最近评价</h2><span>{{ rating_summary.count }} 条</span></div>
+            <div class="card-section-heading"><h2><i class="bi bi-chat-square-heart me-2" aria-hidden="true"></i>最近评价</h2><span>{{ rating_summary.count }} 条</span></div>
             <div class="seller-review-list mt-3">
                 {% for rating in seller_ratings %}<article class="seller-review"><div class="d-flex justify-content-between gap-2"><strong>{{ rating.rater.username }}</strong><span class="rating-stars" aria-label="{{ rating.score }} 星">{% for star in '12345' %}{% if forloop.counter <= rating.score %}★{% else %}☆{% endif %}{% endfor %}</span></div>{% if rating.comment %}<p class="mb-0 mt-2">{{ rating.comment|linebreaksbr }}</p>{% else %}<p class="mb-0 mt-2 text-muted">这位同学给出了 {{ rating.score }} 星评价。</p>{% endif %}</article>{% endfor %}
             </div>

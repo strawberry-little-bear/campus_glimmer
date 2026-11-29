@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Safety acknowledgement</span><h2>交易安全卡确认到哪一步了</h2></div>
         <span class="ops-panel-hint">当前覆盖、确认节奏与待确认清单，第一次被运营读到</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-shield-check me-1"></i>安全卡确认是买家和卖家各自核对当前提醒的动作。看板在这里只回答三件事：当前版本谁已确认、从下单到双方补齐用了多久、还有哪些订单缺哪一侧。它不把确认读成平台担保，也不把没确认读成违规。</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>安全卡确认是买家和卖家各自核对当前提醒的动作。看板在这里只回答三件事：当前版本谁已确认、从下单到双方补齐用了多久、还有哪些订单缺哪一侧。它不把确认读成平台担保，也不把没确认读成违规。</p>
     {% if not transaction_safety_acknowledgement_quality.has_data %}
     <div class="empty-inline">{{ transaction_safety_acknowledgement_quality.summary }}</div>
     {% else %}
@@ -91,10 +91,10 @@
         </table>
     </div>
     {% if transaction_safety_acknowledgement_quality.pending.is_truncated %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>清单最多列 {{ transaction_safety_acknowledgement_quality.pending.row_limit }} 条，当前共 {{ transaction_safety_acknowledgement_quality.pending.total }} 笔；完整记录在后台审计页。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>清单最多列 {{ transaction_safety_acknowledgement_quality.pending.row_limit }} 条，当前共 {{ transaction_safety_acknowledgement_quality.pending.total }} 笔；完整记录在后台审计页。</p>
     {% endif %}
     <p class="small text-muted mt-2 mb-0">清单按“缺两侧优先、创建更早优先”排序，只列订单、商品、状态、缺口和年龄，不列用户名。它不是催办名单，也不自动指派负责人。</p>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>本模块只读确认记录与当前安全卡信号，不改订单、不改确认记录、不自动补确认、不发送通知、不生成告警，也不把确认率用于用户排名或自动风控。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>本模块只读确认记录与当前安全卡信号，不改订单、不改确认记录、不自动补确认、不发送通知、不生成告警，也不把确认率用于用户排名或自动风控。</div>
     {% endif %}
 </section>
 

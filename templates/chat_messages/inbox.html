@@ -11,11 +11,11 @@
             <p>把私信按会话和未读状态整理好，重要回复不会被新消息淹没。</p>
         </div>
         <div class="inbox-hero-actions">
-            <a href="{% url 'activity_center' %}" class="btn btn-light"><i class="bi bi-activity me-2"></i>站内动态</a>
+            <a href="{% url 'activity_center' %}" class="btn btn-light"><i class="bi bi-activity me-2" aria-hidden="true"></i>站内动态</a>
             {% if unread_message_count %}
             <form method="post" action="{% url 'mark_all_messages_read' %}">
                 {% csrf_token %}
-                <button type="submit" class="btn btn-primary"><i class="bi bi-check2-all me-2"></i>全部已读 <span>{{ unread_message_count }}</span></button>
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check2-all me-2" aria-hidden="true"></i>全部已读 <span>{{ unread_message_count }}</span></button>
             </form>
             {% endif %}
         </div>
@@ -23,7 +23,7 @@
 
     <form method="get" class="inbox-filter-panel" role="search">
         <div class="inbox-search-field">
-            <i class="bi bi-search"></i>
+            <i class="bi bi-search" aria-hidden="true"></i>
             <input type="search" name="q" value="{{ search_query }}" placeholder="搜索私信内容、用户或商品" aria-label="搜索私信" autocomplete="off">
         </div>
         <label class="inbox-status-field">
@@ -32,35 +32,35 @@
                 {% for value, label in message_status_options %}<option value="{{ value }}" {% if message_status_filter == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
             </select>
         </label>
-        <button type="submit" class="btn btn-primary"><i class="bi bi-sliders me-2"></i>应用筛选</button>
-        {% if search_query or message_status_filter != 'all' %}<a href="{% url 'inbox' %}" class="btn btn-light"><i class="bi bi-arrow-counterclockwise me-2"></i>重置</a>{% endif %}
+        <button type="submit" class="btn btn-primary"><i class="bi bi-sliders me-2" aria-hidden="true"></i>应用筛选</button>
+        {% if search_query or message_status_filter != 'all' %}<a href="{% url 'inbox' %}" class="btn btn-light"><i class="bi bi-arrow-counterclockwise me-2" aria-hidden="true"></i>重置</a>{% endif %}
     </form>
 
     <div class="inbox-stat-grid">
         <div class="inbox-stat-card">
-            <span class="inbox-stat-icon"><i class="bi bi-inbox"></i></span>
+            <span class="inbox-stat-icon"><i class="bi bi-inbox" aria-hidden="true"></i></span>
             <span><small>收到的私信</small><strong>{{ message_total_count }}</strong><em>全部历史消息</em></span>
         </div>
         <div class="inbox-stat-card is-unread">
-            <span class="inbox-stat-icon"><i class="bi bi-chat-dots"></i></span>
+            <span class="inbox-stat-icon"><i class="bi bi-chat-dots" aria-hidden="true"></i></span>
             <span><small>待处理未读</small><strong>{{ unread_message_count }}</strong><em>{% if unread_message_count %}等待回复或标记已读{% else %}没有积压消息{% endif %}</em></span>
         </div>
         <div class="inbox-stat-card is-conversation">
-            <span class="inbox-stat-icon"><i class="bi bi-people"></i></span>
+            <span class="inbox-stat-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
             <span><small>有未读的会话</small><strong>{{ conversation_unread_count }}</strong><em>{{ conversation_data|length }} 个活跃会话</em></span>
         </div>
     </div>
 
     <div class="inbox-result-note">
-        <span><i class="bi bi-funnel me-2"></i>当前收到 {{ message_filtered_total_count }} 条消息，其中 {{ message_filtered_unread_count }} 条未读</span>
-        {% if search_query or message_status_filter != 'all' %}<span class="inbox-filter-chip"><i class="bi bi-check2"></i>已应用筛选条件</span>{% endif %}
+        <span><i class="bi bi-funnel me-2" aria-hidden="true"></i>当前收到 {{ message_filtered_total_count }} 条消息，其中 {{ message_filtered_unread_count }} 条未读</span>
+        {% if search_query or message_status_filter != 'all' %}<span class="inbox-filter-chip"><i class="bi bi-check2" aria-hidden="true"></i>已应用筛选条件</span>{% endif %}
     </div>
 
     <div class="row g-4 align-items-start">
         <div class="col-lg-4">
             <section class="inbox-panel conversation-panel">
                 <div class="inbox-panel-head">
-                    <div><span class="eyebrow eyebrow-soft">Conversations</span><h2><i class="bi bi-people me-2"></i>我的对话</h2></div>
+                    <div><span class="eyebrow eyebrow-soft">Conversations</span><h2><i class="bi bi-people me-2" aria-hidden="true"></i>我的对话</h2></div>
                     <span class="inbox-count-pill">{{ conversation_data|length }} 个</span>
                 </div>
                 <div class="conversation-list">
@@ -77,18 +77,18 @@
                                     <time>{% if data.last_message %}{{ data.last_message.created_at|date:"m-d H:i" }}{% endif %}</time>
                                 </span>
                                 <span class="conversation-preview">{% if data.last_message %}{{ data.last_message.content|truncatechars:38 }}{% else %}还没有消息{% endif %}</span>
-                                <span class="conversation-meta"><i class="bi bi-chat-square me-1"></i>{{ data.message_count }} 条消息</span>
+                                <span class="conversation-meta"><i class="bi bi-chat-square me-1" aria-hidden="true"></i>{{ data.message_count }} 条消息</span>
                             </span>
                         </a>
                         {% if data.unread_count %}
                         <form method="post" action="{% url 'mark_conversation_read' data.user.id %}" class="conversation-read-form" title="将此会话标记为已读">
                             {% csrf_token %}
-                            <button type="submit" class="conversation-read-button" aria-label="将 {{ data.user.username }} 的会话标记为已读"><span>{{ data.unread_count }}</span><i class="bi bi-check2"></i></button>
+                            <button type="submit" class="conversation-read-button" aria-label="将 {{ data.user.username }} 的会话标记为已读"><span>{{ data.unread_count }}</span><i class="bi bi-check2" aria-hidden="true"></i></button>
                         </form>
                         {% endif %}
                     </article>
                     {% empty %}
-                    <div class="inbox-empty-state compact"><span><i class="bi bi-chat-square-dots"></i></span><strong>暂无对话</strong><p>从商品详情发起私信后，会话会出现在这里。</p><a href="{% url 'item_list' %}" class="btn btn-sm btn-outline-primary">去发现好物</a></div>
+                    <div class="inbox-empty-state compact"><span><i class="bi bi-chat-square-dots" aria-hidden="true"></i></span><strong>暂无对话</strong><p>从商品详情发起私信后，会话会出现在这里。</p><a href="{% url 'item_list' %}" class="btn btn-sm btn-outline-primary">去发现好物</a></div>
                     {% endfor %}
                 </div>
             </section>
@@ -103,8 +103,8 @@
                         <p>点击“查看对话”继续沟通；未读消息可以逐条或批量处理。</p>
                     </div>
                     <ul class="nav inbox-tabs" id="messagesTabs" role="tablist">
-                        <li class="nav-item" role="presentation"><button class="nav-link active" id="received-tab" data-bs-toggle="tab" data-bs-target="#received" type="button" role="tab"><i class="bi bi-inbox me-2"></i>收到的消息</button></li>
-                        <li class="nav-item" role="presentation"><button class="nav-link" id="sent-tab" data-bs-toggle="tab" data-bs-target="#sent" type="button" role="tab"><i class="bi bi-send me-2"></i>发出的消息</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link active" id="received-tab" data-bs-toggle="tab" data-bs-target="#received" type="button" role="tab"><i class="bi bi-inbox me-2" aria-hidden="true"></i>收到的消息</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" id="sent-tab" data-bs-toggle="tab" data-bs-target="#sent" type="button" role="tab"><i class="bi bi-send me-2" aria-hidden="true"></i>发出的消息</button></li>
                     </ul>
                 </div>
 
@@ -114,7 +114,7 @@
                             {% csrf_token %}
                             <div class="mailbox-toolbar">
                                 <label class="mailbox-select-all"><input type="checkbox" id="select-all-messages" class="form-check-input"> <span>全选未读</span></label>
-                                <button type="submit" class="btn btn-sm btn-outline-primary"><i class="bi bi-check2-square me-2"></i>标记选中为已读</button>
+                                <button type="submit" class="btn btn-sm btn-outline-primary"><i class="bi bi-check2-square me-2" aria-hidden="true"></i>标记选中为已读</button>
                             </div>
 
                             <div class="mailbox-message-list">
@@ -131,13 +131,13 @@
                                         </div>
                                         <p>{{ message.content }}</p>
                                         <div class="mailbox-message-foot">
-                                            {% if message.item %}<a href="{% url 'item_detail' message.item.id %}" class="mailbox-item-link"><i class="bi bi-box-seam me-1"></i>{{ message.item.title }}</a>{% else %}<span class="mailbox-item-link is-muted"><i class="bi bi-chat-square me-1"></i>直接私信</span>{% endif %}
-                                            <a href="{% url 'conversation' message.sender.id %}" class="btn btn-sm btn-outline-primary">查看对话 <i class="bi bi-arrow-right ms-1"></i></a>
+                                            {% if message.item %}<a href="{% url 'item_detail' message.item.id %}" class="mailbox-item-link"><i class="bi bi-box-seam me-1" aria-hidden="true"></i>{{ message.item.title }}</a>{% else %}<span class="mailbox-item-link is-muted"><i class="bi bi-chat-square me-1" aria-hidden="true"></i>直接私信</span>{% endif %}
+                                            <a href="{% url 'conversation' message.sender.id %}" class="btn btn-sm btn-outline-primary">查看对话 <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
                                         </div>
                                     </div>
                                 </article>
                                 {% empty %}
-                                <div class="inbox-empty-state"><span><i class="bi bi-inbox"></i></span><strong>暂无收到的消息</strong><p>{% if search_query or message_status_filter != 'all' %}当前筛选条件下没有消息，试试重置筛选条件。{% else %}收到新私信后，这里会显示消息内容和对应商品。{% endif %}</p>{% if search_query or message_status_filter != 'all' %}<a href="{% url 'inbox' %}" class="btn btn-sm btn-outline-primary">重置筛选</a>{% endif %}</div>
+                                <div class="inbox-empty-state"><span><i class="bi bi-inbox" aria-hidden="true"></i></span><strong>暂无收到的消息</strong><p>{% if search_query or message_status_filter != 'all' %}当前筛选条件下没有消息，试试重置筛选条件。{% else %}收到新私信后，这里会显示消息内容和对应商品。{% endif %}</p>{% if search_query or message_status_filter != 'all' %}<a href="{% url 'inbox' %}" class="btn btn-sm btn-outline-primary">重置筛选</a>{% endif %}</div>
                                 {% endfor %}
                             </div>
 
@@ -157,7 +157,7 @@
                         <div class="mailbox-message-list">
                             {% for message in sent_page.object_list %}
                             <article class="mailbox-message is-sent">
-                                <div class="mailbox-check"><span class="mailbox-sent-icon"><i class="bi bi-send"></i></span></div>
+                                <div class="mailbox-check"><span class="mailbox-sent-icon"><i class="bi bi-send" aria-hidden="true"></i></span></div>
                                 <img src="{{ message.receiver.profile.avatar.url }}" alt="{{ message.receiver.username }}" class="mailbox-avatar" data-avatar-role="repeated-row" width="38" height="38" loading="lazy" decoding="async">
                                 <div class="mailbox-message-body">
                                     <div class="mailbox-message-top">
@@ -166,13 +166,13 @@
                                     </div>
                                     <p>{{ message.content }}</p>
                                     <div class="mailbox-message-foot">
-                                        {% if message.item %}<a href="{% url 'item_detail' message.item.id %}" class="mailbox-item-link"><i class="bi bi-box-seam me-1"></i>{{ message.item.title }}</a>{% else %}<span class="mailbox-item-link is-muted"><i class="bi bi-chat-square me-1"></i>直接私信</span>{% endif %}
-                                        <a href="{% url 'conversation' message.receiver.id %}" class="btn btn-sm btn-outline-primary">查看对话 <i class="bi bi-arrow-right ms-1"></i></a>
+                                        {% if message.item %}<a href="{% url 'item_detail' message.item.id %}" class="mailbox-item-link"><i class="bi bi-box-seam me-1" aria-hidden="true"></i>{{ message.item.title }}</a>{% else %}<span class="mailbox-item-link is-muted"><i class="bi bi-chat-square me-1" aria-hidden="true"></i>直接私信</span>{% endif %}
+                                        <a href="{% url 'conversation' message.receiver.id %}" class="btn btn-sm btn-outline-primary">查看对话 <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
                                     </div>
                                 </div>
                             </article>
                             {% empty %}
-                            <div class="inbox-empty-state"><span><i class="bi bi-send"></i></span><strong>暂无发出的消息</strong><p>从商品详情或公开交易档案发起私信后，发送记录会保留在这里。</p></div>
+                            <div class="inbox-empty-state"><span><i class="bi bi-send" aria-hidden="true"></i></span><strong>暂无发出的消息</strong><p>从商品详情或公开交易档案发起私信后，发送记录会保留在这里。</p></div>
                             {% endfor %}
                         </div>
 

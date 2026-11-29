@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Ratings</span><h2>交易评价打了多少分，第一次被运营读到</h2></div>
         <span class="ops-panel-hint">这笔交易有几个人被评价了，多久才评，打了多少分</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-star me-1"></i><code>Rating</code> 是站内唯一一条「一笔交易走完之后，双方各自给对方打一个分」的记录，模型只有 <code>order</code>、<code>rater</code>、<code>ratee</code>、<code>score</code>（1 到 5 星）、<code>comment</code>（自由文本，可空）、<code>created_at</code> 六个字段。写入路径只有 <code>rate_order</code> 一处，读取路径有三处：商品详情页拿卖家的最近五条评价和一个 <code>Avg</code> / <code>Count</code> 摘要、订单详情页把这一笔的全部评价列给双方本人看、后台列给管理员。<strong>没有一处拿 <code>score</code> 和另一个数比过大小</strong>，<code>reputation.py</code> 读了 <code>Avg</code> 用来算「评价表现良好」徽章，那是整个项目里唯一碰过 <code>score</code> 的地方，而它只求均值。于是一套五星制评价系统上线运行，从来没有人知道它分布成什么形状。</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-star me-1" aria-hidden="true"></i><code>Rating</code> 是站内唯一一条「一笔交易走完之后，双方各自给对方打一个分」的记录，模型只有 <code>order</code>、<code>rater</code>、<code>ratee</code>、<code>score</code>（1 到 5 星）、<code>comment</code>（自由文本，可空）、<code>created_at</code> 六个字段。写入路径只有 <code>rate_order</code> 一处，读取路径有三处：商品详情页拿卖家的最近五条评价和一个 <code>Avg</code> / <code>Count</code> 摘要、订单详情页把这一笔的全部评价列给双方本人看、后台列给管理员。<strong>没有一处拿 <code>score</code> 和另一个数比过大小</strong>，<code>reputation.py</code> 读了 <code>Avg</code> 用来算「评价表现良好」徽章，那是整个项目里唯一碰过 <code>score</code> 的地方，而它只求均值。于是一套五星制评价系统上线运行，从来没有人知道它分布成什么形状。</p>
     {% if not rating_quality.has_data %}
     <div class="empty-inline">{{ rating_quality.summary }}</div>
     {% else %}
@@ -185,9 +185,9 @@
         </table>
     </div>
     {% if rating_quality.latency.unrated_row_total > rating_quality.latency.unrated_row_limit %}
-    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>还没有人评价的交易共 {{ rating_quality.latency.unrated_row_total }} 笔，面板最多列 {{ rating_quality.latency.unrated_row_limit }} 笔，完整的在导出里。</p>
+    <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>还没有人评价的交易共 {{ rating_quality.latency.unrated_row_total }} 笔，面板最多列 {{ rating_quality.latency.unrated_row_limit }} 笔，完整的在导出里。</p>
     {% endif %}
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-star me-1"></i>本模块只报告，<strong>不改 <code>rate_order</code> 的开放期限、不催评、不把评价写回任何人的信誉分、不做「疑似刷分」检测、不隐藏低分评价、不读评价正文</strong>。入口永久开放是正确的——一个人三个月后回来补一条真实评价，比强制他在七天内评更有价值；加了期限会让评价数变好看，会让评价内容变差。而催来的评价不是反馈，是社交压力，它会让分数系统性偏高。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-star me-1" aria-hidden="true"></i>本模块只报告，<strong>不改 <code>rate_order</code> 的开放期限、不催评、不把评价写回任何人的信誉分、不做「疑似刷分」检测、不隐藏低分评价、不读评价正文</strong>。入口永久开放是正确的——一个人三个月后回来补一条真实评价，比强制他在七天内评更有价值；加了期限会让评价数变好看，会让评价内容变差。而催来的评价不是反馈，是社交压力，它会让分数系统性偏高。</div>
     {% endif %}
 </section>
 

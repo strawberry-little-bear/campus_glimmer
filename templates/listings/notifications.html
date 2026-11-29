@@ -11,24 +11,24 @@
             <p>交易进展、留言、私信和评价都会在这里留下记录。可以逐条处理，也可以按类型和状态批量整理；暂时不方便处理的事项，先延后一段时间。</p>
         </div>
         <div class="inbox-hero-actions">
-            <a href="{% url 'activity_center' %}" class="btn btn-light"><i class="bi bi-activity me-2"></i>站内动态</a>
-            <a href="{% url 'notification_preferences' %}" class="btn btn-light"><i class="bi bi-sliders2 me-2"></i>通知偏好</a>
+            <a href="{% url 'activity_center' %}" class="btn btn-light"><i class="bi bi-activity me-2" aria-hidden="true"></i>站内动态</a>
+            <a href="{% url 'notification_preferences' %}" class="btn btn-light"><i class="bi bi-sliders2 me-2" aria-hidden="true"></i>通知偏好</a>
             {% if unread_notification_count %}
             <form method="post" action="{% url 'mark_all_notifications_read' %}">
                 {% csrf_token %}
-                <button type="submit" class="btn btn-primary"><i class="bi bi-check2-all me-2"></i>全部已读 <span>{{ unread_notification_count }}</span></button>
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check2-all me-2" aria-hidden="true"></i>全部已读 <span>{{ unread_notification_count }}</span></button>
             </form>
             {% endif %}
         </div>
     </section>
 
     {% if notification_quiet_hours_active %}
-    <div class="notifications-quiet-banner"><i class="bi bi-moon-stars me-2"></i><span>当前处于免打扰时段，顶部未读提醒暂时静默；通知仍会保留在这里，随时可以主动查看。</span></div>
+    <div class="notifications-quiet-banner"><i class="bi bi-moon-stars me-2" aria-hidden="true"></i><span>当前处于免打扰时段，顶部未读提醒暂时静默；通知仍会保留在这里，随时可以主动查看。</span></div>
     {% endif %}
 
     <form method="get" class="inbox-filter-panel" role="search">
         <div class="inbox-search-field">
-            <i class="bi bi-search"></i>
+            <i class="bi bi-search" aria-hidden="true"></i>
             <input type="search" name="q" value="{{ notification_search_query }}" placeholder="搜索通知标题、内容或商品" aria-label="搜索通知" autocomplete="off">
         </div>
         <label class="inbox-status-field">
@@ -44,35 +44,35 @@
                 {% for value, label in notification_status_options %}<option value="{{ value }}" {% if notification_status_filter == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
             </select>
         </label>
-        <button type="submit" class="btn btn-primary"><i class="bi bi-sliders me-2"></i>应用筛选</button>
-        {% if notification_search_query or notification_kind_filter or notification_status_filter != 'all' %}<a href="{% url 'notification_list' %}" class="btn btn-light"><i class="bi bi-arrow-counterclockwise me-2"></i>重置</a>{% endif %}
+        <button type="submit" class="btn btn-primary"><i class="bi bi-sliders me-2" aria-hidden="true"></i>应用筛选</button>
+        {% if notification_search_query or notification_kind_filter or notification_status_filter != 'all' %}<a href="{% url 'notification_list' %}" class="btn btn-light"><i class="bi bi-arrow-counterclockwise me-2" aria-hidden="true"></i>重置</a>{% endif %}
     </form>
 
     <div class="inbox-stat-grid">
         <div class="inbox-stat-card">
-            <span class="inbox-stat-icon"><i class="bi bi-inbox"></i></span>
+            <span class="inbox-stat-icon"><i class="bi bi-inbox" aria-hidden="true"></i></span>
             <span><small>全部通知</small><strong>{{ notification_total_all }}</strong><em>含已读与已延后</em></span>
         </div>
         <div class="inbox-stat-card is-unread">
-            <span class="inbox-stat-icon"><i class="bi bi-bell"></i></span>
+            <span class="inbox-stat-icon"><i class="bi bi-bell" aria-hidden="true"></i></span>
             <span><small>待处理未读</small><strong>{{ notification_unread_total }} 条未读</strong><em>{% if notification_unread_total %}等待回复、标记已读或延后{% else %}没有积压通知{% endif %}</em></span>
         </div>
         <div class="inbox-stat-card is-conversation">
-            <span class="inbox-stat-icon"><i class="bi bi-funnel"></i></span>
+            <span class="inbox-stat-icon"><i class="bi bi-funnel" aria-hidden="true"></i></span>
             <span><small>当前筛选未读</small><strong>{{ notification_filtered_unread_count }} 条未读</strong><em>共 {{ notification_total }} 条符合当前条件</em></span>
         </div>
     </div>
 
     <div class="inbox-result-note">
-        <span><i class="bi bi-funnel me-2"></i>当前结果中有 {{ notification_filtered_unread_count }} 条未读，共 {{ notification_total }} 条通知{% if notification_total != notification_total_all %}（已从 {{ notification_total_all }} 条中筛选）{% endif %}</span>
-        {% if notification_search_query or notification_kind_filter or notification_status_filter != 'all' %}<span class="inbox-filter-chip"><i class="bi bi-check2"></i>已应用筛选条件</span>{% endif %}
+        <span><i class="bi bi-funnel me-2" aria-hidden="true"></i>当前结果中有 {{ notification_filtered_unread_count }} 条未读，共 {{ notification_total }} 条通知{% if notification_total != notification_total_all %}（已从 {{ notification_total_all }} 条中筛选）{% endif %}</span>
+        {% if notification_search_query or notification_kind_filter or notification_status_filter != 'all' %}<span class="inbox-filter-chip"><i class="bi bi-check2" aria-hidden="true"></i>已应用筛选条件</span>{% endif %}
     </div>
 
     <section class="inbox-panel notifications-kind-panel">
         <div class="inbox-panel-head">
             <div>
                 <span class="eyebrow eyebrow-soft">By type</span>
-                <h2><i class="bi bi-diagram-3 me-2"></i>类型未读分布</h2>
+                <h2><i class="bi bi-diagram-3 me-2" aria-hidden="true"></i>类型未读分布</h2>
             </div>
             <span class="inbox-count-pill">{{ notification_kind_options|length }} 类</span>
         </div>
@@ -94,14 +94,14 @@
         <span class="notification-selection-count" id="notification-selection-count" role="status" aria-live="polite">已选择 0 条</span>
         <div class="notification-bulk-actions">
             {% if notification_status_filter == 'snoozed' %}
-            <button type="submit" form="notification-bulk-form" formaction="{% url 'restore_selected_notifications' %}" class="btn btn-outline-primary btn-sm notification-bulk-submit" disabled><i class="bi bi-arrow-counterclockwise me-2"></i>恢复所选</button>
+            <button type="submit" form="notification-bulk-form" formaction="{% url 'restore_selected_notifications' %}" class="btn btn-outline-primary btn-sm notification-bulk-submit" disabled><i class="bi bi-arrow-counterclockwise me-2" aria-hidden="true"></i>恢复所选</button>
             {% else %}
             <select class="form-select form-select-sm notification-bulk-duration" name="duration" form="notification-bulk-form" aria-label="批量延后时长">
                 {% for duration, label in notification_snooze_options %}<option value="{{ duration }}">{{ label }}</option>{% endfor %}
             </select>
-            <button type="submit" form="notification-bulk-form" formaction="{% url 'snooze_selected_notifications' %}" class="btn btn-outline-primary btn-sm notification-bulk-submit" disabled><i class="bi bi-clock-history me-2"></i>延后所选</button>
+            <button type="submit" form="notification-bulk-form" formaction="{% url 'snooze_selected_notifications' %}" class="btn btn-outline-primary btn-sm notification-bulk-submit" disabled><i class="bi bi-clock-history me-2" aria-hidden="true"></i>延后所选</button>
             {% endif %}
-            <button type="submit" form="notification-bulk-form" formaction="{% url 'mark_selected_notifications_read' %}" class="btn btn-outline-primary btn-sm notification-bulk-submit" disabled><i class="bi bi-check2-square me-2"></i>标记已读</button>
+            <button type="submit" form="notification-bulk-form" formaction="{% url 'mark_selected_notifications_read' %}" class="btn btn-outline-primary btn-sm notification-bulk-submit" disabled><i class="bi bi-check2-square me-2" aria-hidden="true"></i>标记已读</button>
         </div>
     </div>
     <form id="notification-bulk-form" method="post" action="{% url 'mark_selected_notifications_read' %}">
@@ -134,20 +134,20 @@
                 <input type="hidden" name="next" value="{% if notification.target_url %}{{ notification.target_url }}{% else %}{% url 'notification_list' %}{% endif %}">
                 <button type="submit" class="notification-card {% if not notification.is_read %}is-unread{% endif %}">
                     <span class="notification-icon notification-icon-{{ notification.kind }}">
-                        {% if notification.kind == 'order_created' %}<i class="bi bi-bag-plus"></i>
-                        {% elif notification.kind == 'order_status' %}<i class="bi bi-arrow-repeat"></i>
-                        {% elif notification.kind == 'rating_received' %}<i class="bi bi-star"></i>
-                        {% elif notification.kind == 'message_received' %}<i class="bi bi-chat-dots"></i>
-                        {% elif notification.kind == 'saved_search_match' %}<i class="bi bi-radar"></i>
-                        {% elif notification.kind == 'item_available' %}<i class="bi bi-bell-fill"></i>
-                        {% elif notification.kind == 'lifecycle_reminder' %}<i class="bi bi-hourglass-top"></i>
-                        {% elif notification.kind == 'order_dispute' %}<i class="bi bi-shield-exclamation"></i>
-                        {% elif notification.kind == 'order_expiring' %}<i class="bi bi-hourglass-split"></i>
-                        {% elif notification.kind == 'order_expired' %}<i class="bi bi-x-circle"></i>
-                        {% elif notification.kind == 'report_update' %}<i class="bi bi-flag"></i>
-                        {% elif notification.kind == 'opportunity_digest' %}<i class="bi bi-stars"></i>
-                        {% elif notification.kind == 'campaign_update' %}<i class="bi bi-calendar2-week"></i>
-                        {% else %}<i class="bi bi-chat-square-text"></i>{% endif %}
+                        {% if notification.kind == 'order_created' %}<i class="bi bi-bag-plus" aria-hidden="true"></i>
+                        {% elif notification.kind == 'order_status' %}<i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+                        {% elif notification.kind == 'rating_received' %}<i class="bi bi-star" aria-hidden="true"></i>
+                        {% elif notification.kind == 'message_received' %}<i class="bi bi-chat-dots" aria-hidden="true"></i>
+                        {% elif notification.kind == 'saved_search_match' %}<i class="bi bi-radar" aria-hidden="true"></i>
+                        {% elif notification.kind == 'item_available' %}<i class="bi bi-bell-fill" aria-hidden="true"></i>
+                        {% elif notification.kind == 'lifecycle_reminder' %}<i class="bi bi-hourglass-top" aria-hidden="true"></i>
+                        {% elif notification.kind == 'order_dispute' %}<i class="bi bi-shield-exclamation" aria-hidden="true"></i>
+                        {% elif notification.kind == 'order_expiring' %}<i class="bi bi-hourglass-split" aria-hidden="true"></i>
+                        {% elif notification.kind == 'order_expired' %}<i class="bi bi-x-circle" aria-hidden="true"></i>
+                        {% elif notification.kind == 'report_update' %}<i class="bi bi-flag" aria-hidden="true"></i>
+                        {% elif notification.kind == 'opportunity_digest' %}<i class="bi bi-stars" aria-hidden="true"></i>
+                        {% elif notification.kind == 'campaign_update' %}<i class="bi bi-calendar2-week" aria-hidden="true"></i>
+                        {% else %}<i class="bi bi-chat-square-text" aria-hidden="true"></i>{% endif %}
                     </span>
                     <span class="notification-body">
                         <span class="notification-title-row">
@@ -155,19 +155,19 @@
                             <time datetime="{{ notification.last_occurred_at|default:notification.created_at|date:'c' }}">{{ notification.last_occurred_at|default:notification.created_at|date:'Y-m-d H:i' }}</time>
                         </span>
                         <span class="notification-message">{{ notification.message }}</span>
-                        {% if notification.item %}<span class="notification-context"><i class="bi bi-box-seam me-1"></i>{{ notification.item.title }}</span>{% elif notification.order %}<span class="notification-context"><i class="bi bi-receipt me-1"></i>{{ notification.order.item.title }}</span>{% endif %}
+                        {% if notification.item %}<span class="notification-context"><i class="bi bi-box-seam me-1" aria-hidden="true"></i>{{ notification.item.title }}</span>{% elif notification.order %}<span class="notification-context"><i class="bi bi-receipt me-1" aria-hidden="true"></i>{{ notification.order.item.title }}</span>{% endif %}
                     </span>
                     {% if not notification.is_read %}<span class="notification-dot" aria-label="未读"></span>{% endif %}
                     <i class="bi bi-chevron-right notification-arrow" aria-hidden="true"></i>
                 </button>
             </form>
             {% if notification.is_snoozed %}
-            <span class="notification-snooze-state"><i class="bi bi-clock-history me-1"></i>已延后至 {{ notification.snoozed_until|date:'Y-m-d H:i' }}</span>
+            <span class="notification-snooze-state"><i class="bi bi-clock-history me-1" aria-hidden="true"></i>已延后至 {{ notification.snoozed_until|date:'Y-m-d H:i' }}</span>
             {% elif notification.is_stale %}
-            <span class="notification-stale-hint"><i class="bi bi-hourglass-bottom me-1"></i>这条通知已经放置 {{ notification.created_at|timesince }}，如果暂时不需要处理，可以先标记为已读或延后。</span>
+            <span class="notification-stale-hint"><i class="bi bi-hourglass-bottom me-1" aria-hidden="true"></i>这条通知已经放置 {{ notification.created_at|timesince }}，如果暂时不需要处理，可以先标记为已读或延后。</span>
             {% elif not notification.is_read %}
             <div class="notification-snooze-actions" aria-label="延后处理">
-                <span class="small text-muted"><i class="bi bi-clock me-1"></i>延后处理</span>
+                <span class="small text-muted"><i class="bi bi-clock me-1" aria-hidden="true"></i>延后处理</span>
                 {% for duration, label in notification_snooze_options %}
                 <form method="post" action="{% url 'snooze_notification' notification.id %}" class="d-inline">
                     {% csrf_token %}
@@ -183,7 +183,7 @@
         {% endfor %}
         {% empty %}
         <div class="empty-state notification-empty">
-            <i class="bi bi-bell-slash"></i>
+            <i class="bi bi-bell-slash" aria-hidden="true"></i>
             <h2>暂时没有通知</h2>
             <p>当有人预约商品、给你留言或推进订单时，提醒会出现在这里；暂时不方便处理的事项可以先延后。</p>
             <a href="{% url 'item_list' %}" class="btn btn-primary">去发现好物</a>

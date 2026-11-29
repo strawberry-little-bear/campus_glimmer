@@ -7,7 +7,7 @@
         <span class="ops-panel-hint">对比上一段同长度周期</span>
     </div>
     <div class="ops-comparison-note">
-        <i class="bi bi-arrow-left-right me-1"></i>
+        <i class="bi bi-arrow-left-right me-1" aria-hidden="true"></i>
         当前周期 {{ period_start|date:"Y年m月d日" }} — {{ period_end|date:"Y年m月d日" }}
         <span class="mx-1">·</span>
         上一周期 {{ previous_period_start|date:"Y年m月d日" }} — {{ previous_period_end|date:"Y年m月d日" }}
@@ -22,7 +22,7 @@
                     <td><strong>{{ comparison.label }}</strong></td>
                     <td>{{ comparison.current }}</td>
                     <td>{{ comparison.previous }}</td>
-                    <td><span class="ops-change ops-change-{{ comparison.direction }}">{% if comparison.direction == 'up' %}<i class="bi bi-arrow-up-short"></i>{% elif comparison.direction == 'down' %}<i class="bi bi-arrow-down-short"></i>{% else %}<i class="bi bi-dash"></i>{% endif %}{{ comparison.change_display }}</span></td>
+                    <td><span class="ops-change ops-change-{{ comparison.direction }}">{% if comparison.direction == 'up' %}<i class="bi bi-arrow-up-short" aria-hidden="true"></i>{% elif comparison.direction == 'down' %}<i class="bi bi-arrow-down-short" aria-hidden="true"></i>{% else %}<i class="bi bi-dash" aria-hidden="true"></i>{% endif %}{{ comparison.change_display }}</span></td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -42,7 +42,7 @@
             <tbody>
                 {% for segment in activity_segments %}
                 <tr>
-                    <td><span class="ops-segment-label ops-segment-{{ segment.key }}"><i class="bi bi-circle-fill"></i>{{ segment.label }}</span></td>
+                    <td><span class="ops-segment-label ops-segment-{{ segment.key }}"><i class="bi bi-circle-fill" aria-hidden="true"></i>{{ segment.label }}</span></td>
                     <td><strong>{{ segment.count }}</strong></td>
                     <td>{{ segment.share }}%</td>
                     <td class="ops-segment-note">{{ segment.note }}</td>
@@ -51,7 +51,7 @@
             </tbody>
         </table>
     </div>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-lightbulb me-1"></i>分层同时参考发布、搜索、浏览、收藏、交易和私信等结构化行为，不保存额外的画像标签。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>分层同时参考发布、搜索、浏览、收藏、交易和私信等结构化行为，不保存额外的画像标签。</div>
 </section>
 
 <section class="content-card ops-panel mb-4">
@@ -83,7 +83,7 @@
         </div>
         {% empty %}<p class="empty-inline mb-0">当前周期还没有足够的行为数据。</p>{% endfor %}
     </div>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1"></i>浏览和收藏使用用户-商品去重记录，转化率用于观察趋势，不代表单个用户的完整路径。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>浏览和收藏使用用户-商品去重记录，转化率用于观察趋势，不代表单个用户的完整路径。</div>
 </section>
 
 <section class="content-card ops-panel mb-4">
@@ -92,7 +92,7 @@
         <span class="ops-panel-hint">识别取消、超时与响应摩擦</span>
     </div>
     <div class="order-health-banner order-health-{{ order_health.risk_level }}">
-        <div class="order-health-banner-icon"><i class="bi {% if order_health.risk_level == 'critical' %}bi-exclamation-octagon{% elif order_health.risk_level == 'warning' %}bi-exclamation-triangle{% else %}bi-shield-check{% endif %}"></i></div>
+        <div class="order-health-banner-icon"><i class="bi {% if order_health.risk_level == 'critical' %}bi-exclamation-octagon{% elif order_health.risk_level == 'warning' %}bi-exclamation-triangle{% else %}bi-shield-check{% endif %}" aria-hidden="true"></i></div>
         <div><strong>{{ order_health.risk_label }}</strong><p>{{ order_health.risk_message }}</p></div>
     </div>
     <div class="order-health-grid mt-3">
@@ -101,5 +101,5 @@
         <div class="order-health-card"><span>完成率</span><strong>{{ order_health.completion_rate }}%</strong><small>{{ order_health.completed_orders }} 笔完成交易</small></div>
         <div class="order-health-card"><span>平均确认耗时</span><strong>{% if order_health.average_confirmation_hours != None %}{{ order_health.average_confirmation_hours }} 小时{% else %}—{% endif %}</strong><small>{% if order_health.confirmation_sample_size %}基于 {{ order_health.confirmation_sample_size }} 笔有效样本{% else %}暂无状态事件样本{% endif %}</small></div>
     </div>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-lightbulb me-1"></i>健康度同时参考订单最终状态、确认截止时间和状态事件耗时，帮助运营区分库存问题与履约问题。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>健康度同时参考订单最终状态、确认截止时间和状态事件耗时，帮助运营区分库存问题与履约问题。</div>
 </section>

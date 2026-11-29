@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Refresh response</span><h2>商品刷新后的搜索回响</h2></div>
         <span class="ops-panel-hint">只对照前后各 72 小时的搜索事件</span>
     </div>
-    <p class="refresh-response-note mb-3"><i class="bi bi-search me-1"></i>这里的分析单位是<strong>商品当前可观察到的最近一次刷新</strong>。系统还没有刷新历史表，所以不回填更早的刷新，也不把看不到的历史当成不存在；在最近一次刷新上，累计的 <code>refresh_count</code> 就是这次刷新的次序。前后窗各 {{ refresh_response.window_hours }} 小时，中间只以刷新时间为界，共享的端点只计入后窗。</p>
+    <p class="refresh-response-note mb-3"><i class="bi bi-search me-1" aria-hidden="true"></i>这里的分析单位是<strong>商品当前可观察到的最近一次刷新</strong>。系统还没有刷新历史表，所以不回填更早的刷新，也不把看不到的历史当成不存在；在最近一次刷新上，累计的 <code>refresh_count</code> 就是这次刷新的次序。前后窗各 {{ refresh_response.window_hours }} 小时，中间只以刷新时间为界，共享的端点只计入后窗。</p>
     <div class="row g-3 mb-4 refresh-response-summary">
         <div class="col-md-3"><div class="ops-mini-stat"><span>周期内观察到刷新</span><strong>{{ refresh_response.summary.observed_refreshes }}</strong><small>商品 × 最近一次刷新</small></div></div>
         <div class="col-md-3"><div class="ops-mini-stat"><span>成熟且可对照</span><strong>{{ refresh_response.summary.eligible_refreshes }}</strong><small>进入下表的分母</small></div></div>
@@ -77,7 +77,7 @@
             </table>
         </div>
     </div>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>本面板只读搜索曝光、搜索点击、收藏和预约的发生时间，<strong>不读 <code>BrowsingHistory.view_count</code></strong>——浏览历史里的浏览次数是累计聚合，不是逐次浏览事件，切开看会像很精确、实际无法核对。输出不包含用户、商品标题、搜索词或订单号，不排名、不建议自动刷新，也不把统计写回推荐或风控；后窗高于前窗只表示共同变化，不解释为因果提升。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>本面板只读搜索曝光、搜索点击、收藏和预约的发生时间，<strong>不读 <code>BrowsingHistory.view_count</code></strong>——浏览历史里的浏览次数是累计聚合，不是逐次浏览事件，切开看会像很精确、实际无法核对。输出不包含用户、商品标题、搜索词或订单号，不排名、不建议自动刷新，也不把统计写回推荐或风控；后窗高于前窗只表示共同变化，不解释为因果提升。</div>
 </section>
 
 <section class="content-card ops-panel mb-4" id="price-response">
@@ -85,7 +85,7 @@
         <div><span class="eyebrow eyebrow-soft">Price response</span><h2>价格调整后的搜索回响</h2></div>
         <span class="ops-panel-hint">只对照调价前后各 72 小时</span>
     </div>
-    <p class="refresh-response-note mb-3"><i class="bi bi-cash-coin me-1"></i>这里的分析单位是<strong>一条出售价格轨迹</strong>。前后窗各 {{ price_response.window_hours }} 小时，中间以调价时间为界，共享端点只计入后窗；一条轨迹的六天窗口里若还落着同商品的另一次调价，这条轨迹先退出对照，不把同一批事件拆给两次调价。</p>
+    <p class="refresh-response-note mb-3"><i class="bi bi-cash-coin me-1" aria-hidden="true"></i>这里的分析单位是<strong>一条出售价格轨迹</strong>。前后窗各 {{ price_response.window_hours }} 小时，中间以调价时间为界，共享端点只计入后窗；一条轨迹的六天窗口里若还落着同商品的另一次调价，这条轨迹先退出对照，不把同一批事件拆给两次调价。</p>
     <div class="row g-3 mb-4 refresh-response-summary">
         <div class="col-md-3"><div class="ops-mini-stat"><span>周期内观察到调价</span><strong>{{ price_response.summary.observed_changes }}</strong><small>只登记统计周期内的轨迹</small></div></div>
         <div class="col-md-3"><div class="ops-mini-stat"><span>成熟且可对照</span><strong>{{ price_response.summary.eligible_changes }}</strong><small>进入方向表和幅度表</small></div></div>
@@ -190,6 +190,6 @@
             </table>
         </div>
     </div>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>本面板只读 <code>SearchImpression</code>、<code>SearchClick</code>、<code>Favorite</code> 和 <code>Order</code> 的时间；刻意不读累计的 <code>BrowsingHistory.view_count</code>，也不输出用户名、商品标题、描述、搜索词、订单号或通知原文。后窗高于前窗不代表调价带来因果提升，本面板不预测价格、不自动改价、不给卖家定价评分。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>本面板只读 <code>SearchImpression</code>、<code>SearchClick</code>、<code>Favorite</code> 和 <code>Order</code> 的时间；刻意不读累计的 <code>BrowsingHistory.view_count</code>，也不输出用户名、商品标题、描述、搜索词、订单号或通知原文。后窗高于前窗不代表调价带来因果提升，本面板不预测价格、不自动改价、不给卖家定价评分。</div>
 </section>
 

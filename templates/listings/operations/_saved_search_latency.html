@@ -6,7 +6,7 @@
         <div><span class="eyebrow eyebrow-soft">Saved search latency</span><h2>一条命中等了多久才送到</h2></div>
         <span class="ops-panel-hint">命中时间与送达时间的差值，第一次被运营读到</span>
     </div>
-    <p class="search-rhythm-note mb-3"><i class="bi bi-stopwatch me-1"></i>用户在「关注搜索」里存下一组条件，平台按日度或周度汇总推送命中的新商品。<code>SavedSearchMatch</code> 一直在写两个时间戳：<code>matched_at</code> 记这件商品什么时候命中这条关注条件，<code>notified_at</code> 记这条命中什么时候送达用户。写它们是为了让日度和周度汇总有个缓冲区——否则一周的命中会变成几十条近乎重复的通知。写完之后，<code>notified_at</code> 只被拿去筛「哪些还没发出去」，<code>matched_at</code> 只被拿去给缓冲区排序，<strong>两个字段的差值从来没有任何一行代码算过</strong>。运营侧能回答「发了多少条」「还有多少条没发」，回答不了「一条命中从产生到送达平均等了多久」「周度节奏是不是等得太久了」「这些等太久的命中，商品是不是早就卖掉了」——而这三个问题恰好是判断汇总节奏该不该调整的全部依据。</p>
+    <p class="search-rhythm-note mb-3"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>用户在「关注搜索」里存下一组条件，平台按日度或周度汇总推送命中的新商品。<code>SavedSearchMatch</code> 一直在写两个时间戳：<code>matched_at</code> 记这件商品什么时候命中这条关注条件，<code>notified_at</code> 记这条命中什么时候送达用户。写它们是为了让日度和周度汇总有个缓冲区——否则一周的命中会变成几十条近乎重复的通知。写完之后，<code>notified_at</code> 只被拿去筛「哪些还没发出去」，<code>matched_at</code> 只被拿去给缓冲区排序，<strong>两个字段的差值从来没有任何一行代码算过</strong>。运营侧能回答「发了多少条」「还有多少条没发」，回答不了「一条命中从产生到送达平均等了多久」「周度节奏是不是等得太久了」「这些等太久的命中，商品是不是早就卖掉了」——而这三个问题恰好是判断汇总节奏该不该调整的全部依据。</p>
     {% if not saved_search_latency.has_data %}
     <div class="empty-inline">{{ saved_search_latency.summary }}</div>
     {% else %}
@@ -91,12 +91,12 @@
                 </table>
             </div>
             {% if saved_search_latency.stale_rows|length > saved_search_latency.stale_row_limit %}
-            <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1"></i>清单最多列 {{ saved_search_latency.stale_row_limit }} 条，完整的在导出里。</p>
+            <p class="rewrite-candidate-footnote"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>清单最多列 {{ saved_search_latency.stale_row_limit }} 条，完整的在导出里。</p>
             {% endif %}
             <p class="small text-muted mt-2 mb-0">挑出来的口径是<strong>等得久、且商品当前已不可交易</strong>，等得越久的排在越前面。每行带上送达时间，因为要区分的是「这条通知送到的时候东西已经没了」和「东西是在这条通知送到之后才没的」——前者是节奏问题，后者只是正常的交易流转。清单是给「现在去核实」用的，不是给归档用的。</p>
         </div>
     </div>
-    <div class="ops-footer-note text-start mt-3"><i class="bi bi-stopwatch me-1"></i>本模块只报告，<strong>不自动调整任何用户的汇总节奏</strong>：一条命中等了三周，可能是定时任务漏跑，可能是这一周没有新商品，也可能是这个用户的条件太宽——平台没有能力区分这三者，也就不该替任何一个用户改他的通知频率。不改 <code>SavedSearchMatch</code> 的任何字段、不清理失效命中、不重发通知、不把统计写回任何记录。</div>
+    <div class="ops-footer-note text-start mt-3"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>本模块只报告，<strong>不自动调整任何用户的汇总节奏</strong>：一条命中等了三周，可能是定时任务漏跑，可能是这一周没有新商品，也可能是这个用户的条件太宽——平台没有能力区分这三者，也就不该替任何一个用户改他的通知频率。不改 <code>SavedSearchMatch</code> 的任何字段、不清理失效命中、不重发通知、不把统计写回任何记录。</div>
     {% endif %}
 </section>
 

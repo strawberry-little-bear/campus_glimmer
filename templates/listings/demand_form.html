@@ -3,7 +3,7 @@
 {% block content %}
 <div class="page-intro item-editor-intro">
     <div class="item-editor-intro-copy">
-        <a href="{% if demand %}{% url 'demand_detail' demand.id %}{% else %}{% url 'demand_list' %}{% endif %}" class="back-link"><i class="bi bi-arrow-left me-2"></i>{% if demand %}返回求购详情{% else %}返回求购广场{% endif %}</a>
+        <a href="{% if demand %}{% url 'demand_detail' demand.id %}{% else %}{% url 'demand_list' %}{% endif %}" class="back-link"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>{% if demand %}返回求购详情{% else %}返回求购广场{% endif %}</a>
         <span class="eyebrow eyebrow-soft">{% if demand %}继续完善你的需求{% else %}让合适的闲置主动找到你{% endif %}</span>
         <h1>{{ title }}</h1>
         <p>{% if demand %}修改会立即同步到求购详情，并重新进入公开列表。{% else %}把用途、预算和可接受的替代方案写清楚，卖家更容易判断能否回应。{% endif %}</p>

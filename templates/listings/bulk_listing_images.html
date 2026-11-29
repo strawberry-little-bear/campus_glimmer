@@ -4,20 +4,20 @@
 {% block content %}
 <div class="page-intro seller-desk-intro bulk-image-intro">
     <div>
-        <a href="{% url 'my_items' %}" class="back-link"><i class="bi bi-arrow-left me-2"></i>返回我的商品</a>
+        <a href="{% url 'my_items' %}" class="back-link"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>返回我的商品</a>
         <span class="eyebrow eyebrow-soft">批量发布收尾</span>
         <h1>本批次补图</h1>
         <p>给刚发布的商品补上第一张图。每一行只需选择一张图片，也可以先处理其中几件。</p>
     </div>
     <div class="seller-desk-actions">
-        <a href="{% url 'bulk_create_items' %}" class="btn btn-outline-primary"><i class="bi bi-collection me-1"></i>继续批量发布</a>
-        <a href="{% url 'my_items' %}" class="btn btn-outline-secondary"><i class="bi bi-grid me-1"></i>查看全部商品</a>
+        <a href="{% url 'bulk_create_items' %}" class="btn btn-outline-primary"><i class="bi bi-collection me-1" aria-hidden="true"></i>继续批量发布</a>
+        <a href="{% url 'my_items' %}" class="btn btn-outline-secondary"><i class="bi bi-grid me-1" aria-hidden="true"></i>查看全部商品</a>
     </div>
 </div>
 
 <section class="bulk-image-summary" aria-label="本批次补图概况">
     <article class="bulk-image-stat">
-        <span class="bulk-image-stat-icon"><i class="bi bi-box-seam"></i></span>
+        <span class="bulk-image-stat-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span>
         <div class="bulk-image-stat-copy">
             <span>本批次发布</span>
             <strong>{{ published_count }}</strong>
@@ -25,7 +25,7 @@
         </div>
     </article>
     <article class="bulk-image-stat is-success">
-        <span class="bulk-image-stat-icon"><i class="bi bi-image-fill"></i></span>
+        <span class="bulk-image-stat-icon"><i class="bi bi-image-fill" aria-hidden="true"></i></span>
         <div class="bulk-image-stat-copy">
             <span>已有图片</span>
             <strong>{{ completed_count }}</strong>
@@ -33,7 +33,7 @@
         </div>
     </article>
     <article class="bulk-image-stat is-pending">
-        <span class="bulk-image-stat-icon"><i class="bi bi-hourglass-split"></i></span>
+        <span class="bulk-image-stat-icon"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span>
         <div class="bulk-image-stat-copy">
             <span>仍待补图</span>
             <strong>{{ pending_count }}</strong>
@@ -56,8 +56,8 @@
             <div class="progress-bar" style="width: {{ progress_percent }}%"></div>
         </div>
         <div class="bulk-image-progress-meta">
-            <span><i class="bi bi-check2-circle"></i>{{ completed_count }} / {{ actionable_count }} 件可处理商品已完成</span>
-            <span{% if pending_count %} class="is-attention"{% endif %}><i class="bi bi-{% if pending_count %}hourglass{% else %}check2-all{% endif %}"></i>{% if pending_count %}还有 {{ pending_count }} 件等待补图{% else %}本批次已全部完成{% endif %}</span>
+            <span><i class="bi bi-check2-circle" aria-hidden="true"></i>{{ completed_count }} / {{ actionable_count }} 件可处理商品已完成</span>
+            <span{% if pending_count %} class="is-attention"{% endif %}><i class="bi bi-{% if pending_count %}hourglass{% else %}check2-all{% endif %}" aria-hidden="true"></i>{% if pending_count %}还有 {{ pending_count }} 件等待补图{% else %}本批次已全部完成{% endif %}</span>
         </div>
     </div>
 </section>
@@ -69,7 +69,7 @@
             <h2 id="bulk-image-workbench-title">{% if pending_items %}待补图清单{% else %}本批次已处理完成{% endif %}</h2>
             <p>{% if pending_items %}文件与商品一一对应，提交前可以先核对标题、交易方式和当前状态。{% else %}没有需要继续补图的商品，你仍可回到商品列表管理其他信息。{% endif %}</p>
         </div>
-        {% if pending_items %}<span class="bulk-image-count"><i class="bi bi-list-task me-1"></i>{{ pending_count }} 件待办</span>{% endif %}
+        {% if pending_items %}<span class="bulk-image-count"><i class="bi bi-list-task me-1" aria-hidden="true"></i>{{ pending_count }} 件待办</span>{% endif %}
     </div>
 
     {% if pending_items %}
@@ -118,7 +118,7 @@
                             <div class="invalid-feedback d-block" id="item-image-error-{{ item.id }}"><i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>{{ item.bulk_image_error }}</div>
                             {% endif %}
                         </div>
-                        <a href="{% url 'edit_item' item.id %}" class="btn btn-outline-secondary bulk-image-edit"><i class="bi bi-pencil-square me-1"></i>单件编辑</a>
+                        <a href="{% url 'edit_item' item.id %}" class="btn btn-outline-secondary bulk-image-edit"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>单件编辑</a>
                     </div>
                 </div>
             </article>
@@ -126,22 +126,22 @@
         </div>
 
         <div class="bulk-image-form-actions">
-            <span><i class="bi bi-shield-check me-1"></i>提交后会立即更新本批次进度</span>
+            <span><i class="bi bi-shield-check me-1" aria-hidden="true"></i>提交后会立即更新本批次进度</span>
             <button type="submit" class="btn btn-primary px-4">
-                <i class="bi bi-cloud-arrow-up me-2"></i>保存选中的补图
+                <i class="bi bi-cloud-arrow-up me-2" aria-hidden="true"></i>保存选中的补图
             </button>
         </div>
     </form>
     {% else %}
     <div class="bulk-image-complete">
-        <span class="bulk-image-complete-icon"><i class="bi bi-check2-circle"></i></span>
+        <span class="bulk-image-complete-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
         <div>
             <h3>这一批不用再补了</h3>
             <p>仍可展示且需要图片的商品都已经处理完。下一步可以继续发布，或回到商品列表检查详情。</p>
         </div>
         <div class="bulk-image-complete-actions">
-            <a href="{% url 'my_items' %}" class="btn btn-primary"><i class="bi bi-grid me-1"></i>返回我的商品</a>
-            <a href="{% url 'bulk_create_items' %}" class="btn btn-outline-primary"><i class="bi bi-plus-lg me-1"></i>再发布一批</a>
+            <a href="{% url 'my_items' %}" class="btn btn-primary"><i class="bi bi-grid me-1" aria-hidden="true"></i>返回我的商品</a>
+            <a href="{% url 'bulk_create_items' %}" class="btn btn-outline-primary"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>再发布一批</a>
         </div>
     </div>
     {% endif %}

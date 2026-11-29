@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block title %}治理工作台 - 拾光校园{% endblock %}
 {% block content %}
-<div class="page-intro operations-heading"><div><span class="eyebrow eyebrow-soft">Trust &amp; safety</span><h1 class="mt-2">治理工作台</h1><p class="text-muted mb-0">把商品举报、失物招领举报、交易争议、交付预约异常和借用逾期催收放进同一个队列，用「等待了多久」而不是「有多少」来决定先处理哪一件。</p></div><a class="btn btn-outline-primary" href="{% url 'operations_dashboard' %}"><i class="bi bi-bar-chart-line me-1"></i>返回运营看板</a></div>
+<div class="page-intro operations-heading"><div><span class="eyebrow eyebrow-soft">Trust &amp; safety</span><h1 class="mt-2">治理工作台</h1><p class="text-muted mb-0">把商品举报、失物招领举报、交易争议、交付预约异常和借用逾期催收放进同一个队列，用「等待了多久」而不是「有多少」来决定先处理哪一件。</p></div><a class="btn btn-outline-primary" href="{% url 'operations_dashboard' %}"><i class="bi bi-bar-chart-line me-1" aria-hidden="true"></i>返回运营看板</a></div>
 
 <div class="governance-summary mb-4">
     <div class="governance-summary-item"><span>待处理</span><strong>{{ governance.total_open }}</strong><small>各队列合计</small></div>
@@ -10,7 +10,7 @@
     <div class="governance-summary-item"><span>周期处理量</span><strong>{{ governance.total_closed }}</strong><small>最近 {{ governance.days }} 天</small></div>
 </div>
 
-<p class="governance-note mb-4"><i class="bi bi-info-circle me-1"></i>{{ governance.summary }}</p>
+<p class="governance-note mb-4"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ governance.summary }}</p>
 
 <div class="governance-filter-bar mb-4">
     <span class="small text-muted">队列</span>
@@ -114,7 +114,7 @@
                     <td data-label="当前状态"><span class="governance-event-status">{{ item.status_label }}</span></td>
                     <td data-label="缺失或冲突原因"><div class="governance-event-reason-badges">{% for label in item.reason_labels %}<span>{{ label }}</span>{% endfor %}</div><small>{{ item.reason_codes|join:' · ' }}</small></td>
                     <td data-label="最近事件">{% if item.last_event_at %}<time datetime="{{ item.last_event_at|date:'c' }}">{{ item.last_event_at|date:'Y-m-d H:i' }}</time>{% else %}—{% endif %}</td>
-                    <td data-label="人工核查"><a class="btn btn-sm btn-outline-primary" href="{{ item.url }}"><i class="bi bi-search me-1"></i>核查处理链</a></td>
+                    <td data-label="人工核查"><a class="btn btn-sm btn-outline-primary" href="{{ item.url }}"><i class="bi bi-search me-1" aria-hidden="true"></i>核查处理链</a></td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -123,9 +123,9 @@
     {% elif event_issue_filter != 'all' %}
     <div class="governance-event-checklist-empty">当前原因下没有待核查异常，可切回「全部」查看其他原因。</div>
     {% else %}
-    <div class="governance-event-checklist-empty"><i class="bi bi-check2-circle me-1"></i>当前周期没有已留事件但无法判定的异常。历史不可知仍单独计数，不进入本清单。</div>
+    <div class="governance-event-checklist-empty"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>当前周期没有已留事件但无法判定的异常。历史不可知仍单独计数，不进入本清单。</div>
     {% endif %}
-    <p class="governance-event-checklist-note mb-0"><i class="bi bi-shield-check me-1"></i>本清单不显示用户名、不排名、不自动修改异常或补造事件；原因代码仅描述事件记录与当前状态之间的可核验差异。</p>
+    <p class="governance-event-checklist-note mb-0"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>本清单不显示用户名、不排名、不自动修改异常或补造事件；原因代码仅描述事件记录与当前状态之间的可核验差异。</p>
 </section>
 
 <section class="governance-case-list">
@@ -157,7 +157,7 @@
                     {% endfor %}
                 </ol>
                 {% else %}
-                <span class="governance-incident-history-empty"><i class="bi bi-hourglass me-1"></i>旧异常未留存处理动作，系统不会补造历史。</span>
+                <span class="governance-incident-history-empty"><i class="bi bi-hourglass me-1" aria-hidden="true"></i>旧异常未留存处理动作，系统不会补造历史。</span>
                 {% endif %}
                 <div class="governance-incident-timing-flags">
                     <span>{{ case.incident_response_label }}</span>
@@ -170,13 +170,13 @@
         </div>
         <div class="governance-case-footer">
             <span class="small text-muted">{% if case.is_open %}需要在本队列时限内给出结论{% else %}处理时间已记入时效统计{% endif %}</span>
-            {% if case.kind == 'borrow' %}<a class="btn btn-sm btn-outline-primary" href="{{ case.url }}"><i class="bi bi-clock-history me-1"></i>查看订单时间线</a>
-            {% elif case.is_open %}<a class="btn btn-sm btn-primary" href="{{ case.url }}"><i class="bi bi-check2-circle me-1"></i>处理</a>
+            {% if case.kind == 'borrow' %}<a class="btn btn-sm btn-outline-primary" href="{{ case.url }}"><i class="bi bi-clock-history me-1" aria-hidden="true"></i>查看订单时间线</a>
+            {% elif case.is_open %}<a class="btn btn-sm btn-primary" href="{{ case.url }}"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>处理</a>
             {% else %}<a class="btn btn-sm btn-outline-secondary" href="{{ case.url }}">查看记录</a>{% endif %}
         </div>
     </article>
-{% empty %}<div class="content-card empty-state py-5"><i class="bi bi-shield-check"></i><h2>当前筛选下没有治理事项</h2><p>各队列都清空了，或者换个筛选条件看看。</p></div>{% endfor %}
+{% empty %}<div class="content-card empty-state py-5"><i class="bi bi-shield-check" aria-hidden="true"></i><h2>当前筛选下没有治理事项</h2><p>各队列都清空了，或者换个筛选条件看看。</p></div>{% endfor %}
 </section>
 
-<div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1"></i>五类队列的处理时限不同：交付预约异常和失物招领举报同处最短的一档，都是一天，但等的不是一回事——前者等的是这一次见面还能不能改成不白跑，后者等的是冒充者会不会已经把东西领走；商品举报是离线复核，可以等两天；交易争议涉及双方举证，时限居中；借用逾期催收的时限从三级催收发出那一刻起算，因为那之前平台已经在走自己的阶梯，不该记在治理账上。响应时长按处理人写进记录的那一刻计算，打开队列页不算响应。</div>
+<div class="ops-footer-note text-start mt-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>五类队列的处理时限不同：交付预约异常和失物招领举报同处最短的一档，都是一天，但等的不是一回事——前者等的是这一次见面还能不能改成不白跑，后者等的是冒充者会不会已经把东西领走；商品举报是离线复核，可以等两天；交易争议涉及双方举证，时限居中；借用逾期催收的时限从三级催收发出那一刻起算，因为那之前平台已经在走自己的阶梯，不该记在治理账上。响应时长按处理人写进记录的那一刻计算，打开队列页不算响应。</div>
 {% endblock %}
