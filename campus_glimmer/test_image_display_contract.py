@@ -415,3 +415,61 @@ class ItemImageDisplayRenderedTests(TestCase):
         self.assertIn(
             'src="%s"' % photo.list_image_url, content,
             '\u5bbd\u9ad8\u7f3a\u5931\u4e0d\u8be5\u628a\u7167\u7247\u81ea\u5df1\u4e5f\u5e26\u8d70\uff1b\u56de\u9000\u5230\u5355 src \u5c31\u597d\u3002')
+
+
+class AvatarImageContractTests(SimpleTestCase):
+    """头像展示契约：固定展示位预占宽高，重复列表位懒加载并异步解码。
+
+    头像虽然通常比商品图小，但会话流、通知列表和评论列表里会重复出现。
+    没有宽高时，浏览器先按 0x0 排版、图片到达后再挤开文本；没有 async 解码
+    时，大量头像会和正文抢主线程。这里用模板静态扫描覆盖空会话、无评论和
+    他人视角这些渲染态测试到不了的分支。
+    """
+
+    AVATAR_MARKER = 'profile.avatar.url'
+    REPEATED_ROW_ROLE = 'repeated-row'
+
+    def _avatar_images(self):
+        return [
+            (path, line, attrs)
+            for path, line, _tag, attrs, _kind in template_images()
+            if self.AVATAR_MARKER in attrs.get('src', '')
+        ]
+
+    def test_the_contract_still_covers_avatar_templates(self):
+        paths = {path for path, _line, _attrs in self._avatar_images()}
+        self.assertEqual(paths, {
+            'templates/accounts/edit_profile.html',
+            'templates/accounts/profile.html',
+            'templates/accounts/public_profile.html',
+            'templates/base.html',
+            'templates/chat_messages/conversation.html',
+            'templates/chat_messages/inbox.html',
+            'templates/listings/demand_detail.html',
+            'templates/listings/item_detail.html',
+            'templates/listings/lost_found_detail.html',
+        })
+
+    def test_avatar_images_reserve_space_and_decode_asynchronously(self):
+        problems = []
+        for path, line, attrs in self._avatar_images():
+            width = attrs.get('width')
+            height = attrs.get('height')
+            if not width or not width.isdigit() or int(width) <= 0:
+                problems.append('%s:%d 头像缺少有效 width' % (path, line))
+            if not height or not height.isdigit() or int(height) <= 0:
+                problems.append('%s:%d 头像缺少有效 height' % (path, line))
+            if attrs.get('decoding') != 'async':
+                problems.append('%s:%d 头像缺少 decoding="async"' % (path, line))
+        self.assertEqual(problems, [], '\n'.join(problems))
+
+    def test_repeated_avatar_rows_lazy_load_while_primary_avatars_stay_eager(self):
+        problems = []
+        for path, line, attrs in self._avatar_images():
+            is_repeated_row = attrs.get('data-avatar-role') == self.REPEATED_ROW_ROLE
+            has_lazy = attrs.get('loading') == 'lazy'
+            if is_repeated_row and not has_lazy:
+                problems.append('%s:%d 重复列表头像缺少 loading="lazy"' % (path, line))
+            if not is_repeated_row and has_lazy:
+                problems.append('%s:%d 首要展示头像不应懒加载' % (path, line))
+        self.assertEqual(problems, [], '\n'.join(problems))

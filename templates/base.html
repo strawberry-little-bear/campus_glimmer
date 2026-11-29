@@ -91,7 +91,7 @@ try {
                     <li class="nav-item"><a class="nav-link nav-icon-link nav-badge-link" href="{% url 'notification_list' %}" title="通知中心"><i class="bi bi-bell"></i><span class="nav-unread-badge{% if not unread_notification_count %} d-none{% endif %}" data-unread-badge="notifications" aria-live="polite">{{ unread_notification_count }}</span><span class="d-lg-none ms-2" data-unread-label="notifications">通知中心{% if unread_notification_count %}（{{ unread_notification_count }}）{% endif %}</span></a></li>
                     <li class="nav-item dropdown">
                         <button class="nav-link user-menu dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                            <img src="{{ user.profile.avatar.url }}" alt="{{ user.username }}">
+                            <img src="{{ user.profile.avatar.url }}" alt="{{ user.username }}" width="30" height="30" decoding="async">
                             <span>{{ user.username }}</span>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end shadow-sm">

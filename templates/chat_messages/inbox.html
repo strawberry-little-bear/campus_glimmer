@@ -68,7 +68,7 @@
                     <article class="conversation-row {% if data.unread_count %}is-unread{% endif %}">
                         <a href="{% url 'conversation' data.user.id %}" class="conversation-link">
                             <span class="conversation-avatar">
-                                <img src="{{ data.user.profile.avatar.url }}" alt="{{ data.user.username }}">
+                                <img src="{{ data.user.profile.avatar.url }}" alt="{{ data.user.username }}" data-avatar-role="repeated-row" width="43" height="43" loading="lazy" decoding="async">
                                 {% if data.unread_count %}<span class="conversation-unread-dot"></span>{% endif %}
                             </span>
                             <span class="conversation-copy">
@@ -123,7 +123,7 @@
                                     <div class="mailbox-check">
                                         {% if not message.is_read %}<input type="checkbox" name="message_ids" value="{{ message.id }}" class="form-check-input message-select" aria-label="选择 {{ message.sender.username }} 的消息">{% else %}<span class="mailbox-check-placeholder"></span>{% endif %}
                                     </div>
-                                    <img src="{{ message.sender.profile.avatar.url }}" alt="{{ message.sender.username }}" class="mailbox-avatar">
+                                    <img src="{{ message.sender.profile.avatar.url }}" alt="{{ message.sender.username }}" class="mailbox-avatar" data-avatar-role="repeated-row" width="38" height="38" loading="lazy" decoding="async">
                                     <div class="mailbox-message-body">
                                         <div class="mailbox-message-top">
                                             <div><strong>{{ message.sender.username }}</strong>{% if not message.is_read %}<span class="mailbox-unread-label">未读</span>{% endif %}</div>
@@ -158,7 +158,7 @@
                             {% for message in sent_page.object_list %}
                             <article class="mailbox-message is-sent">
                                 <div class="mailbox-check"><span class="mailbox-sent-icon"><i class="bi bi-send"></i></span></div>
-                                <img src="{{ message.receiver.profile.avatar.url }}" alt="{{ message.receiver.username }}" class="mailbox-avatar">
+                                <img src="{{ message.receiver.profile.avatar.url }}" alt="{{ message.receiver.username }}" class="mailbox-avatar" data-avatar-role="repeated-row" width="38" height="38" loading="lazy" decoding="async">
                                 <div class="mailbox-message-body">
                                     <div class="mailbox-message-top">
                                         <div><strong>发送给 {{ message.receiver.username }}</strong><span class="mailbox-sent-label">已发出</span></div>

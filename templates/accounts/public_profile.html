@@ -7,7 +7,7 @@
     <section class="account-hero">
         <div class="account-hero-main">
             <div class="account-avatar-wrap">
-                <img src="{{ profile_user.profile.avatar.url }}" alt="{{ profile_user.username }}" class="account-avatar">
+                <img src="{{ profile_user.profile.avatar.url }}" alt="{{ profile_user.username }}" class="account-avatar" width="90" height="90" decoding="async">
                 {% if campus_verification %}<span class="account-avatar-status" title="已完成校园身份认证"><i class="bi bi-patch-check-fill"></i></span>{% endif %}
             </div>
             <div class="account-identity">

@@ -119,7 +119,7 @@
         <section class="content-card">
             <div class="card-section-heading"><h2><i class="bi bi-chat-square-text me-2"></i>留言讨论</h2><span>{{ item.comments.count }} 条</span></div>
             {% for comment in item.comments.all %}
-            <div class="comment-row"><img src="{{ comment.author.profile.avatar.url }}" alt="{{ comment.author.username }}" class="avatar-md"><div><div class="comment-meta"><strong>{{ comment.author.username }}</strong><span>{{ comment.created_at|date:'Y-m-d H:i' }}</span></div><p>{{ comment.content }}</p></div></div>
+            <div class="comment-row"><img src="{{ comment.author.profile.avatar.url }}" alt="{{ comment.author.username }}" class="avatar-md" data-avatar-role="repeated-row" width="48" height="48" loading="lazy" decoding="async"><div><div class="comment-meta"><strong>{{ comment.author.username }}</strong><span>{{ comment.created_at|date:'Y-m-d H:i' }}</span></div><p>{{ comment.content }}</p></div></div>
             {% empty %}<div class="empty-inline"><i class="bi bi-chat-square-heart"></i>还没有留言，来做第一个交流的人吧。</div>
             {% endfor %}
             {% if user.is_authenticated %}
@@ -131,7 +131,7 @@
     <div class="col-lg-4">
         <section class="seller-card content-card mb-4">
             <span class="eyebrow eyebrow-soft">卖家名片</span>
-            <div class="seller-profile mt-3"><img src="{{ item.seller.profile.avatar.url }}" alt="{{ item.seller.username }}" class="avatar-lg"><div><h2><a href="{% url 'public_profile' item.seller.id %}" class="text-decoration-none text-reset">{{ item.seller.username }}</a> {% if seller_verification %}<span class="campus-verified-badge" title="已完成校园邮箱认证"><i class="bi bi-patch-check-fill"></i> 校园认证</span>{% endif %}</h2><small>已发布 {{ item.seller.listed_items.count }} 件商品</small></div></div>
+            <div class="seller-profile mt-3"><img src="{{ item.seller.profile.avatar.url }}" alt="{{ item.seller.username }}" class="avatar-lg" width="64" height="64" decoding="async"><div><h2><a href="{% url 'public_profile' item.seller.id %}" class="text-decoration-none text-reset">{{ item.seller.username }}</a> {% if seller_verification %}<span class="campus-verified-badge" title="已完成校园邮箱认证"><i class="bi bi-patch-check-fill"></i> 校园认证</span>{% endif %}</h2><small>已发布 {{ item.seller.listed_items.count }} 件商品</small></div></div>
             {% if rating_summary.count %}<div class="seller-rating-summary mt-3"><span class="rating-stars" aria-label="平均 {{ rating_summary.average|floatformat:1 }} 星">{% for star in '12345' %}{% if forloop.counter <= rating_summary.average %}★{% else %}☆{% endif %}{% endfor %}</span><strong>{{ rating_summary.average|floatformat:1 }}</strong><span>来自 {{ rating_summary.count }} 条交易评价</span></div>{% else %}<p class="seller-rating-empty mt-3 mb-0"><i class="bi bi-star me-1"></i>暂时还没有交易评价</p>{% endif %}
             <div class="seller-reputation" aria-label="卖家交易概览">
                 <div class="seller-reputation-heading"><span><i class="bi bi-shield-check me-1"></i>交易概览</span><strong>{{ seller_reputation.label }}</strong></div>

@@ -15,7 +15,7 @@
 
     <div class="thread-layout">
         <aside class="thread-side-card">
-            <img src="{{ other_user.profile.avatar.url }}" alt="{{ other_user.username }}" class="thread-avatar">
+            <img src="{{ other_user.profile.avatar.url }}" alt="{{ other_user.username }}" class="thread-avatar" width="88" height="88" decoding="async">
             <h2 class="thread-side-name">{{ other_user.username }}</h2>
             <p class="thread-side-mail">{{ other_user.email }}</p>
 
@@ -37,7 +37,7 @@
 
         <section class="thread-panel">
             <div class="thread-panel-head">
-                <span class="thread-panel-avatar"><img src="{{ other_user.profile.avatar.url }}" alt="{{ other_user.username }}"></span>
+                <span class="thread-panel-avatar"><img src="{{ other_user.profile.avatar.url }}" alt="{{ other_user.username }}" width="40" height="40" decoding="async"></span>
                 <div>
                     <strong>{{ other_user.username }}</strong>
                     <small>私信会话</small>
@@ -48,7 +48,7 @@
                 {% for message in messages_list %}
                 <div class="msg-row {% if message.sender == request.user %}is-mine{% endif %}">
                     {% if message.sender != request.user %}
-                    <img src="{{ message.sender.profile.avatar.url }}" alt="{{ message.sender.username }}" class="msg-avatar">
+                    <img src="{{ message.sender.profile.avatar.url }}" alt="{{ message.sender.username }}" class="msg-avatar" data-avatar-role="repeated-row" width="34" height="34" loading="lazy" decoding="async">
                     {% endif %}
 
                     <div class="msg-bubble {% if message.sender == request.user %}is-sent{% else %}is-received{% endif %}">
@@ -60,7 +60,7 @@
                     </div>
 
                     {% if message.sender == request.user %}
-                    <img src="{{ message.sender.profile.avatar.url }}" alt="{{ message.sender.username }}" class="msg-avatar">
+                    <img src="{{ message.sender.profile.avatar.url }}" alt="{{ message.sender.username }}" class="msg-avatar" data-avatar-role="repeated-row" width="34" height="34" loading="lazy" decoding="async">
                     {% endif %}
                 </div>
                 {% empty %}
