@@ -312,6 +312,13 @@ class LostFoundPhotoFormTests(TestCase):
         self.assertContains(new_form, 'aria-live="polite"')
         self.assertContains(new_form, '图片过大：单张不能超过 10 MB，请压缩后再选择。')
 
+    def test_the_size_guard_script_is_a_page_script_not_inline_content(self):
+        html = self.client.get(reverse('new_lost_found')).content.decode('utf-8')
+        content_end = html.index('</main>')
+        script_start = html.index('const input = document.getElementById')
+        self.assertGreater(script_start, content_end)
+        self.assertLess(script_start, html.index('</body>'))
+
     def test_the_stylesheet_styles_the_photo_status(self):
         css = (settings.BASE_DIR / 'static' / 'css' / 'style.css').read_text(
             encoding='utf-8',
