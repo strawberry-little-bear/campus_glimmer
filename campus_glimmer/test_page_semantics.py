@@ -1210,6 +1210,20 @@ class NavigationSemanticsTests(DemoContentMixin, TestCase):
         self.assertEqual(main.tag, 'main')
         self.assertEqual(main.attrs.get('tabindex'), '-1')
 
+    def test_mobile_nav_toggle_has_stable_name_and_collapse_state(self):
+        response = self.client.get(reverse('home'))
+
+        builder = _parse(response.content.decode('utf-8'))
+        toggles = [
+            node for node in _iter_nodes(builder.root, {'button'})
+            if node.attrs.get('data-bs-toggle') == 'collapse'
+        ]
+        self.assertEqual(len(toggles), 1)
+        toggle = toggles[0]
+        self.assertEqual(toggle.attrs.get('aria-controls'), 'mainNav')
+        self.assertEqual(toggle.attrs.get('aria-expanded'), 'false')
+        self.assertEqual(toggle.attrs.get('aria-label'), '主导航菜单')
+
     def test_only_the_matching_top_level_section_is_marked_current(self):
         problems = []
         for label, name, args, expected in self.CASES:
