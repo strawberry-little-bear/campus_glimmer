@@ -48,6 +48,18 @@ class FavoritePaginationTests(TestCase):
         self.assertContains(last_page, '第 13–13 件 · 共 13 件')
         self.assertNotContains(first_page, '别人的收藏')
 
+    def test_collection_change_control_has_an_explicit_submission(self):
+        """分组控件必须给键盘和读屏用户一个明确的提交动作。"""
+        self.make_favorite('心愿单分组控件测试')
+        self.client.force_login(self.user)
+
+        response = self.client.get(reverse('favorite_list'))
+
+        self.assertContains(response, 'name="collection_id"')
+        self.assertNotContains(response, 'onchange="this.form.submit()"')
+        self.assertContains(response, 'type="submit"')
+        self.assertContains(response, '保存心愿单分组')
+
     def test_collection_filter_and_total_count_are_kept_across_pages(self):
         collection = FavoriteCollection.objects.create(
             user=self.user, name='教材与复习资料',

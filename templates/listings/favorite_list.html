@@ -42,7 +42,7 @@
     <section class="col-lg-9">
         <div class="content-card mb-3 favorite-list-heading">
             <div>
-                <span class="eyebrow eyebrow-soft">{% if selected_collection %}Current collection{% else %}All saved items{% endif %}</span>
+                <span class="eyebrow eyebrow-soft">{% if selected_collection %}当前分组{% else %}全部收藏{% endif %}</span>
                 <h2 class="h4 mb-0">{% if selected_collection %}{{ selected_collection.name }}{% else %}全部收藏{% endif %}</h2>
             </div>
             <span class="favorite-result-summary">
@@ -58,12 +58,16 @@
                     <input type="hidden" name="next" value="{{ request.get_full_path }}">
                     <div class="input-group input-group-sm">
                         <span class="input-group-text"><i class="bi bi-folder2"></i></span>
-                        <select name="collection_id" class="form-select" aria-label="选择心愿单分组" onchange="this.form.submit()">
+                        <select name="collection_id" class="form-select" aria-label="选择心愿单分组">
                             <option value="">未分组</option>
                             {% for collection in collections %}
                             <option value="{{ collection.id }}" {% if favorite.collection_id == collection.id %}selected{% endif %}>{{ collection.name }}</option>
                             {% endfor %}
                         </select>
+                        <button class="btn btn-outline-primary" type="submit">
+                            <i class="bi bi-check-lg" aria-hidden="true"></i>
+                            <span class="visually-hidden">保存心愿单分组</span>
+                        </button>
                     </div>
                 </form>
             </div>
