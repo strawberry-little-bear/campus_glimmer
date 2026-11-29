@@ -131,7 +131,13 @@ class SavedSearchLiveMatchLinkTests(TestCase):
         self.client.force_login(self.user)
         response = self.client.get(reverse('saved_search_list'))
         # 待提醒这一项必须仍然是 span，不能变成可点的链接。
-        self.assertContains(response, '<span class="saved-search-metric"><i class="bi bi-collection"></i>待提醒')
+        # 图标标签保留装饰语义属性，但测试只锁定图标、文案和不可点的容器。
+        self.assertRegex(
+            response.content.decode('utf-8'),
+            r'<span class="saved-search-metric">'
+            r'<i class="[^"]*bi-collection[^"]*"[^>]*></i>'
+            r'待提醒 0 条</span>',
+        )
 
     def test_link_reproduces_the_same_result_set_as_the_counted_number(self):
         saved_search = SavedSearch.objects.create(
