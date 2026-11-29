@@ -123,6 +123,48 @@ class NotificationDateGroupViewTests(TestCase):
         self.assertContains(response, 'notification-bulk-form')
         self.assertContains(response, 'notification-select-all')
 
+    def test_list_orders_merged_rows_by_latest_occurrence(self):
+        merged = Notification.objects.create(
+            recipient=self.user, kind='message_received',
+            title='被合并的通知', message='最近一次发生应该排在最前。',
+        )
+        plain = Notification.objects.create(
+            recipient=self.user, kind='order_status',
+            title='普通通知', message='按创建时间排在其后。',
+        )
+        older = Notification.objects.create(
+            recipient=self.user, kind='report_update',
+            title='较早的通知', message='没有聚合更新时间。',
+        )
+        now = timezone.now()
+        Notification.objects.filter(pk=merged.pk).update(
+            created_at=now - timedelta(days=3),
+            last_occurred_at=now - timedelta(minutes=5),
+        )
+        Notification.objects.filter(pk=plain.pk).update(
+            created_at=now - timedelta(minutes=10),
+        )
+        yesterday_noon = timezone.make_aware(timezone.datetime.combine(
+            timezone.localtime(now).date() - timedelta(days=1),
+            timezone.datetime.min.time(),
+        ))
+        Notification.objects.filter(pk=older.pk).update(
+            created_at=yesterday_noon,
+        )
+        merged.refresh_from_db()
+        plain.refresh_from_db()
+        older.refresh_from_db()
+
+        response = self.client.get(reverse('notification_list'))
+
+        self.assertEqual(response.status_code, 200)
+        rows = list(response.context['notifications'].object_list)
+        self.assertEqual(rows, [merged, plain, older])
+        groups = response.context['notification_date_groups']
+        self.assertEqual([group['label'] for group in groups], ['今天', '昨天'])
+        self.assertEqual(groups[0]['notifications'], [merged, plain])
+        self.assertEqual(groups[1]['notifications'], [older])
+
     def test_empty_page_keeps_empty_state(self):
         response = self.client.get(reverse('notification_list'))
 

@@ -16191,6 +16191,12 @@ def notification_list(request):
         )
 
     notifications = notifications.select_related('actor', 'item', 'order__item', 'demand')
+    # The display time of a merged notification is its latest occurrence, not the
+    # first delivery. Keeping the default created_at order would leave an old row
+    # buried even when `last_occurred_at` has just moved it to today.
+    notifications = notifications.annotate(
+        display_occurred_at=Coalesce('last_occurred_at', 'created_at'),
+    ).order_by('-display_occurred_at', '-created_at')
     paginator = Paginator(notifications, 20)
     page = paginator.get_page(request.GET.get('page'))
 
