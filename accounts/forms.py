@@ -72,7 +72,9 @@ class ProfileUpdateForm(StyledFormMixin, forms.ModelForm):
         fields = ['avatar', 'bio', 'student_id', 'wechat', 'phone']
         labels = {'avatar': '头像', 'bio': '个人简介', 'student_id': '学号', 'wechat': '微信', 'phone': '电话'}
         widgets = {
-            'avatar': forms.ClearableFileInput(attrs={'accept': 'image/*'}),
+            # 纯文件输入：清除复选框会把 False 写进头像路径，产品也不提供
+            # “清除头像”入口（未上传时自动回落默认头像）。
+            'avatar': forms.FileInput(attrs={'accept': 'image/*'}),
             'bio': forms.Textarea(attrs={'rows': 4, 'placeholder': '介绍一下自己吧～'}),
         }
         help_texts = {

@@ -3,8 +3,11 @@
 
 from io import BytesIO
 
+from django.conf import settings
+from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
+from django.urls import reverse
 from PIL import Image
 
 from .forms import ProfileUpdateForm
@@ -56,6 +59,33 @@ class NormalizeAvatarImageTests(TestCase):
 
         with self.assertRaises(ValueError):
             normalize_avatar_image(upload)
+
+
+class AvatarUploadFastFeedbackTests(TestCase):
+    """超限头像应当当场被前端拦下，而不是等提交后才失败。"""
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username='avatar-feedback', password='safe-password-123',
+        )
+        self.client.force_login(self.user)
+
+    def test_edit_page_announces_upload_feedback_and_limit(self):
+        response = self.client.get(reverse('edit_profile'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'aria-live="polite"')
+        self.assertContains(response, '头像不能超过 5 MB，请压缩后再上传。')
+        # 纯文件输入不应再带出 widget 自带的清除复选框。
+        self.assertNotContains(response, 'name="avatar-clear"')
+
+    def test_stylesheet_styles_the_avatar_status(self):
+        css = (settings.BASE_DIR / 'static' / 'css' / 'style.css').read_text(
+            encoding='utf-8',
+        )
+
+        self.assertIn('.profile-avatar-status', css)
+        self.assertIn('.profile-avatar-status.is-error', css)
 
 
 class ProfileUpdateAvatarTests(TestCase):

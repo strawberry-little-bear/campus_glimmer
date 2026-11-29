@@ -60,6 +60,7 @@
                             <label for="{{ field.id_for_label }}">{{ field.label }}</label>
                             {% if field.errors %}<div class="text-danger small mt-1" id="{{ field.id_for_label }}_error">{{ field.errors|striptags }}</div>{% endif %}
                             {{ field }}
+                            <p id="avatar-input-status" class="profile-avatar-status" role="status" aria-live="polite"></p>
                             {% if field.help_text %}<div class="form-text" id="{{ field.id_for_label }}_helptext">{{ field.help_text }}</div>{% endif %}
                         </div>
                         {% endif %}
@@ -120,16 +121,31 @@
         const avatarPreview = document.getElementById('avatar-preview');
         if (!avatarInput || !avatarPreview) return;
 
+        // 与服务端硬上限保持一致（accounts.image_processing）。
+        const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
+        const avatarStatus = document.getElementById('avatar-input-status');
+
         avatarInput.addEventListener('change', function() {
-            if (this.files && this.files[0]) {
-                const reader = new FileReader();
-
-                reader.onload = function(e) {
-                    avatarPreview.src = e.target.result;
-                };
-
-                reader.readAsDataURL(this.files[0]);
+            if (!this.files || !this.files[0]) {
+                avatarStatus.textContent = '';
+                avatarStatus.classList.remove('is-error');
+                return;
             }
+            const file = this.files[0];
+            if (file.size > MAX_AVATAR_BYTES) {
+                // 超限文件当场拦下，不用等提交后才发现被拒。
+                avatarStatus.textContent = '头像不能超过 5 MB，请压缩后再上传。';
+                avatarStatus.classList.add('is-error');
+                this.value = '';
+                return;
+            }
+            avatarStatus.textContent = '已选择图片，可在上方预览。';
+            avatarStatus.classList.remove('is-error');
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                avatarPreview.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
         });
     });
 </script>
