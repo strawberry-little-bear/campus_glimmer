@@ -162,7 +162,6 @@ const createSearchSuggestController = function (options) {
             option.setAttribute('role', 'option');
             option.setAttribute('aria-selected', 'false');
             option.id = `${suggestionMenu.id}-option-${index}`;
-            option.dataset.index = String(index);
             option.innerHTML = `<span class="search-suggest-icon"><i class="bi ${suggestion.kind === 'category' ? 'bi-grid' : suggestion.kind === 'location' ? 'bi-geo-alt' : 'bi-clock-history'}" aria-hidden="true"></i></span><span class="search-suggest-main"><strong></strong><small></small></span>`;
             option.querySelector('strong').textContent = suggestion.text;
             option.querySelector('small').textContent = `${suggestion.label}${suggestion.meta ? ` · ${suggestion.meta}` : ''}`;
