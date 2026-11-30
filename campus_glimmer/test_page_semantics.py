@@ -1670,7 +1670,8 @@ class DecorativeIconSemanticsTests(SimpleTestCase):
     图标字体的字符会被读屏软件念成无意义的字形名，或者像正文一样制造噪声。
     语义必须放在可见文本、aria-label 或父级控件上；图标本身用
     aria-hidden="true" 明确排除。静态扫描所有模板源，可以覆盖循环、空状态和
-    渲染态演示数据碰不到的分支。
+    渲染态演示数据碰不到的分支；JS 生成的 DOM 也要扫，否则搜索建议和未读
+    提醒会绕过模板契约。
     """
 
     TAG = re.compile(r'<\w+\b[^>]*>', re.I)
@@ -1702,6 +1703,32 @@ class DecorativeIconSemanticsTests(SimpleTestCase):
         self.assertEqual(
             offenders, [],
             '装饰图标会污染可访问性树：\n' + '\n'.join('  ' + item for item in offenders),
+        )
+
+
+    def test_js_generated_bootstrap_icons_are_marked_decorative(self):
+        """模板里标得再全，也不能让 JS 拼出的动态图标绕过同一条规则。"""
+        offenders = []
+        total = 0
+        for script in sorted((PROJECT_ROOT / 'static' / 'js').glob('*.js')):
+            relative = script.relative_to(PROJECT_ROOT).as_posix()
+            text = script.read_text(encoding='utf-8')
+            for match in self.TAG.finditer(text):
+                class_match = self.CLASS.search(match.group(0))
+                if not class_match or not self._is_bootstrap_icon(class_match.group(1)):
+                    continue
+                total += 1
+                hidden = self.HIDDEN.search(match.group(0))
+                if not hidden or hidden.group(1).strip().lower() != 'true':
+                    line = text.count('\n', 0, match.start()) + 1
+                    offenders.append('%s:%d 的动态 Bootstrap 图标缺 aria-hidden="true"' % (
+                        relative, line))
+
+        self.assertGreater(total, 0, '没有扫到 JS 生成的 Bootstrap 图标，检查逻辑失效了')
+        self.assertEqual(
+            offenders, [],
+            '动态生成的装饰图标也会进入可访问性树：\n'
+            + '\n'.join('  ' + item for item in offenders),
         )
 
 

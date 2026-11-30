@@ -163,7 +163,7 @@ const createSearchSuggestController = function (options) {
             option.setAttribute('aria-selected', 'false');
             option.id = `${suggestionMenu.id}-option-${index}`;
             option.dataset.index = String(index);
-            option.innerHTML = `<span class="search-suggest-icon"><i class="bi ${suggestion.kind === 'category' ? 'bi-grid' : suggestion.kind === 'location' ? 'bi-geo-alt' : 'bi-clock-history'}"></i></span><span class="search-suggest-main"><strong></strong><small></small></span>`;
+            option.innerHTML = `<span class="search-suggest-icon"><i class="bi ${suggestion.kind === 'category' ? 'bi-grid' : suggestion.kind === 'location' ? 'bi-geo-alt' : 'bi-clock-history'}" aria-hidden="true"></i></span><span class="search-suggest-main"><strong></strong><small></small></span>`;
             option.querySelector('strong').textContent = suggestion.text;
             option.querySelector('small').textContent = `${suggestion.label}${suggestion.meta ? ` · ${suggestion.meta}` : ''}`;
             option.addEventListener('click', function () {
@@ -516,7 +516,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const toast = document.createElement('div');
         toast.className = 'unread-toast';
-        toast.innerHTML = '<div class="unread-toast-icon"><i class="bi bi-bell"></i></div><div class="unread-toast-body"><strong></strong><span></span><div class="unread-toast-links"></div></div><button type="button" class="unread-toast-close" aria-label="关闭提醒"><i class="bi bi-x"></i></button>';
+        toast.innerHTML = '<div class="unread-toast-icon"><i class="bi bi-bell" aria-hidden="true"></i></div><div class="unread-toast-body"><strong></strong><span></span><div class="unread-toast-links"></div></div><button type="button" class="unread-toast-close" aria-label="关闭提醒"><i class="bi bi-x" aria-hidden="true"></i></button>';
         toast.querySelector('strong').textContent = '有新的站内动态';
         toast.querySelector('span').textContent = summary.join(' · ');
         const links = toast.querySelector('.unread-toast-links');
