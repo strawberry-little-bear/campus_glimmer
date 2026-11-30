@@ -8680,6 +8680,8 @@ a { color: inherit; text-decoration: none; }
 .bulk-listing-row-fields { row-gap: 14px; column-gap: 14px; }
 .bulk-listing-row-note { display: flex; align-items: flex-start; gap: 8px; margin-top: 16px; padding: 10px 12px; border: 1px dashed #cbe0d2; border-radius: 12px; color: #4d5f56; background: #fbfdfb; font-size: .8rem; line-height: 1.6; }
 .bulk-listing-row-note i { margin-top: 2px; color: var(--primary); }
+.bulk-listing-row.is-deleting { opacity: .68; border-color: #f0d8b6; border-style: dashed; background: linear-gradient(165deg, #fffcf5, #fdf7ec); transition: opacity .18s ease, border-color .18s ease, background .18s ease; }
+.bulk-listing-row.is-deleting > .bulk-listing-row-head strong { color: #a05a24; }
 @media (max-width: 575px) {
     .bulk-listing-row { padding: 13px; border-radius: 14px; }
     .bulk-listing-row-head { flex-wrap: wrap; align-items: flex-start; gap: 8px; }
