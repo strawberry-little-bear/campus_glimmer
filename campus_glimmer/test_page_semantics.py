@@ -2544,3 +2544,53 @@ class UnreadToastRegionAnnouncementTests(SimpleTestCase):
         text = (PROJECT_ROOT / 'static' / 'js' / 'main.js').read_text(encoding='utf-8')
         self.assertIn('toastRegion.prepend(toast);', text,
                       'toast 不再作为新增节点进入区域时，需要重新评估播报策略')
+
+
+class StylesheetBraceBalanceTests(SimpleTestCase):
+    """样式表括号必须配平：少一个闭合括号，后面的规则整段失效。
+
+    这是发生过一次的真实事故：style.css 在某处少写一个闭合括号后，
+    浏览器从那个位置起把后续全部规则按无效语法丢弃，新页面样式看似
+    「没生效」，且没有任何构建报错。CSS 解析是静默容错的，只有静态
+    扫描能在提交前拦住这类回归。注释和字符串里的括号先剥掉，避免
+    把 content: "{" 这类合法内容误判成语法错误。
+    """
+
+    COMMENT = re.compile(r'/\*.*?\*/', re.S)
+    STRING = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'')
+
+    @classmethod
+    def _code_without_comments_and_strings(cls, css_path):
+        text = css_path.read_text(encoding='utf-8')
+        text = cls.COMMENT.sub('', text)
+        return cls.STRING.sub('', text)
+
+    def test_stylesheet_braces_are_balanced(self):
+        problems = []
+        seen_any = False
+        for css_path in sorted((PROJECT_ROOT / 'static' / 'css').glob('*.css')):
+            seen_any = True
+            relative = css_path.relative_to(PROJECT_ROOT).as_posix()
+            code = self._code_without_comments_and_strings(css_path)
+            depth = 0
+            unclosed_lines = None
+            for line_number, line in enumerate(
+                    code.splitlines(), start=1):
+                for character in line:
+                    if character == '{':
+                        depth += 1
+                    elif character == '}':
+                        depth -= 1
+                        if depth < 0:
+                            problems.append(
+                                '%s:%d 出现多余的 }' % (relative, line_number))
+                            depth = 0
+            if depth > 0:
+                unclosed_lines = depth
+                problems.append(
+                    '%s 还有 %d 个 { 没有闭合：浏览器会从第一个未闭合规则起'
+                    '丢弃后续全部样式' % (relative, unclosed_lines))
+        self.assertTrue(seen_any, '没有扫到任何样式表，检查逻辑失效了')
+        self.assertEqual(
+            problems, [],
+            '样式表括号配平被破坏：\n' + '\n'.join('  ' + item for item in problems))
