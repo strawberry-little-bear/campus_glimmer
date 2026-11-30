@@ -2474,3 +2474,40 @@ class UnreadBadgeLiveRegionGuardTests(SimpleTestCase):
         self.assertLess(
             label_guard, label_write,
             '标签的值比对必须发生在 textContent 写入之前')
+
+
+class UnreadToastFocusSafetyTests(SimpleTestCase):
+    """自动消失的 toast 不能抽走键盘焦点。
+
+    未读提醒包含链接和关闭按钮，9 秒后自动移除。如果移除瞬间键盘焦点
+    还在 toast 里，焦点会掉回 body，Tab 序列从页面顶部重新开始。这里
+    静态锁定三条防线：焦点进入时暂停计时、焦点真正移出才恢复计时、
+    移除前把还在 toast 内的焦点送回导航上的未读入口。
+    """
+
+    SCRIPT = PROJECT_ROOT / 'static' / 'js' / 'main.js'
+
+    def _script_text(self):
+        return self.SCRIPT.read_text(encoding='utf-8')
+
+    def test_toast_pauses_autodismiss_while_focus_is_inside(self):
+        text = self._script_text()
+        self.assertIn("toast.addEventListener('focusin'", text,
+                      'toast 没有监听 focusin，焦点在里面时计时照走')
+        self.assertIn("toast.addEventListener('focusout'", text,
+                      'toast 没有监听 focusout，计时无法恢复')
+
+    def test_focusout_inside_toast_does_not_restart_timer(self):
+        text = self._script_text()
+        self.assertIn(
+            'if (toast.contains(event.relatedTarget)) return;', text,
+            '焦点在 toast 内部移动会被 focusout 误判为移出并重置计时')
+
+    def test_focus_is_returned_to_nav_anchor_before_removal(self):
+        text = self._script_text()
+        guard = text.find('if (toast.contains(document.activeElement)) unreadAnchor.focus();')
+        removal = text.find('toast.remove();', guard)
+        self.assertGreaterEqual(guard, 0,
+                                '移除 toast 前没有把 toast 内的键盘焦点送回未读入口')
+        self.assertGreater(removal, guard,
+                           '焦点兜底必须发生在 toast.remove() 之前')

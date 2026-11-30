@@ -534,11 +534,26 @@ document.addEventListener('DOMContentLoaded', function () {
             link.textContent = `${entry.type === 'message' ? '私信' : '通知'}：${entry.title || entry.message || '查看详情'}`;
             links.appendChild(link);
         });
-        toast.querySelector('.unread-toast-close').addEventListener('click', function () {
+        // toast 里有可交互的链接和关闭按钮：焦点在里面时不能定时把内容
+        // 抽走，否则键盘焦点会掉回 body；移除前也要先把焦点送回导航上的
+        // 未读入口。
+        let toastTimer = 0;
+        const dismissToast = function () {
+            if (toastTimer) { window.clearTimeout(toastTimer); toastTimer = 0; }
+            if (toast.contains(document.activeElement)) unreadAnchor.focus();
             toast.remove();
+        };
+        toast.querySelector('.unread-toast-close').addEventListener('click', dismissToast);
+        toast.addEventListener('focusin', function () {
+            if (toastTimer) { window.clearTimeout(toastTimer); toastTimer = 0; }
+        });
+        toast.addEventListener('focusout', function (event) {
+            if (toast.contains(event.relatedTarget)) return;
+            if (toastTimer) return;
+            toastTimer = window.setTimeout(dismissToast, 9000);
         });
         toastRegion.prepend(toast);
-        window.setTimeout(function () { toast.remove(); }, 9000);
+        toastTimer = window.setTimeout(dismissToast, 9000);
     };
 
     const refreshUnreadCounts = function () {
