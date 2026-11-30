@@ -2594,3 +2594,65 @@ class StylesheetBraceBalanceTests(SimpleTestCase):
         self.assertEqual(
             problems, [],
             '样式表括号配平被破坏：\n' + '\n'.join('  ' + item for item in problems))
+
+
+class TemplateBlockTagBalanceTests(SimpleTestCase):
+    """模板块级标签必须配平：错配只在特定分支数据下才炸。
+
+    Django 的模板解析是懒加载的：{% if %}/{% endif %} 错配的模板只有
+    被渲染时才抛 TemplateSyntaxError，而全量测试只点亮当前数据恰好
+    走到的分支——错误页、邮件模板、他人视角的区块都可能漏测。这里
+    静态扫描全部模板源，检查成对块级标签的开闭与嵌套顺序，把这类
+    回归拦在提交前。注意 {% verbatim %} 内部出现 {% %} 形似标签时
+    会误报，当前项目未使用该标签；若将来引入需先把扫描升级为
+    verbatim 感知。
+    """
+
+    TAG = re.compile(r'{%\s*(\w+)(.*?)%\s*}', re.S)
+    PAIRS = {
+        'if': 'endif', 'ifchanged': 'endifchanged', 'for': 'endfor',
+        'block': 'endblock', 'spaceless': 'endspaceless',
+        'autoescape': 'endautoescape', 'comment': 'endcomment',
+        'verbatim': 'endverbatim', 'with': 'endwith', 'filter': 'endfilter',
+        'localize': 'endlocalize', 'timezone': 'endtimezone',
+        'language': 'endlanguage',
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.start_tags = {name: name for name in cls.PAIRS}
+        cls.end_tags = {end: start for start, end in cls.PAIRS.items()}
+
+    def test_block_tags_are_balanced(self):
+        problems = []
+        total_blocks = 0
+        for template in sorted(TEMPLATES_DIR.rglob('*.html')):
+            relative = template.relative_to(PROJECT_ROOT).as_posix()
+            text = template.read_text(encoding='utf-8')
+            stack = []
+            for match in self.TAG.finditer(text):
+                name = match.group(1)
+                line = text.count('\n', 0, match.start()) + 1
+                if name in self.start_tags:
+                    stack.append((name, line))
+                    total_blocks += 1
+                elif name in self.end_tags:
+                    opener = self.end_tags[name]
+                    if not stack or stack[-1][0] != opener:
+                        problems.append(
+                            '%s:%d 的 %s 没有匹配的 %s' % (
+                                relative, line, name, opener))
+                        # 尽力恢复栈状态，继续找同一文件里后续的问题。
+                        for index in range(len(stack) - 1, -1, -1):
+                            if stack[index][0] == opener:
+                                del stack[index:]
+                                break
+                    else:
+                        stack.pop()
+            for name, line in stack:
+                problems.append('%s:%d 的 %s 没有闭合' % (relative, line, name))
+        self.assertGreater(total_blocks, 0, '没有扫到任何块级标签，检查逻辑失效了')
+        self.assertEqual(
+            problems, [],
+            '模板块级标签配平被破坏：\n' + '\n'.join('  ' + item for item in problems))
