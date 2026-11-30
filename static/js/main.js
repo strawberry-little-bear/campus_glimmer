@@ -496,13 +496,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const updateUnreadBadge = function (type, count) {
         const safeCount = Number.isFinite(count) ? Math.max(0, count) : 0;
+        const displayCount = safeCount > 99 ? '99+' : String(safeCount);
+        // 徽标挂了 aria-live，30 秒轮询每轮都重写同一串数字的话，
+        // 读屏软件会被反复打断；这里只在值真的变化时才动 DOM。
         document.querySelectorAll(`[data-unread-badge="${type}"]`).forEach(function (badge) {
-            badge.textContent = safeCount > 99 ? '99+' : String(safeCount);
+            if (badge.dataset.appliedCount === displayCount) return;
+            badge.textContent = displayCount;
+            badge.dataset.appliedCount = displayCount;
             badge.classList.toggle('d-none', safeCount === 0);
         });
         document.querySelectorAll(`[data-unread-label="${type}"]`).forEach(function (label) {
             const baseText = label.textContent.replace(/（\d+\+?）$/, '');
-            label.textContent = safeCount > 0 ? `${baseText}（${safeCount > 99 ? '99+' : safeCount}）` : baseText;
+            const nextText = safeCount > 0 ? `${baseText}（${displayCount}）` : baseText;
+            if (label.dataset.appliedLabel === nextText) return;
+            label.textContent = nextText;
+            label.dataset.appliedLabel = nextText;
         });
     };
 

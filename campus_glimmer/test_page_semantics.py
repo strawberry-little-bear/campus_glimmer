@@ -2434,3 +2434,43 @@ class FilterPanelFlexTests(SimpleTestCase):
             problems, [],
             '筛选行的折行兜底被改坏了：\n'
             + '\n'.join('  ' + item for item in problems))
+
+
+class UnreadBadgeLiveRegionGuardTests(SimpleTestCase):
+    """未读徽标挂了 aria-live，轮询不能反复重写没变化的数字。
+
+    未读数每 30 秒轮询一次，但绝大多数轮询之间数字并没有变。如果
+    updateUnreadBadge 无条件重写 textContent，读屏软件会周期性地把同一个
+    「3」再播一遍，把用户正在读的内容打断。这里静态锁定写入前必须先比对
+    已应用值：徽标和折叠态标签都只在值变化时才动 DOM。
+    """
+
+    SCRIPT = PROJECT_ROOT / 'static' / 'js' / 'main.js'
+    BADGE_GUARD = 'badge.dataset.appliedCount'
+    LABEL_GUARD = 'label.dataset.appliedLabel'
+
+    def _script_text(self):
+        return self.SCRIPT.read_text(encoding='utf-8')
+
+    def test_badge_write_is_guarded_by_applied_value(self):
+        text = self._script_text()
+        self.assertIn(
+            self.BADGE_GUARD, text,
+            '未读徽标重写前没有比对已应用值，aria-live 会被轮询反复打断')
+        self.assertIn(self.LABEL_GUARD, text,
+                      '折叠态未读标签重写前没有比对已应用值，轮询会持续触碰 DOM')
+
+    def test_guard_runs_before_writing_badge_text(self):
+        text = self._script_text()
+        badge_guard = text.find(self.BADGE_GUARD)
+        label_guard = text.find(self.LABEL_GUARD)
+        self.assertGreaterEqual(badge_guard, 0)
+        self.assertGreaterEqual(label_guard, 0)
+        badge_write = text.find('badge.textContent =', badge_guard)
+        label_write = text.find('label.textContent =', label_guard)
+        self.assertLess(
+            badge_guard, badge_write,
+            '徽标的值比对必须发生在 textContent 写入之前')
+        self.assertLess(
+            label_guard, label_write,
+            '标签的值比对必须发生在 textContent 写入之前')
