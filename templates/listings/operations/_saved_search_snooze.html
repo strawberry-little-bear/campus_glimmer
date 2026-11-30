@@ -115,6 +115,7 @@
     </div>
 
     <div class="ops-footer-note text-start mt-3"><i class="bi bi-moon-stars me-1" aria-hidden="true"></i><strong>静默时长这一项报不了，如实不报。</strong><code>quiet_until</code> 只存结束时刻，站内没有任何字段记下用户是什么时候按下暂停键的——<code>updated_at</code> 每次保存都被覆盖，而节奏表单每次都写这个字段，改频率、改条数、清空静默都会刷新它，所以它连「最后一次改动」都不是一个可靠的信号。为「正在静默」和「早已过期」两档反推一个时长，等于编一个数据出来。本模块也不改 <code>send_saved_search_digest</code> 的跳过逻辑、不自动替任何人结束静默。
+    </div>
     {% endif %}
 </section>
 

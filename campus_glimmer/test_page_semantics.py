@@ -2656,3 +2656,72 @@ class TemplateBlockTagBalanceTests(SimpleTestCase):
         self.assertEqual(
             problems, [],
             '模板块级标签配平被破坏：\n' + '\n'.join('  ' + item for item in problems))
+
+
+class HtmlStructuralTagBalanceTests(SimpleTestCase):
+    """结构容器标签必须配平：浏览器会静默修，错误没人看见。
+
+    HTML 解析是静默容错的：少一个 </div> 或多一个 </section>，浏览器
+    自动补/忽略，页面看起来一切正常，真实 DOM 却和作者意图不一致，
+    后续往模板里加内容时会把新节点挂到错误的层级上。真实发生过：
+    notifications.html 每个日期分组少一个 </div>、结尾多一个
+    </section>，都是靠这类扫描找出来的。可选闭合标签（p、li、tr、td
+    等）按 HTML 规则允许省略，不纳入检查；这里只锁结构容器标签。
+    """
+
+    STRUCTURAL = (
+        'div', 'section', 'article', 'header', 'footer', 'nav', 'main',
+        'aside', 'form', 'table', 'thead', 'tbody', 'tfoot', 'ul', 'ol',
+        'dl', 'figure', 'blockquote', 'button', 'a', 'select', 'textarea',
+        'template', 'details', 'dialog', 'picture', 'svg', 'script',
+        'style', 'iframe', 'video', 'audio',
+    )
+    HTML_COMMENT = re.compile(r'<!--.*?-->', re.S)
+    DJANGO_COMMENT = re.compile(r'\{#.*?#\}', re.S)
+
+    def test_structural_tags_are_balanced(self):
+        open_pattern = re.compile(
+            r'<(' + '|'.join(self.STRUCTURAL) + r')\b[^>]*?(/?)>', re.I)
+        close_pattern = re.compile(
+            r'</(' + '|'.join(self.STRUCTURAL) + r')\s*>', re.I)
+        problems = []
+        total_opens = 0
+        for template in sorted(TEMPLATES_DIR.rglob('*.html')):
+            relative = template.relative_to(PROJECT_ROOT).as_posix()
+            text = template.read_text(encoding='utf-8')
+            text = self.HTML_COMMENT.sub('', text)
+            text = self.DJANGO_COMMENT.sub('', text)
+            events = []
+            for match in open_pattern.finditer(text):
+                if match.group(2):
+                    continue
+                line = text.count('\n', 0, match.start()) + 1
+                events.append((match.start(), 'open', match.group(1).lower(), line))
+            for match in close_pattern.finditer(text):
+                line = text.count('\n', 0, match.start()) + 1
+                events.append((match.start(), 'close', match.group(1).lower(), line))
+            events.sort()
+            stack = []
+            for _, kind, name, line in events:
+                if kind == 'open':
+                    stack.append((name, line))
+                    total_opens += 1
+                else:
+                    if not stack or stack[-1][0] != name:
+                        expected = stack[-1][0] if stack else '空栈'
+                        problems.append(
+                            '%s:%d 的 </%s> 没有匹配的 <%s>（栈顶是 %s）' % (
+                                relative, line, name, name, expected))
+                        for index in range(len(stack) - 1, -1, -1):
+                            if stack[index][0] == name:
+                                del stack[index:]
+                                break
+                    else:
+                        stack.pop()
+            for name, line in stack:
+                problems.append('%s:%d 的 <%s> 没有闭合' % (relative, line, name))
+        self.assertGreater(
+            total_opens, 0, '没有扫到任何结构标签，检查逻辑失效了')
+        self.assertEqual(
+            problems, [],
+            '结构容器标签配平被破坏：\n' + '\n'.join('  ' + item for item in problems))
