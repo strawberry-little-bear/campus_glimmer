@@ -95,9 +95,6 @@
         <input type="hidden" name="bulk_import_token" value="{{ import_token }}">
         {% endif %}
 
-        {# 无效提交时由共享错误摘要片段统一汇总：
-            共享样式表单字段、formset 非字段错误（如“请至少填写一条商品”）
-            以及每一行的字段错误，避免错误只能在行内逐个发现。 #}
         {% include 'includes/form_error_summary.html' with form=settings_form formset=formset %}
 
         <div class="form-section">
@@ -174,15 +171,15 @@
             {{ formset.management_form }}
             <div id="bulk-listing-rows">
                 {% for form in formset %}
-                <div class="bulk-listing-row border rounded-3 p-3 mb-3" data-row>
-                    <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="bulk-listing-row" data-row>
+                    <div class="bulk-listing-row-head">
                         <strong>第 <span data-row-number>{{ forloop.counter }}</span> 件</strong>
                         <label class="form-check small text-muted">
                             {{ form.DELETE }}
                             <span class="ms-1">删除这一行</span>
                         </label>
                     </div>
-                    <div class="row g-3">
+                    <div class="row g-3 bulk-listing-row-fields">
                         <div class="col-md-4">
                             <label for="{{ form.title.id_for_label }}" class="form-label">{{ form.title.label }}</label>
                             {{ form.title }}
@@ -225,7 +222,7 @@
                 {% endfor %}
             </div>
 
-            <div class="alert alert-light border">
+            <div class="bulk-listing-row-note">
                 <i class="bi bi-images me-2" aria-hidden="true"></i>这一步先创建商品信息；发布后可在单件编辑页逐件补充最多五张图片。
             </div>
         </div>
