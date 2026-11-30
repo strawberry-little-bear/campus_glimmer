@@ -2511,3 +2511,36 @@ class UnreadToastFocusSafetyTests(SimpleTestCase):
                                 '移除 toast 前没有把 toast 内的键盘焦点送回未读入口')
         self.assertGreater(removal, guard,
                            '焦点兜底必须发生在 toast.remove() 之前')
+
+
+class UnreadToastRegionAnnouncementTests(SimpleTestCase):
+    """多条 toast 共用一个 live region 时，只播报新增的那一条。
+
+    toast 区域允许同时堆叠多条提醒（grid 布局 + prepend 新 toast）。
+    aria-atomic="true" 会把整块区域当原子读出：每来一条新提醒，读屏
+    软件把之前所有没关掉的旧 toast 连同新的一起重播一遍。这里锁定
+    aria-atomic="false"，配合「新增节点」的 DOM 变化只播新内容。
+    """
+
+    TEMPLATE = PROJECT_ROOT / 'templates' / 'base.html'
+
+    def _region_markup(self):
+        text = self.TEMPLATE.read_text(encoding='utf-8')
+        match = re.search(r'<div class="unread-toast-region"[^>]*>', text)
+        self.assertIsNotNone(match, '找不到未读 toast 区域元素')
+        return match.group(0)
+
+    def test_region_is_a_polite_live_region(self):
+        markup = self._region_markup()
+        self.assertIn('aria-live="polite"', markup,
+                      '未读提醒区域失去了 live region 语义')
+
+    def test_region_is_not_atomic(self):
+        markup = self._region_markup()
+        self.assertIn('aria-atomic="false"', markup,
+                      'aria-atomic="true" 会让每条新提醒连旧 toast 一起重播')
+
+    def test_toasts_are_prepended_as_new_nodes(self):
+        text = (PROJECT_ROOT / 'static' / 'js' / 'main.js').read_text(encoding='utf-8')
+        self.assertIn('toastRegion.prepend(toast);', text,
+                      'toast 不再作为新增节点进入区域时，需要重新评估播报策略')
